@@ -1,0 +1,104 @@
+---
+slug: powershell-7-migration
+title: "PowerShell Hell: Microsoft's Messy Migration to PowerShell 7"
+description: "Windows PowerShell 5.1 is deprecated, Graph PowerShell is moving to v3, and PowerShell 7.7 drops MSI. See what that means for Microsoft 365 automation."
+authors: [dwayne]
+tags: [microsoft-365, microsoft-graph, powershell]
+---
+
+**Microsoft announced the transition in three posts. On your server, it’s one migration.** Windows is phasing out PowerShell 5.1. Graph PowerShell v3 will require PowerShell 7. And in PowerShell 7.7, MSIX replaces the MSI installer. I understand all three decisions. My concern is the order.
+
+With PowerShell 7.6, administrators could move to PowerShell 7 and keep their existing MSI deployment. With 7.7 and MSIX, some deployment and administration options that worked with MSI are still unavailable. That can make a migration harder even when it was already possible with 7.6.
+
+<!-- truncate -->
+
+## Windows PowerShell 5.1 is deprecated. Where does that leave ISE?
+
+Microsoft deprecated Windows PowerShell 5.1 on November 17, 2026. Active development has ended. Security updates still follow the lifecycle of the Windows version that includes it. End of support is when that servicing ends. Removal is when a later Windows version stops providing the component. Microsoft will use usage data to decide when to remove it and says it will give advance notice. The announcement gives no final removal date. [Windows PowerShell 5.1 deprecation (KB5137172)](https://support.microsoft.com/en-us/servicing/os/windows/docs/2026/11/kb5137172-windows-powershell-5-1-deprecation)
+
+Microsoft identifies Windows Server 2025 and Windows 11 26H2 as the last versions with 5.1 built in and enabled by default. In the next Windows release, 5.1 moves to a Feature on Demand, enabled by default on new installs. Microsoft plans to include PowerShell 7 in that release, so both versions can be available side by side. A later Windows version will omit 5.1. Start looking for dependencies now, while you can still test both runtimes on the same machine. [PowerShell 7 is coming to Windows](https://devblogs.microsoft.com/powershell/powershell-7-coming-to-windows/)
+
+Windows PowerShell ISE runs Windows PowerShell 5.1 or earlier. Microsoft Learn still says Microsoft has no plans to remove ISE from Windows. That leaves a question about how the editor could run once Windows drops the runtime it needs. [Microsoft's ISE documentation](https://learn.microsoft.com/en-us/powershell/scripting/windows-powershell/ise/introducing-the-windows-powershell-ise)
+
+On November 30, I asked Microsoft what happens to ISE. Will it go away with 5.1? Could both stay available as optional Windows components? Or does the current guidance still apply for another reason? The issue was open with no replies when I checked on December 1. I would plan to move off ISE without assuming a removal date for the editor. [My ISE documentation issue #13420](https://github.com/MicrosoftDocs/PowerShell-Docs/issues/13420)
+
+## Move the editor to Visual Studio Code
+
+Microsoft recommends Visual Studio Code with its PowerShell extension as the ISE replacement. ISE Mode gives the editor and integrated console a familiar layout. You can still press `F8` to run a selection. Other shortcuts and features differ. [How to replicate the ISE experience in Visual Studio Code](https://learn.microsoft.com/en-us/powershell/scripting/dev-cross-plat/vscode/how-to-replicate-the-ise-experience-in-vscode?view=powershell-7.6)
+
+1. Install the **PowerShell** extension published by Microsoft.
+2. Open the Command Palette with `Ctrl+Shift+P`.
+3. Run `PowerShell: Enable ISE Mode`.
+4. Run `PowerShell: Show Session Menu` and choose the PowerShell version you intend to test. [Choose a PowerShell session in VS Code](https://learn.microsoft.com/en-us/powershell/scripting/dev-cross-plat/vscode/using-vscode?view=powershell-7.6#choosing-a-version-of-powershell-to-use-with-the-extension)
+
+![Visual Studio Code with PowerShell: Enable ISE Mode selected above the editor and integrated PowerShell console](./vscode-powershell-ise-mode.png)
+
+*The `PowerShell: Enable ISE Mode` command in the Visual Studio Code Command Palette.*
+
+The session menu makes it easy to try a script in 7 and return to 5.1 to check a difference. Task Scheduler, services, and runbooks each choose their runtime separately. Check the version inside the job. [Microsoft's migration guide](https://learn.microsoft.com/en-us/powershell/scripting/whats-new/migrating-from-windows-powershell-51-to-powershell-7?view=powershell-7.6)
+
+## Microsoft Graph PowerShell has its own deadline
+
+On September 16, Microsoft announced a change for the Graph SDK. It will wind down maintenance for Windows PowerShell 5.x over about 12 months. Microsoft plans to support PowerShell 7.x only in v3. During that period, Microsoft still lists 5.1 as compatible with v2 modules. It provides security fixes as needed. Microsoft says that once v3 ships, it will publish v2 updates only for required security fixes. An installed v2 script can keep running after maintenance winds down. Plan for fewer fixes if it breaks on 5.1. [Microsoft Graph PowerShell retirement announcement](https://devblogs.microsoft.com/microsoft365dev/investing-in-a-more-reliable-microsoft-graph-powershell-experience/)
+
+Microsoft targeted Q4 2026 for v3. As of November 30, I found no general availability release. My December 1 check of the SDK releases and PowerShell Gallery still showed 2.41.2 as the latest stable version. The roughly 12-month period is for SDK maintenance. Windows has its own timeline for removing 5.1. [Graph SDK releases](https://github.com/microsoftgraph/msgraph-sdk-powershell/releases) · [Microsoft.Graph in PowerShell Gallery](https://www.powershellgallery.com/packages/Microsoft.Graph)
+
+Start with jobs that manage Microsoft Entra ID users or group memberships. For a scheduled job, test the exact Graph modules and the identity that signs in without a user present. For an Azure Automation runbook, check which PowerShell runtime and package versions the runbook uses. Installing PowerShell on your workstation does not change that environment. [Azure Automation runtime environments](https://learn.microsoft.com/en-us/azure/automation/runtime-environment-overview)
+
+## PowerShell 7.7 drops MSI
+
+The PowerShell team announced the move in April and released 7.7 on November 10. Microsoft chose MSIX to make installation more predictable. MSIX works with Windows deployment tools. Its built-in updater can download only the parts that changed. The team also cited screen-reader problems with its MSI installation path. Those are good reasons to change the installer. PowerShell 7.7 ships an MSIX bundle and ZIP archives. PowerShell 7.6 LTS still ships MSI packages. [April packaging announcement](https://devblogs.microsoft.com/powershell/powershell-msi-deprecation/) · [7.7 GA announcement](https://devblogs.microsoft.com/powershell/announcing-powershell-7-7/) · [7.7 release files](https://github.com/PowerShell/PowerShell/releases/tag/v7.7.0)
+
+| On Windows | Windows PowerShell 5.1 | PowerShell 7.6 LTS | PowerShell 7.7 STS |
+| --- | --- | --- | --- |
+| Runtime and executable | .NET Framework, `powershell.exe` | .NET 10, `pwsh.exe` | .NET 11, `pwsh.exe` |
+| Support | Deprecated. Servicing follows the Windows version. | Long-term support through November 14, 2028. Stay on the latest 7.6 patch. | Standard Term Support. Stay on the latest 7.7 patch. |
+| Distribution | Windows component | MSI, MSIX, ZIP | MSIX, ZIP |
+| Editor | ISE or VS Code with the PowerShell extension (.NET Framework 4.8 for the extension) | VS Code with the PowerShell extension | VS Code with the PowerShell extension |
+| Unattended jobs | Keep for jobs with verified 5.1 dependencies. | MSI is a practical choice for machine-wide jobs. Test modules and service identities. | Validate MSIX under the job's identity. With ZIP, manage the path, configuration, and updates yourself. |
+
+On December 1, the 7.6 view of Microsoft's lifecycle page still listed 7.7 as a preview. The November GA announcement confirms its STS status. The lifecycle table gives the end date for 7.6. [PowerShell support lifecycle](https://learn.microsoft.com/en-us/powershell/scripting/install/powershell-support-lifecycle?view=powershell-7.6) · [Windows installation options](https://learn.microsoft.com/en-us/powershell/scripting/install/install-powershell-on-windows)
+
+WinGet already preferred MSIX for new installs starting with 7.6, when MSI was still available. A user reported that WinGet installed MSIX alongside an existing MSI. A WinGet maintainer said the observed behavior was working as expected, and the issue closed. [WinGet issue #6333](https://github.com/microsoft/winget-cli/issues/6333)
+
+With 7.7, WinGet offers only MSIX under the same `Microsoft.PowerShell` package ID. In one open report, a WinGet front end called UniGetUI removed the machine-wide MSI and installed MSIX for the user. Launchers still pointing at `C:\Program Files\PowerShell\7\pwsh.exe` broke. The user could not roll back through WinGet and restored the 7.6 MSI from the release page. Before you approve an upgrade, check the installed scope and what your deployment tool does with the existing package. If you choose MSIX, avoid hardcoding the versioned folder under `WindowsApps`. [WinGet package issue #481011](https://github.com/microsoft/winget-pkgs/issues/481011)
+
+## Where MSIX still affects automation
+
+The choice of package affects where PowerShell can run and how you can manage it. Check whether the package installs on Server Core. Test access for service accounts. If you use WinRM, test remote sessions. Check settings that apply to the whole machine. The PowerShell team aims to close the blockers before PowerShell 7 ships in Windows. The issues below were open on December 1 and apply to the MSIX package. [PowerShell's MSIX tracker](https://github.com/PowerShell/PowerShell/issues/27565)
+
+| Scenario | What can break | What to use or check |
+| --- | --- | --- |
+| [SYSTEM and service accounts](https://github.com/PowerShell/PowerShell/issues/27562) | Per-user registration can leave LocalSystem and other service identities unable to find or launch `pwsh`. This affects services, device management agents, and scheduled jobs. | Use the 7.6 MSI where the job needs machine-wide access. |
+| [Scheduled task under a regular user](https://github.com/PowerShell/PowerShell/issues/28428) | In one report, bare `pwsh` resolved in the user's console but Task Scheduler returned file not found. | The reporter confirmed `%LocalAppData%\Microsoft\WindowsApps\pwsh.exe` worked for their user-context task. Test with the same account and trigger. This workaround requires that user's registered alias. |
+| [WinRM remoting](https://github.com/PowerShell/PowerShell/issues/27563) | The MSIX package cannot provide the expected WinRM endpoint registration and file access for incoming PowerShell 7 sessions. | Keep an MSI-based 7.6 endpoint where jobs depend on it. |
+| [Windows Server Core](https://github.com/PowerShell/PowerShell/issues/27610) | The MSIX package cannot register or activate on Server Core. | Use 7.6 MSI or test the ZIP distribution, which Microsoft documents for Server Core. |
+| [Machine-wide profiles](https://github.com/PowerShell/PowerShell/issues/27564) and [configuration](https://github.com/PowerShell/PowerShell/issues/27697) | The packaged `$PSHOME` is read-only. Existing provisioning that writes an all-users profile or stores settings there needs a different path. | User profiles still work. A [proposal for writable settings in `ProgramData`](https://github.com/PowerShell/PowerShell/pull/27535) is open. Use 7.6 MSI if your jobs depend on the existing machine-wide setup. |
+| [Help updates for all users](https://github.com/PowerShell/PowerShell/issues/27699) | `Update-Help -Scope AllUsers` cannot write help for built-in modules into the packaged runtime. | `-Scope CurrentUser` works for the current user's help. |
+
+## Test the job before you change its deployment
+
+Inventory the installations first. Run these checks in both PowerShell versions if you have them.
+
+```powershell
+$PSVersionTable
+
+Get-Command powershell.exe, pwsh.exe -All -ErrorAction SilentlyContinue |
+    Select-Object Name, Source, Version
+
+Get-Module -ListAvailable -Name 'Microsoft.Graph*', ExchangeOnlineManagement, Az, 'Az.*' |
+    Select-Object Name, Version, Path
+
+Get-AppxPackage Microsoft.PowerShell* |
+    Select-Object Name, Version, InstallLocation
+
+winget list --id Microsoft.PowerShell --exact
+```
+
+`$PSVersionTable` identifies this session. `Get-Command` shows executables or aliases this account can resolve. A module found by `Get-Module -ListAvailable` still needs an import and a functional test. `Get-AppxPackage` without `-AllUsers` shows packages registered to the current user. WinGet lists installed packages that match the search. It can also find packages installed by other means. These checks can miss a ZIP copy outside the search path. They can also miss a package registered to another user. [Get-AppxPackage](https://learn.microsoft.com/en-us/powershell/module/appx/get-appxpackage?view=windows-11) · [WinGet list](https://learn.microsoft.com/en-us/windows/package-manager/winget/list)
+
+For each job that runs without a user, record the owner and the account that runs it. Note what starts the job and which command it runs. Record the module versions too. Look beyond `.ps1` files. A launcher can call `powershell.exe` from a batch file or management agent. Use a test environment and run the job under its production account. Keep the same sign-in conditions. Use the same working folder and arguments. Check whether the job can sign in. Review the exit code and the output. The [Teams cleanup script that uses Graph batching](../2026-07-23-faster-end-of-year-teams-cleanup-with-microsoft-graph-batching.mdx) is an example of a job where I would test the results and retry behavior as well as startup.
+
+Give each deployment that stays on MSI an owner and a review date. Pilot MSIX on a small group of machines. Hold back automatic upgrades where existing jobs depend on the old path. Record which installer you will use to roll back and which task actions you will restore. If you choose ZIP, assign someone to patch it and keep its executable path stable.
+
+I expect Microsoft to close these gaps. If your deployment relies on MSI, move to PowerShell 7 with the latest supported 7.6 LTS MSI. Test the installation and the admin features you need in each environment. Once those tests pass, roll out MSIX there.
