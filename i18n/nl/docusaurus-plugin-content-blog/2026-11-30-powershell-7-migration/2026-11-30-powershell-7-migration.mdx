@@ -12,15 +12,41 @@ Met PowerShell 7.6 konden beheerders overstappen op PowerShell 7 en hun bestaand
 
 <!-- truncate -->
 
+## Tijdlijn van de overstap naar PowerShell 7
+
+De Graph-aankondiging, de release van PowerShell 7.7 en de Windows-aankondiging volgden kort op elkaar. Houd bij je planning rekening met de volgende Windows-versie en het einde van de ondersteuning voor PowerShell 7.6 LTS.
+
+```mermaid
+timeline
+    section Wat we al weten
+    16 september 2026 : Microsoft kondigt de afbouw van Graph-onderhoud voor PowerShell 5.x aan
+    10 november 2026 : PowerShell 7.7 verschijnt met MSIX en ZIP : De overstap van MSI naar MSIX kan bestaande beheertaken verstoren
+    17 november 2026 : Microsoft kondigt de uitfasering van Windows PowerShell 5.1 aan
+    Nu : PowerShell 7.6 LTS is nog beschikbaar met MSI
+    section Waar je rekening mee houdt
+    Volgende Windows-versie · verwacht in oktober 2027 : Windows levert PowerShell 7 mee : Versie 5.1 wordt een optioneel onderdeel
+    14 november 2028 : Ondersteuning voor PowerShell 7.6 LTS eindigt
+```
+
 ## Microsoft bouwt Windows PowerShell 5.1 af. Wat betekent dat voor ISE?
 
 Op 17 november 2026 kondigde Microsoft de uitfasering van Windows PowerShell 5.1 aan. De actieve ontwikkeling is gestopt. Beveiligingsupdates volgen nog de levenscyclus van de Windows-versie waarin 5.1 zit. De ondersteuning eindigt zodra dat onderhoud stopt. Bij verwijdering levert een latere Windows-versie het onderdeel niet meer mee. Microsoft baseert het moment van verwijdering op gebruiksgegevens en kondigt het vooraf aan. De aankondiging noemt geen definitieve datum. [Aankondiging over Windows PowerShell 5.1 (KB5137172, Engels)](https://support.microsoft.com/en-us/servicing/os/windows/docs/2026/11/kb5137172-windows-powershell-5-1-deprecation)
 
 Microsoft noemt Windows Server 2025 en Windows 11 26H2 als de laatste versies waarin 5.1 standaard actief is als ingebouwd onderdeel. In de volgende Windows-versie wordt 5.1 een optioneel onderdeel (Feature on Demand). Bij nieuwe installaties staat het standaard aan. Microsoft wil in die versie ook PowerShell 7 meeleveren. Beide versies kunnen dus naast elkaar bestaan. Zoek nu uit wat nog van 5.1 afhangt, zolang je beide versies op dezelfde computer kunt testen. [PowerShell 7 komt naar Windows (Engels)](https://devblogs.microsoft.com/powershell/powershell-7-coming-to-windows/)
 
+Ik verwacht Windows 11 27H2 in oktober 2027. Die inschatting baseer ik op de releasedata van 24H2, 25H2 en 26H2. Microsoft heeft de naam en datum nog niet bevestigd. [Windows 11-releaseoverzicht](https://learn.microsoft.com/nl-nl/windows/release-health/windows11-release-information)
+
 Windows PowerShell ISE werkt met Windows PowerShell 5.1 of ouder. Op Microsoft Learn staat nog dat Microsoft geen plannen heeft om ISE uit Windows te verwijderen. Hoe kan de editor blijven werken als Windows de PowerShell-versie verwijdert die ISE nodig heeft? [Microsofts documentatie over ISE](https://learn.microsoft.com/nl-nl/powershell/scripting/windows-powershell/ise/introducing-the-windows-powershell-ise)
 
 Op 30 november vroeg ik Microsoft wat er met ISE gebeurt. Verdwijnt het tegelijk met 5.1? Kunnen beide beschikbaar blijven als optionele Windows-onderdelen? Of klopt de huidige uitleg om een andere reden nog? Toen ik op 1 december keek, stond de melding open en was er nog geen reactie. Ik zou de overstap van ISE alvast plannen zonder uit te gaan van een verwijderdatum voor de editor. [Mijn melding over de ISE-documentatie #13420](https://github.com/MicrosoftDocs/PowerShell-Docs/issues/13420)
+
+### Wie behandelt meldingen over de PowerShell-documentatie?
+
+Ik verwacht niet snel antwoord op mijn ISE-melding. De GitHub-grafiek toont van oktober tot eind november 2026 nog maar enkele commits. `@sdwheeler` noemt zichzelf voormalig Principal Content Developer voor PowerShell. Ik heb niet kunnen vinden wie deze meldingen nu behandelt. [Bijdragen aan PowerShell-Docs](https://github.com/MicrosoftDocs/PowerShell-Docs/graphs/contributors?from=2025-11-28T23%3A00%3A00.000Z) · [GitHub-profiel van @sdwheeler](https://github.com/sdwheeler)
+
+[![Wekelijkse commits aan PowerShell-Docs op GitHub, met weinig commits na september 2026](./powershell-docs-commits-over-time.png)](https://github.com/MicrosoftDocs/PowerShell-Docs/graphs/contributors?from=2025-11-28T23%3A00%3A00.000Z)
+
+*Wekelijkse commits aan PowerShell-Docs van 29 november 2025 tot 29 november 2026.*
 
 ## Stap voor de editor over op Visual Studio Code
 
@@ -47,34 +73,11 @@ Begin met taken die gebruikers of groepslidmaatschappen in Microsoft Entra ID be
 
 ## PowerShell 7.7 laat MSI vallen
 
-Het PowerShell-team kondigde de overstap in april aan en bracht 7.7 uit op 10 november. Microsoft koos voor MSIX om de installatie voorspelbaarder te maken. MSIX werkt met Windows-tools voor uitrol. Bij een update kan MSIX alleen de gewijzigde onderdelen ophalen. Het team wees ook op problemen met schermlezers bij de MSI-installatie. Dat zijn goede redenen om van installatieformaat te veranderen. PowerShell 7.7 biedt een MSIX-bundel en ZIP-bestanden. Voor PowerShell 7.6 LTS zijn nog MSI-pakketten beschikbaar. [Aankondiging over de installatiepakketten (Engels)](https://devblogs.microsoft.com/powershell/powershell-msi-deprecation/) · [Aankondiging van 7.7 (Engels)](https://devblogs.microsoft.com/powershell/announcing-powershell-7-7/) · [Installatiebestanden van 7.7](https://github.com/PowerShell/PowerShell/releases/tag/v7.7.0)
+PowerShell 7.7 verschijnt met MSIX en ZIP. PowerShell 7.6 LTS biedt nog MSI voor installatie op de hele computer. Met ZIP beheer je zelf het installatiepad en de updates. Microsoft koos voor MSIX vanwege beter voorspelbare installaties, kleinere updates en betere ondersteuning voor schermlezers. [Microsofts aankondiging over de installatiepakketten (Engels)](https://devblogs.microsoft.com/powershell/powershell-msi-deprecation/) · [Installatiebestanden van 7.7](https://github.com/PowerShell/PowerShell/releases/tag/v7.7.0)
 
-| Op Windows | Windows PowerShell 5.1 | PowerShell 7.6 LTS | PowerShell 7.7 STS |
-| --- | --- | --- | --- |
-| Runtime en uitvoerbaar bestand | .NET Framework, `powershell.exe` | .NET 10, `pwsh.exe` | .NET 11, `pwsh.exe` |
-| Ondersteuning | Wordt uitgefaseerd. Het onderhoud volgt de Windows-versie. | Langetermijnondersteuning tot en met 14 november 2028. Gebruik de nieuwste 7.6-patch. | Standaardondersteuning (STS). Gebruik de nieuwste 7.7-patch. |
-| Distributie | Windows-onderdeel | MSI, MSIX, ZIP | MSIX, ZIP |
-| Editor | ISE of VS Code met de PowerShell-extensie (.NET Framework 4.8 voor de extensie) | VS Code met de PowerShell-extensie | VS Code met de PowerShell-extensie |
-| Taken zonder gebruiker | Behoud 5.1 voor taken die er aantoonbaar van afhangen. | MSI is praktisch voor taken die een installatie voor de hele computer vereisen. Test modules en serviceaccounts. | Test MSIX onder het account van de taak. Met ZIP beheer je zelf het pad, de configuratie en updates. |
+WinGet koos bij nieuwe installaties vanaf 7.6 al standaard voor MSIX. Voor 7.7 biedt dezelfde pakket-ID alleen MSIX aan. Een gebruiker meldde dat UniGetUI een MSI voor de hele computer verving door MSIX voor één gebruiker. Snelkoppelingen naar het oude pad werkten daarna niet meer. De gebruiker moest de 7.6 MSI opnieuw installeren. Controleer wat je uitroltool met de bestaande installatie doet. Gebruik bij MSIX geen vast pad naar de versiemap onder `WindowsApps`. [PowerShell installeren op Windows](https://learn.microsoft.com/nl-nl/powershell/scripting/install/install-powershell-on-windows) · [WinGet-pakketmelding #481011](https://github.com/microsoft/winget-pkgs/issues/481011)
 
-Op 1 december stond 7.7 nog als preview op Microsofts ondersteuningspagina voor 7.6. De aankondiging in november bevestigt de STS-status. De einddatum van 7.6 staat in de levenscyclustabel. [Ondersteuningsperiode van PowerShell](https://learn.microsoft.com/nl-nl/powershell/scripting/install/powershell-support-lifecycle?view=powershell-7.6) · [PowerShell installeren op Windows](https://learn.microsoft.com/nl-nl/powershell/scripting/install/install-powershell-on-windows)
-
-Vanaf 7.6 koos WinGet bij nieuwe installaties standaard voor MSIX, terwijl MSI nog beschikbaar was. Een gebruiker meldde dat WinGet de MSIX naast een bestaande MSI installeerde. Volgens een WinGet-beheerder werkte dit zoals bedoeld. De melding is gesloten. [WinGet-melding #6333](https://github.com/microsoft/winget-cli/issues/6333)
-
-Voor 7.7 biedt WinGet onder dezelfde pakket-ID `Microsoft.PowerShell` alleen MSIX aan. In een open melding verwijderde UniGetUI, een grafische WinGet-interface, de MSI-installatie voor de hele computer. Daarna installeerde UniGetUI MSIX voor de gebruiker. Snelkoppelingen naar `C:\Program Files\PowerShell\7\pwsh.exe` werkten daarna niet meer. Teruggaan via WinGet lukte niet. De gebruiker herstelde 7.6 met de MSI van de releasepagina. Controleer vóór een upgrade voor wie het bestaande pakket is geïnstalleerd en wat je implementatietool ermee doet. Gebruik bij MSIX geen vast pad naar de versiemap onder `WindowsApps`. [WinGet-pakketmelding #481011](https://github.com/microsoft/winget-pkgs/issues/481011)
-
-## Waar MSIX nog gevolgen heeft voor automatisering
-
-De pakketkeuze bepaalt waar PowerShell kan draaien en hoe je het kunt beheren. Controleer of je het pakket op Server Core kunt installeren. Test ook de toegang voor serviceaccounts. Gebruik je WinRM? Test dan externe sessies. Controleer ook de instellingen voor de hele computer. Het PowerShell-team wil de blokkerende problemen oplossen voordat Windows PowerShell 7 meelevert. De meldingen hieronder stonden op 1 december open en gaan over het MSIX-pakket. [Overzicht van MSIX-beperkingen](https://github.com/PowerShell/PowerShell/issues/27565)
-
-| Situatie | Wat kan misgaan | Wat kun je gebruiken of controleren? |
-| --- | --- | --- |
-| [SYSTEM en serviceaccounts](https://github.com/PowerShell/PowerShell/issues/27562) | Door registratie per gebruiker kunnen LocalSystem en andere serviceaccounts `pwsh` soms niet vinden of starten. Dat raakt services, agents voor apparaatbeheer en geplande taken. | Gebruik de 7.6 MSI als de taak toegang tot PowerShell voor de hele computer vereist. |
-| [Geplande taak onder een regulier account](https://github.com/PowerShell/PowerShell/issues/28428) | In één melding werkte `pwsh` zonder pad in de console van de gebruiker. Taakplanner kon het bestand niet vinden. | De melder bevestigde dat `%LocalAppData%\Microsoft\WindowsApps\pwsh.exe` voor diens taak werkte. Test met hetzelfde account en dezelfde trigger. De alias moet voor dat account geregistreerd zijn. |
-| [Externe sessies via WinRM](https://github.com/PowerShell/PowerShell/issues/27563) | Het MSIX-pakket kan voor inkomende PowerShell 7-sessies niet de verwachte registratie en bestandstoegang voor het WinRM-eindpunt bieden. | Behoud een 7.6-eindpunt via MSI als taken ervan afhangen. |
-| [Windows Server Core](https://github.com/PowerShell/PowerShell/issues/27610) | Het MSIX-pakket kan zich niet registreren of starten op Server Core. | Gebruik 7.6 MSI of test de ZIP-versie. Microsoft beschrijft ZIP als installatieoptie voor Server Core. |
-| [Profielen voor alle gebruikers](https://github.com/PowerShell/PowerShell/issues/27564) en [configuratie voor de hele computer](https://github.com/PowerShell/PowerShell/issues/27697) | In het pakket is `$PSHOME` alleen-lezen. Wie daar een profiel voor alle gebruikers schrijft of instellingen opslaat, heeft een andere locatie nodig. | Gebruikersprofielen blijven werken. Er ligt een [voorstel om instellingen in `ProgramData` op te slaan](https://github.com/PowerShell/PowerShell/pull/27535). Gebruik 7.6 MSI als je taken van de bestaande configuratie afhangen. |
-| [Help bijwerken voor alle gebruikers](https://github.com/PowerShell/PowerShell/issues/27699) | `Update-Help -Scope AllUsers` kan hulpbestanden voor ingebouwde modules niet naar de installatiemap van het pakket schrijven. | `-Scope CurrentUser` werkt voor de hulpbestanden van de huidige gebruiker. |
+Controleer vóór de uitrol van MSIX wat je nodig hebt op Server Core, voor serviceaccounts en voor externe sessies via WinRM. Test ook instellingen voor de hele computer. Microsoft houdt deze beperkingen bij en wil de grootste problemen oplossen voordat Windows PowerShell 7 meelevert. [Overzicht van MSIX-beperkingen](https://github.com/PowerShell/PowerShell/issues/27565)
 
 ## Test de taak vóór je de installatie wijzigt
 
