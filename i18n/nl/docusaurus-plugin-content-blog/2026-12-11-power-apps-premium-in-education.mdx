@@ -1,0 +1,171 @@
+---
+slug: power-apps-premium-in-education
+title: "Heeft elke leerling in 2027 Power Apps Premium nodig?"
+description: "Voordat ik Power Apps Premium koop voor 1.000 leerlingen, kijk ik waar de app draait en hoe ICT updates uitrolt. Vanaf februari 2027 controleert Microsoft de licenties strenger."
+authors: [dwayne]
+tags: [microsoft-365, microsoft-education, power-automate]
+---
+
+Stel dat een docent een app bouwt waarmee 1.000 leerlingen zich inschrijven voor schoolactiviteiten. De app slaat elke inschrijving op in een SharePoint-lijst. Moet de school nu 1.000 licenties voor Power Apps Premium kopen?
+
+Of de app een premium-app is, hangt niet af van het aantal leerlingen. In dit voorbeeld gebruiken de app en de bijbehorende flows alleen standaardconnectors. In een onbeheerde productieomgeving kan de Microsoft 365 A3- of A5-licentie van de leerling dan volstaan.
+
+Nu besluit ICT updates uit te rollen via de [ingebouwde pipelines van Power Platform](https://learn.microsoft.com/nl-nl/power-platform/alm/admin-deployment-hub). Daarvoor moet de productieomgeving een Managed Environment zijn. De leerlingen gebruiken dezelfde app, maar [met alleen A3 of A5 voldoen ze niet meer aan de licentie-eisen](https://learn.microsoft.com/nl-nl/power-platform/admin/managed-environment-licensing).
+
+[Vanaf februari 2027 controleert Microsoft de licenties strenger](https://learn.microsoft.com/nl-nl/power-platform/admin/powerapps-licensing-faq#licensing-compliance-for-power-apps). Vóór die tijd ga ik na welke leerlingen al een passende licentie hebben. Voor de overige leerlingen vergelijk ik de jaarkosten van Power Apps Premium, licenties per app en betalen naar gebruik.
+
+<!-- truncate -->
+
+## Eén app delen met 1.000 leerlingen
+
+De docent kan de [canvas-app delen met een beveiligingsgroep in Microsoft Entra ID](https://learn.microsoft.com/nl-nl/power-apps/maker/canvas-apps/share-app). Microsoft raadt zo’n groep aan bij meer dan 100 gebruikers. Om de app zo te delen, heb je geen Managed Environment nodig.
+
+In Power Platform staan apps en geautomatiseerde taken (flows) in omgevingen. Met [Managed Environments](https://learn.microsoft.com/nl-nl/power-platform/admin/managed-environment-overview) schakelt ICT extra beheerfuncties in voor een hele omgeving. Dan gelden ook [extra licentie-eisen voor iedereen die daar een app gebruikt](https://learn.microsoft.com/nl-nl/power-platform/admin/managed-environment-licensing).
+
+Microsoft 365 A3 en A5 geven [beperkte gebruiksrechten voor Power Apps](https://www.microsoft.com/licensing/guidance/Power-Platform). Die gelden ook voor leerlingen die onder de Student Use Benefit vallen. Daarmee kun je standaardconnectors gebruiken, zoals de koppeling met SharePoint. Power Apps Premium zit daar niet automatisch bij.
+
+| Wat gebruikt de school? | Wat hebben leerlingen nodig? |
+| --- | --- |
+| Alleen standaardconnectors in een productieomgeving zonder Managed Environments | De bestaande A3- of A5-rechten kunnen volstaan. |
+| Dezelfde app in een Managed Environment | Elke leerling die de app opent, moet ook aan de licentie-eisen van de omgeving voldoen. De licentie van de docent geldt alleen voor de docent. |
+| De app gebruikt een premiumconnector of maakt verbinding met de volledige versie van Microsoft Dataverse | Leerlingen hebben Premium-rechten nodig voor de app zelf, ook zonder Managed Environments. |
+
+Als een Power Automate-flow de bevestiging verstuurt, controleer ik ook de connectors van die flow. Een flow kan een premiumconnector gebruiken [terwijl bij de app **Standard** staat](https://learn.microsoft.com/nl-nl/power-apps/maker/canvas-apps/license-designation).
+
+Een leerling kan de app openen en toch vastlopen bij het inschrijven. Als de app rechtstreeks in SharePoint schrijft, gebruikt de app [het account van de leerling](https://learn.microsoft.com/nl-nl/power-apps/maker/canvas-apps/connections-list). Elke leerling moet dan [items aan de lijst mogen toevoegen](https://support.microsoft.com/nl-nl/sharepoint/lists/data-and-lists/add-list-items). Dat geldt ook als een flow de SharePoint-verbinding van de leerling gebruikt.
+
+Een flow kan ook een [ingesloten SharePoint-verbinding](https://learn.microsoft.com/nl-nl/power-automate/create-team-flows) gebruiken. Het account van die verbinding moet dan items mogen toevoegen. Leerlingen kunnen zich zo inschrijven zonder zelf schrijfrechten op de lijst te hebben. Geef dat account alleen de rechten die de flow nodig heeft. Laat de flow [controleren of het leerlingnummer bij de aangemelde leerling hoort](https://learn.microsoft.com/nl-nl/power-apps/maker/canvas-apps/using-logic-flows). Zo voorkom je dat iemand een klasgenoot inschrijft.
+
+```mermaid
+flowchart TD
+    accTitle: Welk account moet een item aan de SharePoint-lijst mogen toevoegen?
+    accDescr: De app gebruikt het leerlingaccount als ze rechtstreeks schrijft of als de flow de verbinding van de leerling gebruikt. Bij een ingesloten verbinding schrijft de flow met het account van die verbinding.
+
+    App["Inschrijfapp"] -->|Rechtstreeks| Student["Leerlingaccount"]
+    App -->|Via een flow| Flow{"Welke<br/>verbinding?"}
+    Flow -->|Van de leerling| Student
+    Flow -->|Ingesloten| Account["Account van<br/>de verbinding"]
+    Student --> List["Item toevoegen aan<br/>de SharePoint-lijst"]
+    Account --> List
+```
+
+Leerlingen mogen wat mij betreft alleen hun eigen inschrijvingen zien. Namen van klasgenoten verbergen in de app verandert niets aan de [machtigingen op de SharePoint-lijst](https://learn.microsoft.com/nl-nl/power-apps/maker/canvas-apps/share-app). Ik zou controleren wat leerlingen kunnen zien en wijzigen als ze de lijst rechtstreeks openen.
+
+## Waarom zou ICT Managed Environments inschakelen?
+
+Ik zou de docent de app eerst met een paar collega’s laten uitproberen. In een Managed Environment kan ICT [delen met beveiligingsgroepen blokkeren en het aantal personen beperken](https://learn.microsoft.com/nl-nl/power-platform/admin/managed-environment-sharing-limits). Met diezelfde regel in productie kan de docent de app niet met de groep leerlingen delen.
+
+Een scholenstichting kan [dezelfde regels voor meerdere omgevingen instellen](https://learn.microsoft.com/nl-nl/power-platform/admin/environment-groups). ICT kan [een import bij kritieke fouten blokkeren](https://learn.microsoft.com/nl-nl/power-platform/admin/managed-environment-solution-checker). Een [wekelijks overzicht](https://learn.microsoft.com/nl-nl/power-platform/admin/managed-environment-usage-insights) laat zien welke apps en flows al een tijd stilliggen.
+
+Voordat ik de inschrijfapp opruim, pak ik de jaarplanning erbij. Misschien gebruikt de school die app elk jaar maar één maand.
+
+Vóór de inschrijfronde controleer ik of de bevestigingsflow nog aanstaat. Power Automate kan [een cloudflow uitschakelen als die 90 dagen lang niet is gestart](https://learn.microsoft.com/nl-nl/power-automate/limits-and-config#retention-limits). Dit geldt niet als de eigenaar een Premium-licentie heeft. Ook flows met een Power Automate Process-licentie of een licentie per flow vallen buiten deze regel.
+
+Met [gegevensbeleid (DLP)](https://learn.microsoft.com/nl-nl/power-platform/admin/prevent-data-loss) bepaalt ICT welke connectors gegevens mogen uitwisselen. Daar zou ik mee beginnen. ICT kan dat beleid voor de hele organisatie of voor bepaalde omgevingen instellen. Dat kan ook zonder Managed Environments.
+
+In een onbeheerde productieomgeving zou ik beperken [wie apps mag maken](https://learn.microsoft.com/nl-nl/power-platform/admin/environments-overview#environment-roles) en updates mag publiceren. Wijs voor de inschrijfapp een eigenaar en een vervanger aan. Laat hen vóór elke inschrijfronde de toegang tot de app en de lijst controleren.
+
+Ook als een collega de flow overneemt, kan de SharePoint-verbinding nog via het account van de docent lopen. Vóór het vertrek van de docent controleer ik [welk account de flow gebruikt](https://learn.microsoft.com/nl-nl/power-automate/guidance/coding-guidelines/understand-access-to-flows). Vervang en test zo nodig de verbinding voordat ICT dat account uitschakelt.
+
+## Hoe komt de app van de docent bij de leerlingen?
+
+De docent kan de app in een beheerde ontwikkelomgeving bouwen. Daardoor wordt de productieomgeving van de school niet automatisch ook beheerd. [PowerPlatformTip vergelijkt de omgevingen en legt uit hoe omgevingsroutering werkt](https://www.powerplatformtip.com/knowledge/managed-environments/).
+
+Sinds 15 november 2026 moeten [nieuwe ontwikkelomgevingen beheerd zijn](https://learn.microsoft.com/nl-nl/power-platform/admin/environments-overview). Met [omgevingsroutering (Environment Routing)](https://learn.microsoft.com/nl-nl/power-platform/admin/default-environment-routing) kan ICT docenten naar hun eigen ontwikkelomgeving sturen. Als de regel voor deze docent geldt, maakt Power Platform zo nodig een eigen omgeving aan. De docent kan de app daar standaard met maximaal vijf personen delen. Delen met beveiligingsgroepen staat uit. De standaardomgeving van de school hoeft hiervoor geen Managed Environment te zijn.
+
+In de eigen ontwikkelomgeving kan de docent zonder Premium-licentie een app bouwen en een voorbeeld bekijken. Voor het uitvoeren van de app of een flow is daar wel een passende Premium-licentie nodig. Ik zou leerlingen de versie in de productieomgeving laten gebruiken.
+
+:::warning[Controleer het type omgeving]
+
+Zoek in het Power Platform-beheercentrum naar **Ontwikkelaar** bij **Type** en **Nee** bij **Beheerd**. [Microsoft ruimt deze onbeheerde ontwikkelomgevingen op](https://learn.microsoft.com/nl-nl/power-platform/important-changes-coming#deprecation-of-unmanaged-developer-environments-and-the-power-apps-developer-plan). Sandbox-, productie-, proef- en standaardomgevingen vallen buiten deze wijziging. Dat geldt ook voor een sandbox die ‘Ontwikkelomgeving’ heet.
+
+Vanaf 15 december 2026 markeert Microsoft deze omgevingen als opgeschort. Ze blijven tijdens deze waarschuwingsperiode werken. De verwijdering begint op 15 januari 2027. De precieze datums verschillen per regio.
+
+Schakel vóór verwijdering Managed Environments in of verplaats je werk. Na verwijdering heeft een tenantbeheerder 28 dagen om de omgeving te herstellen. Schakel daarna Managed Environments in om de omgeving te behouden.
+
+:::
+
+Om de app naar productie te brengen, kan ICT [een oplossing exporteren en importeren](https://learn.microsoft.com/nl-nl/power-apps/maker/data-platform/import-update-export-solutions). Dat is een pakket met de app en bijbehorende onderdelen. [De ontwikkelomgeving en de productieomgeving hebben allebei een Dataverse-database nodig](https://learn.microsoft.com/nl-nl/power-platform/alm/overview-alm) om de oplossing op te slaan. De app slaat de inschrijvingen nog steeds op in SharePoint.
+
+De term *beheerde oplossing* slaat op het pakket. Als je dat pakket handmatig importeert, schakel je daarmee geen Managed Environments in.
+
+ICT kan de uitrol ook automatiseren met de [ingebouwde pipelines van Power Platform](https://learn.microsoft.com/nl-nl/power-platform/alm/admin-deployment-hub). Microsoft eist dat elke doelomgeving beheerd is en handhaaft die eis sinds oktober 2026. ICT kan de pipeline zo instellen dat die een onbeheerde doelomgeving bij de volgende uitrol automatisch omzet.
+
+Na de overgangstermijn en een eventuele verlenging blokkeert de pipeline updates naar een onbeheerde doelomgeving. Leerlingen kunnen de huidige versie blijven gebruiken. Als ICT voor de update Managed Environments inschakelt, gelden de extra licentie-eisen ook voor de leerlingen.
+
+```mermaid
+flowchart TD
+    accTitle: Wat betekent de uitrol van de inschrijfapp voor de licenties?
+    accDescr: De app en de flows gebruiken alleen standaardconnectors. Bij handmatige import kan productie onbeheerd blijven en kan A3 of A5 volstaan. Een ingebouwde pipeline van Power Platform vereist een beheerde productieomgeving. Daar volstaat A3 of A5 alleen niet.
+
+    App["App en flows met<br/>standaardconnectors"] -->|Handmatige import| Keep["Productie kan<br/>onbeheerd blijven"]
+    App -->|Ingebouwde pipeline| Manage["Productie moet<br/>beheerd zijn"]
+    Keep --> Basic["A3 of A5<br/>kan volstaan"]
+    Manage --> Extra["A3 of A5 alleen<br/>volstaat niet"]
+```
+
+Ik zou de productieomgeving onbeheerd laten als ICT de app zonder die pipelines veilig kan bijwerken. Spreek af wie elke versie test en de wijzigingen vastlegt. Als ICT de pipelines nodig heeft, neem dan gebruikerslicenties, app-passen of betalen naar gebruik op in de begroting.
+
+## Wat dekt de Nederlandse onderwijsafspraak?
+
+Het [nieuwe internationale Microsoft 365 Education-programma](./2026-11-16-microsoft-365-education-licensing-security-automation.mdx) valt buiten de Nederlandse collectieve overeenkomst voor 2027–2031. [SLBdiensten bevestigde dat op 12 november 2026](https://www.slbdiensten.nl/nieuws-overzicht/nieuw-microsoft-365-education-programma-voor-het-nederlandse-onderwijs-blijft-alles-tot-en-met-2031-hetzelfde/). Deelnemende scholen behouden hun voorwaarden, prijsafspraken en leerlingrechten. Ze hoeven niet over te stappen op de nieuwe MA-licenties.
+
+In dat bericht en in [Microsofts uitleg over Power Apps](https://learn.microsoft.com/nl-nl/power-platform/admin/powerapps-licensing-faq#licensing-compliance-for-power-apps) vind ik geen Nederlandse uitzondering op de licentiecontroles. Ik zou me voorbereiden op februari 2027. Laat je licentiepartner eventuele uitzonderingen schriftelijk bevestigen. Vraag apart naar de prijswijziging.
+
+Op 1 januari 2027 [verhoogt Microsoft twee lijstprijzen voor Power Apps Premium](https://www.microsoft.com/nl-nl/licensing/news/power-apps-premium-price-update). Hieronder staan de Amerikaanse prijzen bij jaarlijkse facturering.
+
+| Abonnement | Maandprijs per gebruiker tot en met 2026 | Vanaf 1 januari 2027 |
+| --- | --- | --- |
+| Power Apps Premium | 20 dollar | 22 dollar |
+| Power Apps Premium, [minimaal 2.000 nieuwe gebruikerslicenties](https://learn.microsoft.com/nl-nl/power-platform/admin/powerapps-flow-licensing-faq#how-is-microsoft-power-apps-licensed) | 12 dollar | 14 dollar |
+
+Voor een bestaand abonnement blijft de prijs gelijk tot de lopende termijn afloopt. De nieuwe prijzen gelden bij aankoop of verlenging voor een termijn die op of na 1 januari begint. Volgens Microsoft stijgen de onderwijsprijzen mee met de commerciële prijzen. Scholen die voor korting in aanmerking komen, behouden die korting.
+
+[APS IT-diensten biedt Power Apps Premium apart aan](https://www.apsitdiensten.nl/licenties/microsoft/power-automate-power-apps/power-automate-per-gebruiker) naast het basispakket voor medewerkers voor 2027–2031. Vraag voor je school de tarieven voor medewerkers en leerlingen op. Stel dat een licentie € 1 per persoon per maand kost. Dan betaal je voor 100 medewerkers € 1.200 per jaar. Voor 1.000 leerlingen wordt dat € 12.000 per jaar.
+
+Voor de jaarlijkse inschrijfronde zou ik [betalen naar gebruik (pay-as-you-go)](https://learn.microsoft.com/nl-nl/power-platform/admin/pay-as-you-go-meters#power-apps-per-app-meter) overwegen. Microsoft telt elke gebruiker voor wie de school betaalt één keer per app per maand. Wisselt een leerling diezelfde maand van activiteit, dan betaalt de school niet dubbel.
+
+Ik kijk hoeveel van de 1.000 leerlingen al Power Apps-rechten hebben via Microsoft 365. Bij een app met alleen standaardconnectors telt de meter die leerlingen niet mee.
+
+Als de app [de bevestigingsflow rechtstreeks start](https://learn.microsoft.com/nl-nl/power-platform/admin/pay-as-you-go-meters#flows-running-in-the-context-of-an-app), brengt Microsoft die uitvoering niet apart in rekening. Met de Power Apps-meter per app voldoet de school aan de [licentie-eis voor de app in een Managed Environment](https://learn.microsoft.com/nl-nl/power-platform/admin/managed-environment-licensing). De meter alleen volstaat niet voor flows in die omgeving.
+
+Vóór de overstap ga ik na waar de school al voor betaalt. Zodra ICT betalen naar gebruik inschakelt, tellen de toegewezen app-passen in die omgeving niet meer mee. Dat geldt ook voor [Power Automate Process-licenties die aan cloudflows in die omgeving zijn toegewezen](https://learn.microsoft.com/nl-nl/power-platform/admin/pay-as-you-go-meters#power-automate-meters-preview).
+
+Ik vraag de licentiepartner welke licentie de bevestigingsflow dekt en wat de app en de flow samen kosten.
+
+Vraag ook naar [Power Apps-licenties per app](https://www.microsoft.com/nl-nl/licensing/news/power-app-per-app-end-of-sale). Via sommige kanalen verkoopt Microsoft die niet meer aan nieuwe klanten. Bestaande Enterprise-klanten die deze licenties gebruiken, kunnen ze verlengen. Nieuwe en bestaande klanten kunnen ze nog via een Cloud Solution Provider (CSP) kopen.
+
+## Zou ik de inschrijfapp opnieuw bouwen?
+
+Ik zou de app behouden als leerlingen zich veilig kunnen inschrijven en de school de app kan beheren. Vóór een overstap vergelijk ik de licentiekosten met de bouw- en beheerkosten van een vervanger.
+
+| Oplossing | Wanneer ik die zou overwegen |
+| --- | --- |
+| Power Apps Basic met SharePoint of Microsoft Lists | Standaardconnectors en de bestaande machtigingen volstaan. Een functioneel beheerder kan de app onderhouden. |
+| Power Apps Premium met Dataverse | De relaties tussen gegevens, toegangsregels en werkstromen rechtvaardigen de extra kosten. |
+| [SharePoint Framework (SPFx)](https://learn.microsoft.com/nl-nl/sharepoint/dev/spfx/sharepoint-framework-overview) | De app hoort thuis in SharePoint of Teams. Via ondersteunde API’s kan de app gegevens uit Microsoft 365 gebruiken. De toestemming van de organisatie en de rechten van de gebruiker bepalen de toegang. |
+| [Een eigen ASP.NET Core-app op Azure](https://learn.microsoft.com/nl-nl/azure/architecture/web-apps/app-service/architectures/basic-web-app) | De school heeft eigen bedrijfsregels, koppelingen of een aparte database nodig. Een ontwikkelteam kan de app onderhouden. Leerlingen kunnen zich aanmelden met Microsoft Entra ID. |
+
+SPFx en eigen apps vragen om een eigenaar, versiebeheer, tests, toegangscontrole en onderhoud. Bij een eigen backend komen hosting en monitoring erbij.
+
+Een eigen interface kan nog steeds premiumdiensten van Power Platform aanroepen. Als alle aanvragen via één serviceaccount lopen, blijven de licentie-eisen voor indirect gebruik gelden. Microsoft noemt het bundelen van zulke verbindingen [multiplexing](https://learn.microsoft.com/nl-nl/power-platform/admin/power-automate-licensing/faqs#multiplexing).
+
+## Wat ik vóór februari controleer
+
+In Managed Environments [krijgen gebruikers sinds juni 2026 waarschuwingen](https://learn.microsoft.com/nl-nl/power-platform/admin/managed-environment-licensing). Vanaf februari 2027 voert Microsoft de strengere controles in. Zodra die controles gelden, verliezen gebruikers zonder passende licentie na de laatste waarschuwing de toegang. De app blijft staan. De gebruiker krijgt weer toegang zodra Power Apps een geldige licentie herkent.
+
+1. **Ga na wie de app heeft geopend.** Download in het Power Platform-beheercentrum het [rapport Actieve gebruikers](https://learn.microsoft.com/nl-nl/power-platform/admin/view-license-consumption-issues). Tel leerlingen en medewerkers apart. Bekijk voor de inschrijfmaand ook het rapport over ontbrekende licenties in Managed Environments. Vergelijk beide rapporten met de groep voor de volgende inschrijfronde.
+
+   Het tweede rapport toont alleen gebruikers die die maand een app hebben geopend. Na toewijzing van een licentie kan een naam nog op de lijst staan totdat de gebruiker weer een app opent.
+
+2. **Controleer de app en de omgeving apart.** [Power Automate Premium kan volstaan voor de omgeving](https://learn.microsoft.com/nl-nl/power-platform/admin/managed-environment-licensing). Die licentie alleen geeft geen recht op een premium-app in Power Apps. Bekijk de connectors en flows. Ga na of ICT via licenties per app capaciteit aan de omgeving heeft toegewezen. Microsoft noemt dat app-passen. De strengere controles gelden ook voor [modelgestuurde apps met Dataverse en maatwerkapps buiten het bereik van een Dynamics 365-licentie](https://learn.microsoft.com/nl-nl/power-platform/admin/powerapps-licensing-faq#licensing-compliance-for-power-apps).
+
+3. **Controleer [auto-claim](https://learn.microsoft.com/nl-nl/power-platform/admin/auto-claim-licensing#how-does-auto-claim-work-with-pay-as-you-go) voordat je licenties koopt.** Als het beleid voor de leerling geldt, gaat auto-claim vóór betalen naar gebruik. Power Apps wijst bij het openen van de app een beschikbare licentie toe. Neem de verwachte kosten op in de begroting voor 2027. Bepaal welke apps je wilt behouden, aanpassen of verplaatsen.
+
+4. **Test met twee leerlingaccounts.** Geef beide accounts dezelfde licenties en machtigingen als de leerlingen die zich gaan inschrijven. Schrijf je in met het eerste account. Controleer of je die inschrijving met het tweede account niet kunt zien of wijzigen. Laat de [functioneel eigenaar](../docs/admin-and-governance/permissions-and-ownership) de bevestiging en het overzicht voor de docent controleren. Spreek af wie incidenten afhandelt en hoelang je inschrijvingen bewaart.
+
+Vóór de inschrijfronde zou ik de docent ook het noodplan laten testen.
+
+Hoe schrijft een leerling zich in als de docent de app wel kan openen en de leerling niet?
+
+*Stand van zaken op 11 december 2026. De afspraken kunnen per school verschillen.*

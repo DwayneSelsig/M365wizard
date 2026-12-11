@@ -1,0 +1,171 @@
+---
+slug: power-apps-premium-in-education
+title: "Will every student need Power Apps Premium in 2027?"
+description: "Before buying Power Apps Premium for 1,000 students, I’d check where the app runs and how IT deploys updates. Microsoft tightens license checks in February 2027."
+authors: [dwayne]
+tags: [microsoft-365, microsoft-education, power-automate]
+---
+
+Suppose a teacher builds an app for 1,000 students to sign up for school activities. The app saves each registration in a SharePoint list. Does the school need to buy 1,000 Power Apps Premium licenses?
+
+Sharing the app with 1,000 students doesn’t make it a premium app. Here, the app and its flows use only standard connectors. In an unmanaged production environment, each student’s Microsoft 365 A3 or A5 license may be enough.
+
+Now IT decides to deploy updates through [Power Platform’s built-in pipelines](https://learn.microsoft.com/en-us/power-platform/alm/admin-deployment-hub). Microsoft requires a managed production environment for those pipelines. The students use the same app, but [A3 or A5 alone no longer meets the licensing requirements](https://learn.microsoft.com/en-us/power-platform/admin/managed-environment-licensing).
+
+[Microsoft tightens license checks starting in February 2027](https://learn.microsoft.com/en-us/power-platform/admin/powerapps-licensing-faq#licensing-compliance-for-power-apps). Before then, I’d find out which students already have a qualifying license. For the others, I’d compare the annual cost of Power Apps Premium, per-app licenses, and pay-as-you-go.
+
+<!-- truncate -->
+
+## Sharing one app with 1,000 students
+
+The teacher can [share a canvas app with a Microsoft Entra security group](https://learn.microsoft.com/en-us/power-apps/maker/canvas-apps/share-app). Microsoft recommends a group for more than 100 users. Sharing the app this way doesn’t require a Managed Environment.
+
+Power Platform groups apps and automated tasks (flows) in environments. IT can enable [Managed Environments](https://learn.microsoft.com/en-us/power-platform/admin/managed-environment-overview) to add controls for a whole environment. This also adds [license requirements for everyone running an app there](https://learn.microsoft.com/en-us/power-platform/admin/managed-environment-licensing).
+
+Microsoft 365 A3 and A5 include [limited rights to use Power Apps](https://www.microsoft.com/licensing/guidance/Power-Platform). These rights also apply to students covered by the Student Use Benefit. Students can use standard connectors to access services such as SharePoint. Power Apps Premium is a separate license.
+
+| What does the school use? | What do students need? |
+| --- | --- |
+| Standard connectors in production, with Managed Environments off | Existing A3 or A5 rights may be enough. |
+| The same app with Managed Environments on | Each student who opens it needs coverage for the environment. The teacher’s license covers only the teacher. |
+| The app uses a premium connector or connects to the full version of Microsoft Dataverse | Students need premium rights for the app itself, even with Managed Environments off. |
+
+If a Power Automate flow sends the confirmation, I’d check its connectors too. A flow can use a premium connector [even when the app says **Standard**](https://learn.microsoft.com/en-us/power-apps/maker/canvas-apps/license-designation).
+
+A student can open the app and still be unable to register. When the app saves a registration directly to SharePoint, it uses [the student’s own account](https://learn.microsoft.com/en-us/power-apps/maker/canvas-apps/connections-list). Each student needs permission to [add items to the list](https://support.microsoft.com/en-us/sharepoint/lists/data-and-lists/add-list-items). The same applies if a flow uses the student’s SharePoint connection.
+
+A flow can also use an [embedded SharePoint connection](https://learn.microsoft.com/en-us/power-automate/create-team-flows). The account for that connection needs permission to add items. Students can then register without direct write access to the list. Give that account only the permissions the flow needs. Have the flow [verify that the student ID belongs to the signed-in student](https://learn.microsoft.com/en-us/power-apps/maker/canvas-apps/using-logic-flows). That prevents students from signing up a classmate.
+
+```mermaid
+flowchart TD
+    accTitle: Which account needs permission to add a SharePoint item?
+    accDescr: The app writes as the student when it connects directly or a flow uses the student’s connection. With an embedded connection, the flow writes as the account linked to that connection.
+
+    App["Registration app"] -->|Directly| Student["Student account"]
+    App -->|Via a flow| Flow{"Which<br/>connection?"}
+    Flow -->|Student’s| Student
+    Flow -->|Embedded| Account["Account for<br/>the connection"]
+    Student --> List["Add an item to<br/>the SharePoint list"]
+    Account --> List
+```
+
+Students should see only their own registrations. Hiding classmates’ names in the app leaves [permissions on the SharePoint list](https://learn.microsoft.com/en-us/power-apps/maker/canvas-apps/share-app) unchanged. I’d check what students can see and change when they open the list directly.
+
+## Why would IT enable Managed Environments?
+
+I’d have the teacher test the app with a few colleagues first. In a Managed Environment, IT can [block sharing with security groups and limit sharing to a few people](https://learn.microsoft.com/en-us/power-platform/admin/managed-environment-sharing-limits). Apply that same rule in production and the teacher can’t share the app with the student group.
+
+A school district can [apply the same rules across several environments](https://learn.microsoft.com/en-us/power-platform/admin/environment-groups). IT can [block imports with critical errors](https://learn.microsoft.com/en-us/power-platform/admin/managed-environment-solution-checker). A [weekly report](https://learn.microsoft.com/en-us/power-platform/admin/managed-environment-usage-insights) flags apps and flows that have been idle.
+
+Before retiring the registration app, I’d look at the school calendar. The school may use it for just one month each year.
+
+Before registration opens, I’d check that the confirmation flow is still on. Power Automate can [turn off a cloud flow after 90 days without a trigger](https://learn.microsoft.com/en-us/power-automate/limits-and-config#retention-limits). This rule doesn’t apply if the owner has a premium license. Flows with a Power Automate Process or per-flow license are also exempt.
+
+To control which connectors can exchange data, I’d start with [data loss prevention (DLP) policies](https://learn.microsoft.com/en-us/power-platform/admin/prevent-data-loss). IT can set these for the entire organization or individual environments. They work with Managed Environments turned off too.
+
+In an unmanaged production environment, I’d limit [who can create apps](https://learn.microsoft.com/en-us/power-platform/admin/environments-overview#environment-roles) and publish updates. Choose an owner and a backup for the registration app. Before each registration period, have them review access to the app and the list.
+
+A colleague can take over the flow while it still uses the teacher’s SharePoint connection. Before the teacher leaves, I’d [check which account the flow uses](https://learn.microsoft.com/en-us/power-automate/guidance/coding-guidelines/understand-access-to-flows). If it’s the teacher’s, replace and test the connection before IT disables the account.
+
+## How the app gets from the teacher to the students
+
+The teacher can build the app in a managed developer environment. That choice alone doesn’t make the school’s production environment managed. [PowerPlatformTip compares these environments and explains routing](https://www.powerplatformtip.com/knowledge/managed-environments/).
+
+Since November 15, 2026, Microsoft has required [new developer environments to be managed](https://learn.microsoft.com/en-us/power-platform/admin/environments-overview). With [environment routing](https://learn.microsoft.com/en-us/power-platform/admin/default-environment-routing), IT can send teachers to their own developer environments. If a rule applies and the teacher has none, Power Platform creates one. By default, the teacher can share with up to five people. Sharing with security groups is off. The school’s default environment can stay unmanaged.
+
+In that personal developer environment, the teacher can build and preview the app without a premium license. Running the app or a flow there requires one. I’d have students use the production version of the app.
+
+:::warning[Check the environment type]
+
+In the Power Platform admin center, look for **Developer** under **Type** and **No** under **Managed**. [Microsoft is retiring these unmanaged developer environments](https://learn.microsoft.com/en-us/power-platform/important-changes-coming#deprecation-of-unmanaged-developer-environments-and-the-power-apps-developer-plan). Sandbox, production, trial, and default environments fall outside this change. Even a sandbox named “Development” is exempt.
+
+Microsoft starts marking these environments as suspended on December 15, 2026. They keep working during this warning period. Deletion starts on January 15, 2027. The exact dates vary by region.
+
+Before deletion, enable Managed Environments or move the work. After deletion, a tenant admin has 28 days to recover the environment. Enable Managed Environments after recovery to keep it.
+
+:::
+
+IT can [move the app into production by exporting and importing a solution](https://learn.microsoft.com/en-us/power-apps/maker/data-platform/import-update-export-solutions). This package contains the app and related components. [The development and production environments both need a Dataverse database](https://learn.microsoft.com/en-us/power-platform/alm/overview-alm) to store the solution. The app still saves registrations in SharePoint.
+
+The term *managed solution* describes the package. Importing it manually doesn’t switch on Managed Environments.
+
+IT can also automate releases with the [pipelines built into Power Platform](https://learn.microsoft.com/en-us/power-platform/alm/admin-deployment-hub). Microsoft requires every target environment to be managed. It began enforcing this in October 2026. IT can set the pipeline to convert an unmanaged target on the next deployment.
+
+Once the grace period and any extension end, the pipeline blocks updates to an unmanaged target. Students can still use the current version. If IT enables Managed Environments to deploy the update, students need coverage for the production environment.
+
+```mermaid
+flowchart TD
+    accTitle: How deployment affects licensing for the registration app
+    accDescr: The app and its flows use only standard connectors. A manual import can leave production unmanaged, so A3 or A5 may be enough. A built-in Power Platform pipeline requires managed production, where A3 or A5 alone is insufficient.
+
+    App["App and flows with<br/>standard connectors"] -->|Manual import| Keep["Production can<br/>stay unmanaged"]
+    App -->|Built-in pipeline| Manage["Production must<br/>be managed"]
+    Keep --> Basic["A3 or A5<br/>may be enough"]
+    Manage --> Extra["A3 or A5 alone<br/>isn’t enough"]
+```
+
+If IT can update this app safely without those pipelines, I’d keep production unmanaged. Agree on who tests each version and records what changed. If IT needs the pipelines, budget for user licenses, app passes, or pay-as-you-go.
+
+## What does the Dutch agreement cover?
+
+The [new global Microsoft 365 Education program](./2026-11-16-microsoft-365-education-licensing-security-automation.mdx) falls outside the Dutch collective agreement for 2027–2031. [SLBdiensten confirmed this on November 12, 2026](https://www.slbdiensten.nl/nieuws-overzicht/nieuw-microsoft-365-education-programma-voor-het-nederlandse-onderwijs-blijft-alles-tot-en-met-2031-hetzelfde/). Participating schools keep their terms, pricing arrangements, and student rights. They don’t have to switch to the new MA plans.
+
+I found no Dutch exemption from license checks in that announcement or in [Microsoft’s Power Apps FAQ](https://learn.microsoft.com/en-us/power-platform/admin/powerapps-licensing-faq#licensing-compliance-for-power-apps). I’d prepare for February 2027. Ask your licensing partner to confirm any exceptions in writing and check the price change separately.
+
+On January 1, 2027, [Microsoft raises two Power Apps Premium list prices](https://www.microsoft.com/en-us/licensing/news/power-apps-premium-price-update). The US prices below assume annual billing.
+
+| Plan | Monthly price per user through 2026 | From January 1, 2027 |
+| --- | --- | --- |
+| Power Apps Premium | $20 | $22 |
+| Power Apps Premium, [at least 2,000 new user licenses](https://learn.microsoft.com/en-us/power-platform/admin/powerapps-flow-licensing-faq#how-is-microsoft-power-apps-licensed) | $12 | $14 |
+
+Existing subscriptions keep their price through the current term. New prices apply to purchases and renewals for terms starting on or after January 1. Microsoft says education prices will follow commercial pricing changes. Eligible schools keep their discounts.
+
+[APS IT-diensten lists Power Apps Premium separately](https://www.apsitdiensten.nl/licenties/microsoft/power-automate-power-apps/power-automate-per-gebruiker) alongside its 2027–2031 base package for staff. Ask for your school’s staff and student rates. For illustration, take €1 per person per month. That adds up to €1,200 a year for 100 staff members. For 1,000 students, it’s €12,000.
+
+For the annual registration period, I’d look at [pay-as-you-go](https://learn.microsoft.com/en-us/power-platform/admin/pay-as-you-go-meters#power-apps-per-app-meter). Microsoft counts each billable user once per app per month. If a student switches activities that same month, the school doesn’t pay twice.
+
+I’d check how many of the 1,000 students already have Power Apps rights through Microsoft 365. If the app uses only standard connectors, the meter excludes those students.
+
+If the app [starts the confirmation flow directly](https://learn.microsoft.com/en-us/power-platform/admin/pay-as-you-go-meters#flows-running-in-the-context-of-an-app), Microsoft charges no extra fee for that run. The Power Apps per-app meter meets the [licensing requirement for the app in a Managed Environment](https://learn.microsoft.com/en-us/power-platform/admin/managed-environment-licensing). For flows in that environment, the meter alone isn’t enough.
+
+Before switching, I’d check what the school already pays for. Once IT enables pay-as-you-go, Power Apps ignores the app passes assigned to that environment. The same applies to [Power Automate Process licenses assigned to cloud flows there](https://learn.microsoft.com/en-us/power-platform/admin/pay-as-you-go-meters#power-automate-meters-preview).
+
+I’d ask the licensing partner which license covers the confirmation flow and what the app and flow cost together.
+
+Check availability of [Power Apps per app licenses](https://www.microsoft.com/en-us/licensing/news/power-app-per-app-end-of-sale) too. Microsoft stopped selling them to new customers in some channels. Existing Enterprise customers using them can renew. New and existing Cloud Solution Provider (CSP) customers can still buy them.
+
+## Would I rebuild the registration app?
+
+I’d keep the existing app if students can register safely and the school can support it. Before switching, I’d compare the license bill with the cost of building and maintaining a replacement.
+
+| Option | When I’d consider it |
+| --- | --- |
+| Power Apps Basic with SharePoint or Microsoft Lists | Standard connectors and existing permissions suffice. An application manager can maintain the app. |
+| Power Apps Premium with Dataverse | Relationships between records, access rules, and workflows justify the additional cost. |
+| [SharePoint Framework (SPFx)](https://learn.microsoft.com/en-us/sharepoint/dev/spfx/sharepoint-framework-overview) | The app belongs in SharePoint or Teams. It can use Microsoft 365 data through supported APIs. Access depends on tenant consent and user permissions. |
+| [A custom ASP.NET Core app on Azure](https://learn.microsoft.com/en-us/azure/architecture/web-apps/app-service/architectures/basic-web-app) | The school needs custom logic, integrations, or its own database. A development team can maintain the app. Students can sign in with Microsoft Entra ID. |
+
+SPFx and custom apps need an owner, version control, testing, access checks, and maintenance. A separate backend adds hosting and monitoring costs.
+
+A custom interface might still call premium Power Platform services. Routing everyone’s requests through one service account doesn’t remove licensing requirements for indirect use. Microsoft calls pooling connections this way [multiplexing](https://learn.microsoft.com/en-us/power-platform/admin/power-automate-licensing/faqs#multiplexing).
+
+## What I’d check before February
+
+In Managed Environments, [users have seen warnings since June 2026](https://learn.microsoft.com/en-us/power-platform/admin/managed-environment-licensing). Microsoft starts rolling out stricter checks in February 2027. Once they apply, users without the required license lose access after the final warning. The app stays in place. Users regain access when Power Apps detects a valid license.
+
+1. **Find out who opened the app.** Download the [Active users report](https://learn.microsoft.com/en-us/power-platform/admin/view-license-consumption-issues) in the Power Platform admin center. Count students and staff separately. Also check the report on missing licenses in Managed Environments. Select the month when registration was open. Compare both reports with the group for the next registration period.
+
+   The second report only includes people who opened an app that month. After IT assigns a license, the user may stay on the list until they open an app again.
+
+2. **Check the app and its environment separately.** [Power Automate Premium can cover the environment](https://learn.microsoft.com/en-us/power-platform/admin/managed-environment-licensing). On its own, it doesn’t cover a premium app in Power Apps. Review the connectors and flows. Check whether IT allocated capacity to the environment through per-app licenses (app passes). Microsoft’s stricter checks also cover [model-driven apps that use Dataverse and custom apps outside the scope of a Dynamics 365 license](https://learn.microsoft.com/en-us/power-platform/admin/powerapps-licensing-faq#licensing-compliance-for-power-apps).
+
+3. **Review [auto-claim policies](https://learn.microsoft.com/en-us/power-platform/admin/auto-claim-licensing#how-does-auto-claim-work-with-pay-as-you-go) before buying licenses.** If the policy applies, auto-claim takes priority over pay-as-you-go. Power Apps assigns an available license when the student opens the app. Include the expected cost in the 2027 budget. Decide which apps to keep, change, or move.
+
+4. **Test with two student accounts.** Give both the same licenses and permissions as the students who will register. Register with one account. Check that the other account can’t view or change that registration. Ask the [app owner](../docs/admin-and-governance/permissions-and-ownership) to verify the confirmation and the teacher’s list. Agree on who handles incidents and how long to keep registrations.
+
+Before registration opens, I’d ask the teacher to test the backup plan.
+
+How does a student sign up if the teacher can open the app but the student can’t?
+
+*As of December 11, 2026. Contract terms can vary by school.*
