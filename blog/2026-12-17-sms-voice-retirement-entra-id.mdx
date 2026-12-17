@@ -1,0 +1,79 @@
+---
+slug: sms-voice-retirement-entra-id
+title: "Who can sign in to Microsoft Entra ID without SMS or a phone call?"
+description: "Microsoft is ending its sign-in checks by text and phone. Can you also reset your password without a text or a call?"
+authors: [dwayne]
+tags: [microsoft-365, security, microsoft-education]
+---
+
+Microsoft is [ending its sign-in checks by text and phone](https://learn.microsoft.com/en-us/entra/identity/authentication/concept-sms-voice-retirement) in Microsoft Entra ID. The change starts on February 1, 2027. The first group includes internal guests. For Global Administrators and external users, the change starts on July 1, 2027.
+
+You may already sign in without a text or a phone call. You might still need a text message to reset your password. That’s why I’d test sign-in and password reset separately before February.
+
+<!-- truncate -->
+
+## What changes when you sign in?
+
+You can [keep using another sign-in method](https://learn.microsoft.com/en-us/entra/identity/authentication/concept-sms-voice-retirement-experience) you’ve already set up. Examples include Windows Hello for Business and codes from Microsoft Authenticator. Check that your method works on your device and in the app. Your school’s [access rules](../docs/admin-and-governance/conditional-access) must allow it too.
+
+Sometimes you need an extra check to sign in. This is part of multifactor authentication (MFA). If a text or call from Microsoft is your only option, you’ll need a [passkey](https://learn.microsoft.com/en-us/entra/identity/authentication/concept-authentication-passkeys-fido2). It’s a digital key that lets you sign in without a password.
+
+Microsoft can still text or call you to check your identity during setup. You can only continue once you’ve set up the passkey. If your device or browser can’t do this, you’ll need another way to sign in.
+
+IT can temporarily stop Microsoft from enabling passkeys automatically. The IT team can also turn off reminders to set up a passkey. The dates for texts and calls stay the same.
+
+If you use a VPN to reach the school network, test that connection separately. [VPN connections that use the Network Policy Server (NPS) extension and RADIUS](https://learn.microsoft.com/en-us/entra/identity/authentication/concept-sms-voice-retirement-experience#what-happens-to-nps-and-radius) don’t support passkeys.
+
+Schools can still use texts or calls for some checks. One option is [Choose Your Own Telephony Provider (CYOT)](https://learn.microsoft.com/en-us/entra/identity/authentication/concept-sms-voice-retirement). Before the change, IT must move those users to a provider Microsoft supports. With CYOT, an SMS code alone won’t let you sign in.
+
+## How students and teachers sign in on shared PCs
+
+A passkey saved only on one PC won’t work on antoher PC. Students and teachers can use a passkey on their phone instead.
+
+On the shared PC, they open the school app in a browser. They [scan the QR code](https://learn.microsoft.com/en-us/entra/identity/authentication/how-to-sign-in-passkey) with their phone and confirm the sign-in on the phone. Both devices need Bluetooth and internet access. They don’t have to open their password manager on the shared PC.
+
+I’d consider a [synced passkey](https://learn.microsoft.com/en-us/entra/identity/authentication/how-to-synced-passkeys) for students and teachers who often switch PCs. First check that the school allows it. Their password manager can put the same passkey on their own phone and tablet.
+
+Students without smartphones can carry a [FIDO2 security key](https://learn.microsoft.com/en-us/entra/identity/authentication/how-to-deploy-phishing-resistant-passwordless-authentication). This small device holds their passkey. I’d test it on each computer they use.
+
+## What I’d choose for school leaders
+
+For school leaders, I prefer a [device-bound passkey](https://learn.microsoft.com/en-us/entra/identity/authentication/concept-authentication-passkeys-fido2). It stays on one phone or security key. A personal password manager can’t copy it to other devices.
+
+I’d use Microsoft Authenticator or a security key such as a [YubiKey 5](https://learn.microsoft.com/en-us/entra/identity/authentication/concept-fido2-hardware-vendor). With Authenticator, school leaders can also [use a QR code on a shared PC](https://learn.microsoft.com/en-us/entra/identity/authentication/how-to-sign-in-passkey-authenticator).
+
+On their own school PC, I’d set up [Windows Hello for Business](https://learn.microsoft.com/en-us/entra/identity/authentication/how-to-authentication-entra-passkeys-on-windows). It gives them another way to sign in to Windows and school apps.
+
+If that PC doesn’t have Windows Hello for Business, check the school’s rules. They may allow a Microsoft Entra passkey that stays on the PC. You sign in to Windows first, then use the passkey for apps.
+
+Adding a PC to Microsoft Intune doesn’t create a passkey. Intune can check whether the PC meets the school’s security rules. The school can use [Conditional Access](https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-all-users-device-compliance) to block access if the PC fails that check.
+
+## A second passkey as a backup
+
+I recommend [setting up two passkeys](https://learn.microsoft.com/en-us/entra/backup/recover-user-secrets). Use one for everyday sign-ins. Keep the second as a backup.
+
+If you normally sign in with your phone, I’d put the second passkey on a separate security key. Syncing your first passkey to a tablet doesn’t create a second one.
+
+Turn off your phone and try signing in with the backup key. That way, you’ll know you can sign in without calling IT if you lose your phone. If the school allows it, you can also [set up a passkey on your new phone](https://learn.microsoft.com/en-us/entra/identity/authentication/how-to-authentication-passkeys-fido2) yourself.
+
+## What if a student forgets their password?
+
+Schools can let students reset their own password. Microsoft calls this self-service password reset (SSPR).
+
+Each group gets [50 extra days for SSPR](https://learn.microsoft.com/en-us/entra/identity/authentication/concept-sms-voice-retirement-experience#what-happens-to-sspr). The 50 days start when sign-in changes for that group at your school. After 50 days, Microsoft stops sending texts and making calls for password resets too. [A FIDO2 security key can’t be used for SSPR](https://learn.microsoft.com/en-us/entra/identity/authentication/overview-authentication).
+
+Students who still have their key can sign in with it. A separate setting lets them choose a new password under **Security info**. They don’t need to enter their old password.
+
+The student needs a Microsoft Entra ID P1 or P2 license. IT must turn on the setting [Allow password change after secure sign-in](https://learn.microsoft.com/en-us/entra/identity/authentication/concept-sspr-howitworks). This setting is off by default. It applies to everyone in the same Microsoft Entra environment.
+
+Some schools manage passwords in their own Active Directory. In that case, test *password writeback*. This feature updates the password in Active Directory too.
+
+## What I’d check before February
+
+In the Microsoft Entra admin center, open [Entra ID > Authentication methods > Activity](https://learn.microsoft.com/en-us/entra/identity/authentication/howto-authentication-methods-activity). Check **Registration** to see which methods people have set up. Compare those with the methods shown under **Usage**. You need Microsoft Entra ID P1 or P2 to see usage data.
+
+Find out who still needs a text or call to sign in. Check how many methods your school requires for a password reset. Who will have too few left after the change?
+
+Ask students and staff to sign in on their usual computers. Have them try a password reset there too.
+
+Test how a student can sign in again after losing their only key. Agree with the help desk on who will check the student’s identity. Decide who will help the student set up a new key.

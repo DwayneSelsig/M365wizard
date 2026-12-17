@@ -1,0 +1,79 @@
+---
+slug: sms-voice-retirement-entra-id
+title: "Wie kan straks nog zonder sms of telefoontje inloggen bij Microsoft Entra ID?"
+description: "Microsoft stopt met sms’jes en telefoontjes bij het inloggen. Kun je straks ook zonder sms of telefoontje je wachtwoord herstellen?"
+authors: [dwayne]
+tags: [microsoft-365, security, microsoft-education]
+---
+
+Microsoft stopt met [inlogcontroles via sms en telefoon](https://learn.microsoft.com/nl-nl/entra/identity/authentication/concept-sms-voice-retirement) in Microsoft Entra ID. Dat gebeurt in stappen vanaf 1 februari 2027. Ook interne gasten vallen in de eerste groep. Global Administrators en externe gebruikers zijn vanaf 1 juli 2027 aan de beurt.
+
+Misschien log je al in zonder sms of telefoontje. Toch kun je nog een sms-code nodig hebben om je wachtwoord te herstellen. Daarom zou ik vóór februari het inloggen en het wachtwoordherstel apart testen.
+
+<!-- truncate -->
+
+## Wat verandert er bij het inloggen?
+
+Je kunt [een andere inlogmethode blijven gebruiken](https://learn.microsoft.com/nl-nl/entra/identity/authentication/concept-sms-voice-retirement-experience) als je die al hebt ingesteld. Denk aan Windows Hello for Business of een code uit Microsoft Authenticator. Controleer of die methode werkt op je apparaat en in de app. Ook de [toegangsregels van je school](../docs/admin-and-governance/conditional-access) moeten die methode toestaan.
+
+Soms is bij het inloggen een extra controle nodig. Dat hoort bij meervoudige verificatie (MFA). Als alleen een sms of telefoontje van Microsoft werkt, heb je een [passkey](https://learn.microsoft.com/nl-nl/entra/identity/authentication/concept-authentication-passkeys-fido2) nodig. Dat is een digitale sleutel waarmee je zonder wachtwoord inlogt.
+
+Tijdens het instellen kan Microsoft nog via sms of telefoon controleren wie je bent. Je kunt pas verder als je de passkey hebt ingesteld. Kan dat niet op je apparaat of in je browser? Dan heb je een andere manier nodig om in te loggen.
+
+ICT kan tijdelijk voorkomen dat Microsoft passkeys automatisch inschakelt. Ook kan ICT de herinneringen om een passkey in te stellen uitzetten. De planning blijft in beide gevallen gelijk.
+
+Gebruik je een VPN om verbinding te maken met het schoolnetwerk? Test die verbinding dan apart. [VPN-verbindingen via de NPS-extensie (Network Policy Server) en RADIUS](https://learn.microsoft.com/nl-nl/entra/identity/authentication/concept-sms-voice-retirement-experience#what-happens-to-nps-and-radius) werken niet met passkeys.
+
+Voor sommige controles kunnen scholen sms of telefoon blijven gebruiken. Een optie is [Choose Your Own Telephony Provider (CYOT)](https://learn.microsoft.com/nl-nl/entra/identity/authentication/concept-sms-voice-retirement). ICT moet de gebruikers vóór de wijziging overzetten naar een aanbieder die Microsoft ondersteunt. Met CYOT kun je niet inloggen met alleen een sms-code.
+
+## Hoe leerlingen en docenten inloggen op gedeelde computers
+
+Een passkey die alleen op één pc staat, werkt niet op een andere pc. Leerlingen en docenten kunnen ook een passkey op hun telefoon gebruiken.
+
+Op de gedeelde pc openen ze de schoolapp in de browser. Ze [scannen de QR-code](https://learn.microsoft.com/nl-nl/entra/identity/authentication/how-to-sign-in-passkey) met hun telefoon en bevestigen daar de aanmelding. Beide apparaten hebben Bluetooth en internet nodig. Ze hoeven hun wachtwoordmanager niet op de gedeelde pc te openen.
+
+Voor leerlingen en docenten die vaak van pc wisselen, overweeg ik een [gesynchroniseerde passkey](https://learn.microsoft.com/nl-nl/entra/identity/authentication/how-to-synced-passkeys). Controleer eerst of de school dit toestaat. Hun wachtwoordmanager kan dan dezelfde passkey op hun eigen telefoon en tablet zetten.
+
+Leerlingen zonder smartphone kunnen een [FIDO2-beveiligingssleutel](https://learn.microsoft.com/nl-nl/entra/identity/authentication/how-to-deploy-phishing-resistant-passwordless-authentication) meenemen. Op dat kleine apparaat staat hun passkey. Ik zou de sleutel testen op alle computers waarop ze werken.
+
+## Wat ik voor de schoolleiding zou kiezen
+
+Voor de schoolleiding kies ik liever een [apparaatgebonden passkey](https://learn.microsoft.com/nl-nl/entra/identity/authentication/concept-authentication-passkeys-fido2). Die blijft op één telefoon of beveiligingssleutel. Een persoonlijke wachtwoordmanager kan de passkey niet naar andere apparaten kopiëren.
+
+Ik zou Microsoft Authenticator gebruiken of een beveiligingssleutel zoals een [YubiKey 5](https://learn.microsoft.com/nl-nl/entra/identity/authentication/concept-fido2-hardware-vendor). Met Authenticator kunnen schoolleiders ook [via een QR-code inloggen op een gedeelde pc](https://learn.microsoft.com/nl-nl/entra/identity/authentication/how-to-sign-in-passkey-authenticator).
+
+Op hun vaste pc zou ik [Windows Hello for Business](https://learn.microsoft.com/nl-nl/entra/identity/authentication/how-to-authentication-entra-passkeys-on-windows) instellen. Daarmee hebben ze een extra manier om in te loggen bij Windows en schoolapps.
+
+Heeft de pc geen Windows Hello for Business? Kijk dan of de school een Microsoft Entra-passkey op de pc toestaat. Die passkey blijft op die ene pc. Je logt eerst in bij Windows. Daarna kun je de passkey voor apps gebruiken.
+
+Een pc aanmelden bij Microsoft Intune levert geen passkey op. Intune kan controleren of de pc voldoet aan de beveiligingseisen van de school. Voldoet de pc niet aan die eisen? Dan kan de school via [voorwaardelijke toegang](https://learn.microsoft.com/nl-nl/entra/identity/conditional-access/policy-all-users-device-compliance) het inloggen blokkeren.
+
+## Een tweede passkey als reservesleutel
+
+Ik adviseer om [twee passkeys in te stellen](https://learn.microsoft.com/nl-nl/entra/backup/recover-user-secrets). De eerste gebruik je dagelijks. De tweede is je reservesleutel.
+
+Log je meestal in met je telefoon? Dan zou ik de tweede passkey op een aparte beveiligingssleutel zetten. Door je eerste passkey naar je tablet te synchroniseren, krijg je geen tweede passkey.
+
+Zet je telefoon eens uit en log in met je reservesleutel. Zo weet je of je zonder hulp van ICT kunt inloggen als je je telefoon kwijtraakt. Als de school het toestaat, kun je ook [zelf een passkey op je nieuwe telefoon instellen](https://learn.microsoft.com/nl-nl/entra/identity/authentication/how-to-authentication-passkeys-fido2).
+
+## Wat als een leerling het wachtwoord vergeet?
+
+Een school kan leerlingen zelf hun wachtwoord laten herstellen. Microsoft noemt dit zelfstandig wachtwoordherstel (SSPR).
+
+Elke groep krijgt voor SSPR [50 dagen extra](https://learn.microsoft.com/nl-nl/entra/identity/authentication/concept-sms-voice-retirement-experience#what-happens-to-sspr). Die periode begint zodra het inloggen voor die groep op jouw school verandert. Na 50 dagen stopt Microsoft ook met sms’jes en telefoontjes voor wachtwoordherstel. [Een FIDO2-sleutel kun je niet gebruiken voor SSPR](https://learn.microsoft.com/nl-nl/entra/identity/authentication/overview-authentication).
+
+Een leerling die de sleutel nog heeft, kan ermee inloggen. Met een aparte instelling kan de leerling bij **Beveiligingsgegevens** een nieuw wachtwoord kiezen. Het oude wachtwoord is daarvoor niet nodig.
+
+De leerling heeft een Microsoft Entra ID P1- of P2-licentie nodig. ICT moet de instelling [Wachtwoordwijziging toestaan na beveiligde aanmelding](https://learn.microsoft.com/nl-nl/entra/identity/authentication/concept-sspr-howitworks) inschakelen. Die instelling staat standaard uit en geldt voor iedereen in dezelfde Microsoft Entra-omgeving.
+
+Sommige scholen beheren wachtwoorden in hun eigen Active Directory. Test dan of *password writeback* werkt. Die functie past het wachtwoord ook in Active Directory aan.
+
+## Wat ik vóór februari zou controleren
+
+Open in het Microsoft Entra-beheercentrum [Entra ID > Authenticatiemethoden > Activiteit](https://learn.microsoft.com/nl-nl/entra/identity/authentication/howto-authentication-methods-activity). Onder **Registratie** zie je welke methoden mensen hebben ingesteld. Vergelijk die met de methoden onder **Gebruik**. Voor de gebruiksgegevens heb je Microsoft Entra ID P1 of P2 nodig.
+
+Ga na wie nog een sms of telefoontje nodig heeft om in te loggen. Controleer hoeveel methoden je school eist voor wachtwoordherstel. Wie houdt er straks te weinig over?
+
+Laat leerlingen en medewerkers inloggen op de computers waarop ze normaal werken. Laat ze daar ook een wachtwoord herstellen.
+
+Test hoe een leerling weer kan inloggen als de enige sleutel kwijt is. Spreek met de helpdesk af wie de identiteit van de leerling controleert. Bepaal ook wie de leerling helpt om een nieuwe sleutel in te stellen.
