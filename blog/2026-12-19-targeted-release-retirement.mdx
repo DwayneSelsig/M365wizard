@@ -1,0 +1,63 @@
+---
+slug: targeted-release-retirement
+title: "Who will test Microsoft 365 updates when Targeted Release ends?"
+description: "With Deferred release, Microsoft delays some updates by about 30 days. Your pilot group may have much less time to test them."
+authors: [dwayne]
+tags: [microsoft-365, microsoft-education, microsoft-teams, sharepoint]
+---
+
+Microsoft will [retire Targeted Release](https://learn.microsoft.com/en-us/microsoft-365/change-management/targeted-release-retirement?view=o365-worldwide) in commercial clouds in January 2027. If you use it to test changes in Microsoft Teams or SharePoint, check your pilot group’s release preferences before January.
+
+I’d put the pilot group on Standard release. To give them time to test, I’d choose Deferred release for everyone else. I wouldn’t count on having 30 days, though.
+
+<!-- truncate -->
+
+## What happens to your pilot group?
+
+In commercial clouds, Targeted Release assignments have been read-only since November 2026. They stay in effect until January 2027. In government clouds, assignments become read-only in January 2027. Targeted Release ends there in February 2027.
+
+After Targeted Release ends, Microsoft uses each person’s existing setting for Standard or Deferred release. If everyone is on Standard release, your pilot group no longer gets priority.
+
+| Option | When do users get a new feature? |
+| --- | --- |
+| Standard release | During the regular rollout, once the feature is generally available. |
+| Deferred release | About 30 days after the Standard rollout starts. Only certain major updates qualify. |
+| Frontier | Before general availability, for features Microsoft offers in preview. |
+
+To try previews, sign up for Frontier separately. It’s currently unavailable in government clouds. The update channels for installed Microsoft 365 Apps and Windows stay the same.
+
+## How much time do you have to test?
+
+Microsoft [starts counting the 30 days](https://learn.microsoft.com/en-us/microsoft-365/change-management/release-options-faq?view=o365-worldwide) when the worldwide rollout to Standard release users begins. It can take weeks for the feature to reach your pilot group.
+
+Suppose the rollout starts on January 4. Your pilot group gets the feature on January 22. Deferred release would start around February 3. That leaves your group about 12 days to test.
+
+```mermaid
+flowchart LR
+    accTitle: Example rollout with 12 days to test
+    accDescr: The worldwide rollout starts on January 4. The pilot group gets the feature on January 22, about 12 days before Deferred release starts.
+
+    Start["<b>January 4</b><br/>Standard release<br/>starts worldwide"]
+    Pilot["<b>January 22</b><br/>Pilot group<br/>starts testing"]
+    Later["<b>Around February 3</b><br/>Deferred release<br/>starts"]
+    Start -->|18 days| Pilot
+    Pilot -->|12 days| Later
+```
+
+Look for [both tags in Message center](https://learn.microsoft.com/en-us/microsoft-365/change-management/configure-release-options?view=o365-worldwide). Deferred release applies only to updates tagged *Major update* and *Deferred feature*. You can’t pick individual features to delay.
+
+:::warning[Updates can still arrive during tests and exams]
+
+Security fixes and routine bug fixes follow the Standard release schedule. Some changes affect everyone in the same Microsoft 365 environment at once.
+
+:::
+
+## Who I’d include in a pilot group
+
+In a large organization that needs extra time, I’d make Deferred release the default. At a school, I’d put IT staff and application managers on Standard release. I’d also include staff and students who use Teams and SharePoint in different ways.
+
+In the Microsoft 365 admin center, go to [Settings > Org settings > Organization profile > Release preferences](https://learn.microsoft.com/en-us/microsoft-365/change-management/configure-release-options?view=o365-worldwide). You can make exceptions for up to 10,000 users. Members of assigned security groups count toward that limit. You can’t use nested groups.
+
+Before switching users to Deferred release, check which new features they already use. They may temporarily lose access to features that haven’t reached Deferred release yet.
+
+In this example, I’d ask staff and students to follow the school’s instructions on January 22. If a step no longer works, the application manager has until about February 3 to update the instructions.

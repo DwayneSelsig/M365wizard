@@ -1,0 +1,63 @@
+---
+slug: targeted-release-retirement
+title: "Wie test de updates voor Microsoft 365 als Targeted Release stopt?"
+description: "Met Deferred release stelt Microsoft sommige updates ongeveer 30 dagen uit. Je pilotgroep heeft soms veel minder tijd om ze te testen."
+authors: [dwayne]
+tags: [microsoft-365, microsoft-education, microsoft-teams, sharepoint]
+---
+
+In januari 2027 [stopt Microsoft met Targeted Release](https://learn.microsoft.com/nl-nl/microsoft-365/change-management/targeted-release-retirement?view=o365-worldwide) in commerciële cloudomgevingen. Gebruik je die optie om wijzigingen in Microsoft Teams of SharePoint te testen? Controleer dan vóór januari de releasevoorkeuren van je pilotgroep.
+
+Ik zou voor de pilotgroep Standard release kiezen. Met Deferred release voor de rest van de organisatie geef je de groep tijd om te testen. Op 30 dagen testtijd zou ik alleen niet rekenen.
+
+<!-- truncate -->
+
+## Wat gebeurt er met je pilotgroep?
+
+In commerciële cloudomgevingen kun je de toewijzingen voor Targeted Release sinds november 2026 alleen nog bekijken. Ze blijven geldig tot januari 2027. In overheidsclouds kun je de toewijzingen vanaf januari 2027 alleen nog bekijken. Daar stopt Targeted Release in februari 2027.
+
+Zodra Targeted Release stopt, geldt per gebruiker de bestaande instelling voor Standard release of Deferred release. Als iedereen op Standard release staat, heeft je pilotgroep geen voorrang meer.
+
+| Optie | Wanneer krijgt de gebruiker een nieuwe functie? |
+| --- | --- |
+| Standard release | Tijdens de reguliere uitrol, zodra de functie algemeen beschikbaar is. |
+| Deferred release | Ongeveer 30 dagen na de start van de uitrol via Standard release. Dit geldt alleen voor bepaalde grote updates. |
+| Frontier | Voordat de functie algemeen beschikbaar is, als Microsoft er een preview van aanbiedt. |
+
+Voor previews meld je gebruikers apart aan bij Frontier. In overheidsclouds is Frontier op dit moment niet beschikbaar. De updatekanalen voor geïnstalleerde Microsoft 365 Apps en Windows blijven hetzelfde.
+
+## Hoeveel tijd heb je om te testen?
+
+Microsoft [telt de 30 dagen](https://learn.microsoft.com/nl-nl/microsoft-365/change-management/release-options-faq?view=o365-worldwide) vanaf de start van de wereldwijde uitrol via Standard release. Het kan weken duren voordat je pilotgroep de functie krijgt.
+
+Stel dat de uitrol op 4 januari begint. Je pilotgroep krijgt de functie op 22 januari. De uitrol via Deferred release begint dan rond 3 februari. Je groep heeft dus ongeveer 12 dagen om te testen.
+
+```mermaid
+flowchart LR
+    accTitle: Voorbeeld van een uitrol met 12 dagen testtijd
+    accDescr: De wereldwijde uitrol begint op 4 januari. De pilotgroep krijgt de functie op 22 januari, ongeveer 12 dagen voor de start van Deferred release.
+
+    Start["<b>4 januari</b><br/>Wereldwijde start<br/>Standard release"]
+    Pilot["<b>22 januari</b><br/>Pilotgroep<br/>begint met testen"]
+    Later["<b>Rond 3 februari</b><br/>Start van<br/>Deferred release"]
+    Start -->|18 dagen| Pilot
+    Pilot -->|12 dagen| Later
+```
+
+Controleer de [labels in het Berichtencentrum](https://learn.microsoft.com/nl-nl/microsoft-365/change-management/configure-release-options?view=o365-worldwide). Deferred release geldt alleen voor updates met zowel het label *Major update* als het label *Deferred feature*. Je kunt niet per functie kiezen voor uitstel.
+
+:::warning[Ook updates tijdens toets- en examenweken]
+
+Beveiligingsupdates en gewone bugfixes volgen het schema van Standard release. Sommige wijzigingen gelden voor iedereen in dezelfde Microsoft 365-omgeving tegelijk.
+
+:::
+
+## Wie ik in de pilotgroep zou opnemen
+
+In een grote organisatie die extra tijd nodig heeft, zou ik Deferred release als standaard instellen. Op een school zou ik voor ICT en functioneel beheer Standard release kiezen. Ook zou ik medewerkers en leerlingen laten meedoen die Teams en SharePoint op verschillende manieren gebruiken.
+
+Ga in het Microsoft 365-beheercentrum naar [Instellingen > Organisatie-instellingen > Organisatieprofiel > Releasevoorkeuren](https://learn.microsoft.com/nl-nl/microsoft-365/change-management/configure-release-options?view=o365-worldwide). Je kunt voor maximaal 10.000 gebruikers een uitzondering maken. Leden van toegewezen beveiligingsgroepen tellen mee. Je kunt geen geneste groepen gebruiken.
+
+Controleer vóór de overstap naar Deferred release welke nieuwe functies mensen al gebruiken. Ze kunnen tijdelijk de toegang verliezen tot functies die nog niet via Deferred release beschikbaar zijn.
+
+In het voorbeeld zou ik medewerkers en leerlingen op 22 januari de instructies van school laten volgen. Als een stap niet meer klopt, heeft functioneel beheer tot ongeveer 3 februari om de instructies aan te passen.
