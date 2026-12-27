@@ -1,0 +1,47 @@
+---
+slug: teams-private-channels-disabled-accounts
+title: "Back in Teams but missing your private channels?"
+description: "After IT re-enables your account, Microsoft Teams restores your team memberships. You need to request access to each private channel again."
+authors: [dwayne]
+tags: [microsoft-365, microsoft-teams, microsoft-education, security]
+---
+
+An employee goes on leave. IT disables their account and re-enables it when they return. The employee can sign in to Microsoft Teams again, but several private channels are missing.
+
+Teams won’t automatically add you back to private channels. For each channel you still need, ask the owner to restore your access. I wouldn’t wait for the next team access review.
+
+<!-- truncate -->
+
+When IT disables sign-in for your account, Teams removes you from all your teams and their private channels. Once IT re-enables your account, Teams [restores your team memberships automatically](https://learn.microsoft.com/en-us/troubleshoot/microsoftteams/channels/logon-reenabled-user-not-see-previous-joined-teams). This can take 24 to 48 hours.
+
+Each [private channel](https://learn.microsoft.com/en-us/microsoftteams/private-channels) has its own member list and SharePoint site. The channel and its files can still be there even if you can’t see them.
+
+Microsoft says Teams works this way by design. A [Microsoft Tech Community post from February 2022](https://techcommunity.microsoft.com/discussions/microsoftteams/users-get-kicked-out-from-teams-private-channels-when-they-are-blocked-on-active/3121666) describes the same problem.
+
+## What does an access review cover?
+
+In a [Microsoft Entra access review](https://learn.microsoft.com/en-us/entra/id-governance/create-access-review), you can decide who should stay in the [Microsoft 365 group behind the team](https://learn.microsoft.com/en-us/microsoftteams/office-365-groups). Each review starts with a snapshot of membership. Changes during the review show up in the next round.
+
+Approving the employee’s team membership won’t restore access to a private channel. The channel owner reviews the request for access separately.
+
+A denial takes effect when [the review results are applied](https://learn.microsoft.com/en-us/entra/id-governance/complete-access-review). If that removes the employee from the team, they also lose access to its private channels. In dynamic groups, membership rules determine who stays.
+
+With [No sign-in within 30 days](https://learn.microsoft.com/en-us/entra/id-governance/create-access-review) enabled, Microsoft Entra recommends denying access after 30 days without a sign-in. Extended leave could explain that inactivity. Before accepting the recommendation, I’d check what access the employee will need when they return.
+
+## Private channel governance during and after leave
+
+During a [regular team review](../docs/admin-and-governance/teams-governance#review-members-guests-and-direct-sharing), I’d ask private channel owners to check who still needs access. By then, the employee on leave is already missing from the channel’s member list.
+
+Before IT disables the account, I’d list the private channels the employee might need again. Note who owns each channel and agree on who will contact the owners when the employee returns. I’d do the same if a student temporarily withdraws from school.
+
+:::warning[When should you disable the account?]
+
+I wouldn’t disable an account just because a sign-in looks unusual. If Microsoft Entra ID Protection flags the sign-in, check the device and location in the [Risky sign-ins report](https://learn.microsoft.com/en-us/entra/id-protection/concept-risk-reports#risky-sign-ins).
+
+If you need to disable the account because of a [confirmed security incident](https://learn.microsoft.com/en-us/entra/id-protection/howto-identity-protection-investigate-risk), do it right away. You can check channel memberships later.
+
+:::
+
+If a private channel is missing, check the team’s member list first. Ask the channel owner to check the channel’s list too. To find out what changed, IT can review the available [Teams audit records in Microsoft Purview](https://learn.microsoft.com/en-us/purview/audit-teams-audit-log-events).
+
+Once the employee or student rejoins the team, the channel owner can review the request. If the person still needs access, the owner can add them back. Record the decision and date for each channel.

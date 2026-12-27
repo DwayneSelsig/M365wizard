@@ -1,0 +1,47 @@
+---
+slug: teams-private-channels-disabled-accounts
+title: "Weer in Teams, maar waar zijn je privékanalen?"
+description: "Nadat ICT je account weer heeft ingeschakeld, herstelt Microsoft Teams je teamlidmaatschappen. Voor elk privékanaal moet je opnieuw toegang aanvragen."
+authors: [dwayne]
+tags: [microsoft-365, microsoft-teams, microsoft-education, security]
+---
+
+Een medewerker gaat met verlof. De beheerder schakelt het account tijdelijk uit en activeert het weer bij terugkomst. De medewerker kan weer inloggen bij Microsoft Teams, maar ziet verschillende privékanalen niet meer.
+
+Teams voegt je niet automatisch weer toe aan privékanalen. Voor elk kanaal dat je nog nodig hebt, vraag je de eigenaar opnieuw om toegang. Ik zou niet wachten op de volgende toegangsbeoordeling van het team.
+
+<!-- truncate -->
+
+Als de beheerder het inloggen met je account blokkeert, verwijdert Teams je uit alle teams en de bijbehorende privékanalen. Zodra de beheerder je account weer inschakelt, [herstelt Teams je teamlidmaatschappen automatisch](https://learn.microsoft.com/nl-nl/troubleshoot/microsoftteams/channels/logon-reenabled-user-not-see-previous-joined-teams). Dat kan 24 tot 48 uur duren.
+
+Elk [privékanaal](https://learn.microsoft.com/nl-nl/microsoftteams/private-channels) heeft een eigen ledenlijst en een aparte SharePoint-site. Het kanaal en de bestanden kunnen dus nog bestaan, ook als je ze niet meer ziet.
+
+Microsoft beschrijft dit als verwacht gedrag. Hetzelfde probleem kwam al in februari 2022 [op Microsoft Tech Community](https://techcommunity.microsoft.com/discussions/microsoftteams/users-get-kicked-out-from-teams-private-channels-when-they-are-blocked-on-active/3121666) ter sprake.
+
+## Wat beoordeel je met een access review?
+
+Met een [toegangsbeoordeling in Microsoft Entra](https://learn.microsoft.com/nl-nl/entra/id-governance/create-access-review) bepaal je wie lid mag blijven van de [Microsoft 365-groep achter het team](https://learn.microsoft.com/nl-nl/microsoftteams/office-365-groups). Elke beoordeling begint met een momentopname van de ledenlijst. Wijzigingen tijdens de beoordeling zie je pas in de volgende ronde.
+
+Goedkeuring van het teamlidmaatschap herstelt de toegang tot een privékanaal niet. De kanaaleigenaar beoordeelt de aanvraag voor dat kanaal apart.
+
+Een afwijzing heeft pas effect als [de resultaten zijn toegepast](https://learn.microsoft.com/nl-nl/entra/id-governance/complete-access-review). Verliest de medewerker daardoor het teamlidmaatschap, dan vervalt ook de toegang tot de privékanalen van dat team. Bij dynamische groepen bepalen de lidmaatschapsregels wie lid blijft.
+
+Met de optie [Geen aanmelding binnen 30 dagen](https://learn.microsoft.com/nl-nl/entra/id-governance/create-access-review) adviseert Microsoft Entra om toegang te weigeren als iemand 30 dagen niet heeft ingelogd. Langdurig verlof kan dat verklaren. Voordat ik dat advies overneem, zou ik nagaan welke toegang de medewerker bij terugkomst nodig heeft.
+
+## Governance van privékanalen bij verlof en terugkeer
+
+Bij de [periodieke controle van het team](../docs/admin-and-governance/teams-governance#beoordeel-leden-gasten-en-directe-deling) zou ik de eigenaren van privékanalen vragen wie nog toegang nodig heeft. De medewerker met verlof staat dan al niet meer op de ledenlijst van het kanaal.
+
+Daarom zou ik vóór de blokkade opschrijven welke privékanalen de medewerker later weer nodig kan hebben. Noteer per kanaal de eigenaar en spreek af wie bij terugkomst contact met de eigenaren opneemt. Dat zou ik ook doen als een leerling tijdelijk wordt uitgeschreven.
+
+:::warning[Wanneer blokkeer je het account?]
+
+Bij een ongebruikelijke aanmelding zou ik het account niet standaard blokkeren. Meldt Microsoft Entra ID Protection een risico? Controleer dan het apparaat en de locatie in het rapport [Riskante aanmeldingen (Risky sign-ins)](https://learn.microsoft.com/nl-nl/entra/id-protection/concept-risk-reports#risky-sign-ins).
+
+Moet je vanwege een [bevestigd beveiligingsincident](https://learn.microsoft.com/nl-nl/entra/id-protection/howto-identity-protection-investigate-risk) een account blokkeren? Doe dat meteen. De kanaallidmaatschappen kun je later controleren.
+
+:::
+
+Ontbreekt er een privékanaal? Controleer eerst de ledenlijst van het team. Vraag de kanaaleigenaar ook de ledenlijst van het kanaal te controleren. ICT kan in de beschikbare [auditgegevens van Teams in Microsoft Purview](https://learn.microsoft.com/nl-nl/purview/audit-teams-audit-log-events) nagaan wat er is veranderd.
+
+Zodra de medewerker of leerling weer lid is van het team, kan de kanaaleigenaar de aanvraag beoordelen. Is toegang nog nodig, dan kan de eigenaar de medewerker of leerling opnieuw toevoegen. Leg per kanaal de beslissing en de datum vast.
