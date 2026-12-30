@@ -30,6 +30,8 @@ This pattern keeps ownership aligned with the work. Personal drafts stay persona
 
 When those signs appear, move the file out of personal storage.
 
+Share a link to the new location with your team. If colleagues see different versions, [check for sync conflicts](./onedrive-sharepoint-sync-problems.md) before you continue editing.
+
 ## Related Guides
 
 - [OneDrive](../services/onedrive.md)

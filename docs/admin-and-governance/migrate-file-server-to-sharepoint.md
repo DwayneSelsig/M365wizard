@@ -297,51 +297,19 @@ During a permissions review, consider [Restricted Content Discovery](https://lea
 
 ## 5. Control Synchronization And Local Data Risk
 
-I recommend this access order for shared documents:
+I recommend opening shared documents from SharePoint or Teams. If a task requires File Explorer, use [OneDrive shortcuts](https://learn.microsoft.com/en-us/sharepoint/sharepoint-sync) for the folders you need. Treat syncing a whole library as an exception. Document the reason and get approval first.
 
-1. Start from SharePoint or Teams.
-2. Use a OneDrive shortcut when the task requires File Explorer. Select only the folders needed.
-3. Use full library **Sync** only for a documented, approved exception.
-
-Starting from SharePoint or Teams can include browser editing or [opening files in a supported desktop app](https://support.microsoft.com/en-us/sharepoint/sync/open-a-onedrive-or-sharepoint-file-in-the-desktop-app-instead-of-the-browser). Check the app's requirements. The **Open in app** feature described by Microsoft requires the OneDrive client and Files On-Demand.
-
-Microsoft [recommends OneDrive shortcuts over the Sync button](https://learn.microsoft.com/en-us/sharepoint/sharepoint-sync). Shortcuts are available across devices; **Sync** connects a library to a specific device. Microsoft also reports better performance for shortcuts.
-
-For File Explorer access, both methods use the OneDrive sync client. A shortcut can cover [a specific folder or an entire library](https://support.microsoft.com/en-us/onedrive/add-shortcuts-to-shared-folders-in-onedrive). Select only the content needed for the task. A shortcut alone does not reduce the amount synchronized.
-
-For example, a team needs only the `Project A` folder. Add a shortcut to that folder rather than the library containing every project. Changes to `Project A` still synchronize through OneDrive. The shortcut limits the content involved; it does not remove the synchronization behavior.
-
-:::warning[Choose One Method Per Library]
-
-You cannot combine **Sync** and **Add shortcut to My files** for the same SharePoint library. This also applies when the shortcut targets a folder within that library. Follow [Microsoft's explanation of this restriction](https://learn.microsoft.com/en-us/troubleshoot/sharepoint/sync/cannot-sync-shortcut-folder).
-
-:::
+Before the pilot, check each user's shortcuts and synced libraries. For each library, [choose either a shortcut or **Sync**](https://learn.microsoft.com/en-us/troubleshoot/sharepoint/sync/cannot-sync-shortcut-folder).
 
 ### Understand Shared-Library Conflicts
 
-Each device tracks local files and changes. A saved change on one laptop may not have reached SharePoint yet. Another person can keep working with the version already there. Microsoft documents [sync conflicts during offline or concurrent editing](https://support.microsoft.com/en-us/onedrive/restrictions-and-limitations-in-onedrive-and-sharepoint).
+One person edits a workbook offline on a laptop. A colleague changes the same workbook or moves its folder. [The changes may conflict](https://support.microsoft.com/en-us/onedrive/restrictions-and-limitations-in-onedrive-and-sharepoint) when the laptop reconnects.
 
-This can also happen with personal files across several devices. Shared libraries add other people's edits and folder moves. OneDrive has to keep those changes aligned across everyone's devices.
-
-#### Example: A Connection Drops During Editing
-
-User A opens `Budget.xlsx` from a synchronized project folder. Their Wi-Fi or VPN connection drops. They keep editing the local file, but their changes no longer reach SharePoint.
-
-User B opens the same workbook from SharePoint. They change the figures and save. Their changes reach SharePoint while user A is still working offline.
-
-When user A reconnects, OneDrive has two sets of changes to handle. Supported apps and formats can [merge changes through co-authoring](https://support.microsoft.com/en-us/sharepoint/get-started-with-sharepoint/document-collaboration-and-co-authoring). Some changes need manual review or a separate saved copy. The result depends on the application, file type, and when changes arrive. A successful upload alone does not prove that both people's intended changes remain. Check the figures as part of the pilot.
-
-#### Example: A Folder Moves While A File Is Open
-
-User A moves `Projects/Project A` to `Completed/Project A`. User B still has `Budget.xlsx` open from the original folder on their laptop. The move reaches SharePoint before user B's device receives it.
-
-User B saves their work. Their application may still use the old path. OneDrive now has to process the folder move and user B's saved changes. If the application creates a file at the old path, files can remain in both locations. A duplicate or part of the old folder structure can then appear. Some applications handle the move without this problem. Test the actual application before accepting the working pattern.
-
-An application can also [block synchronization while a file is in use](https://support.microsoft.com/en-us/onedrive/troubleshoot-onedrive-error-this-file-can-t-be-synced). Plan large moves when colleagues can close the affected files. Let pending changes finish synchronizing before reorganizing shared folders.
+Test [offline edits and folder moves](../scenarios/onedrive-sharepoint-sync-problems.md#why-copies-can-differ) with the team's usual apps. Even after a successful upload, check both people's changes in SharePoint. For example, open `Budget.xlsx` in the agreed folder. Verify the figures each person entered.
 
 #### More Situations To Include In The Pilot
 
-Use the examples that match the team's work:
+Choose the tests that match the team's work. Use test files.
 
 | Situation | What to check |
 | --- | --- |
@@ -354,7 +322,7 @@ Use the examples that match the team's work:
 | Someone copies a synchronized folder into another synchronized location | Check which copy colleagues edit and whether they can identify the agreed working file |
 | Someone reconnects OneDrive, or loses and later regains library access | Check what happens to pending local edits when synchronization resumes |
 
-Before choosing another sync client, review the process and storage choice. Another client still has to handle user A's offline edits and user B's changes. It must also handle folder moves and applications using old paths. Assess its support, security, administration, and costs against the requirements. Use the [application and process assessment](#map-work-process-dependencies) before approving it.
+Before approving another sync client, review the storage choice and [application dependencies](#map-work-process-dependencies). Check whether the client meets your support, security, administration, and cost requirements.
 
 ### Protect Local Data And Plan Recovery
 
@@ -481,7 +449,9 @@ Migrate by work area so that each wave has an accountable owner and a known audi
 
 Publish the cut-over time, write-freeze rules, new locations, support route, and rollback criteria in advance. Resolve blockers before switching users. Avoid leaving both locations writable; duplicate working copies make it unclear which version is authoritative.
 
-Name the aftercare lead, service desk contact, local Key Users, and escalation owners before cut-over. Prepare short support instructions for missing access and sync problems, including checks before retrying and when to escalate. Schedule a review of recurring questions, unresolved defects, and training needs.
+Before cut-over, name the aftercare lead, service desk contact, local Key Users, and escalation owners. Schedule a review of recurring questions, unresolved defects, and training needs.
+
+Give the service desk short instructions for access issues and [OneDrive sync problems](../scenarios/onedrive-sharepoint-sync-problems.md). Specify what to check before trying again. Explain when to escalate each issue and who takes over.
 
 Agree on a read-only period for the old share, its access rules, and a retirement decision date. Base the period on validation, operational, and retention needs. Keep the source read-only through aftercare and until retirement is approved. A read-only source does not replace backup or the recovery plan.
 
@@ -551,11 +521,7 @@ Measure success by findability, correct access, owner acceptance, process contin
 - [Use sensitivity labels for groups and sites](https://learn.microsoft.com/en-us/purview/sensitivity-labels-teams-groups-sites)
 - [Sync files between a computer and OneDrive](https://support.microsoft.com/en-us/onedrive/sync-your-computer-s-files-and-folders-with-onedrive)
 - [Compare SharePoint synchronization and OneDrive shortcuts](https://learn.microsoft.com/en-us/sharepoint/sharepoint-sync)
-- [Add shortcuts to shared folders in OneDrive](https://support.microsoft.com/en-us/onedrive/add-shortcuts-to-shared-folders-in-onedrive)
 - [Why shortcuts and Sync cannot be combined for the same library](https://learn.microsoft.com/en-us/troubleshoot/sharepoint/sync/cannot-sync-shortcut-folder)
-- [Open a OneDrive or SharePoint file in a desktop app](https://support.microsoft.com/en-us/sharepoint/sync/open-a-onedrive-or-sharepoint-file-in-the-desktop-app-instead-of-the-browser)
-- [Document collaboration and co-authoring](https://support.microsoft.com/en-us/sharepoint/get-started-with-sharepoint/document-collaboration-and-co-authoring)
-- [Troubleshoot files that cannot sync while in use](https://support.microsoft.com/en-us/onedrive/troubleshoot-onedrive-error-this-file-can-t-be-synced)
 - [Restrictions and limitations in OneDrive and SharePoint](https://support.microsoft.com/en-us/onedrive/restrictions-and-limitations-in-onedrive-and-sharepoint)
 - [Save disk space with OneDrive Files On-Demand](https://support.microsoft.com/en-us/onedrive/save-disk-space-with-onedrive-files-on-demand-for-windows)
 - [Control SharePoint and OneDrive access from unmanaged devices](https://learn.microsoft.com/en-us/sharepoint/control-access-from-unmanaged-devices)

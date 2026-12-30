@@ -30,6 +30,8 @@ Dit patroon houdt eigenaarschap in lijn met het werk. Persoonlijke concepten bli
 
 Verplaats het bestand uit persoonlijke opslag wanneer deze signalen verschijnen.
 
+Deel een koppeling naar de nieuwe locatie met je team. Zien collega's verschillende versies? [Controleer op synchronisatieconflicten](./onedrive-sharepoint-sync-problems.md) voordat je doorgaat met bewerken.
+
 ## Gerelateerde handleidingen
 
 - [OneDrive](../services/onedrive.md)

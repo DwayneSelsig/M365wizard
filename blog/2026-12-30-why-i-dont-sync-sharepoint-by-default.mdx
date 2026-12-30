@@ -1,0 +1,39 @@
+---
+slug: why-i-dont-sync-sharepoint-by-default
+title: "Why I don’t sync SharePoint libraries by default"
+description: "A question about replacing OneDrive led me to write a guide to sync problems and update my advice on file server migrations."
+authors: [dwayne]
+tags: [microsoft-365, sharepoint, onedrive]
+---
+
+Someone on [Reddit](https://www.reddit.com/r/sharepoint/comments/1xeht0o/onedrive_and_sharepoint_sync_issues/) asked me how to open SharePoint files without syncing them. Their organization was dealing with duplicate files and OneDrive errors. Getting back in sync sometimes took hours.
+
+Another commenter said their colleagues wanted quick access to case files in File Explorer. They didn’t need offline copies. I wouldn’t sync a whole library for that.
+
+After that discussion, I wrote a guide to OneDrive sync problems and updated my file server migration guide.
+
+<!-- truncate -->
+
+The same commenter asked whether some apps need a OneDrive shortcut to save files to SharePoint.
+
+## What happens once you open the folder?
+
+I like to follow along. Suppose you check the total in an Excel workbook every morning. So far, a link in Teams sounds like enough.
+
+Then you open your accounting software, choose **Import**, and select that same workbook. Now the software needs to read it too.
+
+Before the migration, I’d check with you and the application owner what we could automate. The [SharePoint connector in Power Automate](https://learn.microsoft.com/en-us/connectors/sharepointonline/) can trigger a flow when someone updates the workbook. Whether it can start the import depends on the accounting software. If the total needs your approval, the import should wait for it.
+
+## Yesterday’s figures
+
+If you only move the files, the import can fail. You might be able to open the workbook in your browser while your accounting software can’t sign in to SharePoint.
+
+If the software needs a local path, a [OneDrive shortcut](https://support.microsoft.com/en-us/sharepoint/sync/sync-sharepoint-and-teams-files-with-your-computer) can help. OneDrive signs in and syncs the folder. The accounting software reads the local copy.
+
+If that copy is out of date, you could check today’s total in Teams and import yesterday’s figures.
+
+My [guide to OneDrive sync problems](../docs/scenarios/onedrive-sharepoint-sync-problems) explains how to compare versions, protect your edits, and decide when to call IT.
+
+I’d rather catch this during the pilot. That’s when I check [how the application signs in and which files it can read](../docs/admin-and-governance/migrate-file-server-to-sharepoint#check-how-the-application-signs-in).
+
+I ask the person who set up the import to leave their laptop off. A colleague changes the test amount in SharePoint. After the import, I want to see that exact amount in the accounting software’s test environment.

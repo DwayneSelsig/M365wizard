@@ -29,6 +29,8 @@ De bestandseigenaar en de eigenaar van het ontvangende Team of de site spreken d
 
 Laat na de verplaatsing niet beide versies openstaan om te bewerken. Collega's kunnen anders in het oude bestand blijven werken.
 
+Zie je dubbele SharePoint-bestanden in Verkenner? [Controleer de synchronisatie met OneDrive](../scenarios/onedrive-sharepoint-sync-problems.md) voordat je een van beide bestanden verwijdert.
+
 :::
 
 ## Gerelateerde gidsen

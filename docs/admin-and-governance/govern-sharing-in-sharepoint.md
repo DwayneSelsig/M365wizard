@@ -105,7 +105,7 @@ Cloud access and local access are different control points. Files On-Demand can 
 
 Use managed-device requirements, device encryption, screen locking, remote incident actions, and restrictions for unmanaged devices as the baseline. For sensitive information, consider encrypted sensitivity labels, Endpoint DLP, or the licensed SharePoint library option that extends current SharePoint permissions to downloaded, copied, or moved files. Test supported file types and applications; classification without encryption is not persistent access control.
 
-Do not enable synchronization for every site by default. Approve it for a defined working pattern, use Files On-Demand, review current item and path limits, and include local-copy removal in leaver and lost-device procedures. The [file-server migration guide](./migrate-file-server-to-sharepoint.md) provides the operational checklist.
+Do not enable synchronization for every site by default. Before you approve it, document the task and [which folders the team needs in File Explorer](../scenarios/onedrive-sharepoint-sync-problems.md). Use Files On-Demand and check current item and path limits. Include local-copy removal in leaver and lost-device procedures. The [file-server migration guide](./migrate-file-server-to-sharepoint.md) provides the operational checklist.
 
 ## Review Ownership And Access
 

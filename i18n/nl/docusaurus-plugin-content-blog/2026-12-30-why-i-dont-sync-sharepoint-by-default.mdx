@@ -1,0 +1,39 @@
+---
+slug: why-i-dont-sync-sharepoint-by-default
+title: "Waarom ik SharePoint-bibliotheken niet standaard synchroniseer"
+description: "Na een vraag over een alternatief voor OneDrive schreef ik een gids over synchronisatieproblemen en werkte ik mijn migratieadvies bij."
+authors: [dwayne]
+tags: [microsoft-365, sharepoint, onedrive]
+---
+
+Op [Reddit](https://www.reddit.com/r/sharepoint/comments/1xeht0o/onedrive_and_sharepoint_sync_issues/) vroeg iemand me hoe je SharePoint-bestanden opent zonder ze te synchroniseren. De organisatie had last van dubbele bestanden en foutmeldingen van OneDrive. Opnieuw synchroniseren kostte soms uren.
+
+Een andere deelnemer vertelde dat collega’s via Verkenner snel bij hun dossiers wilden. Offline werken hoefde voor hen niet. Daar zou ik geen hele bibliotheek voor synchroniseren.
+
+Na die discussie schreef ik een gids over synchronisatieproblemen met OneDrive en werkte ik mijn migratiegids bij.
+
+<!-- truncate -->
+
+Diezelfde deelnemer vroeg zich af of sommige apps een OneDrive-snelkoppeling nodig hebben om bestanden in SharePoint op te slaan.
+
+## Wat doe je als de map eenmaal open is?
+
+Ik kijk graag even mee. Stel dat je elke ochtend het totaalbedrag in een Excelbestand controleert. Tot zover lijkt een koppeling in Teams me voldoende.
+
+Dan open je het boekhoudpakket. Je kiest **Importeren** en selecteert datzelfde Excelbestand. Nu moet ook het boekhoudpakket erbij kunnen.
+
+Vóór de migratie bekijk ik met jou en de applicatie-eigenaar wat we kunnen automatiseren. De [SharePoint-connector in Power Automate](https://learn.microsoft.com/nl-nl/connectors/sharepointonline/) kan een flow starten als iemand het bestand bijwerkt. Of die ook de import kan starten, hangt af van het boekhoudpakket. Is jouw goedkeuring nodig, dan moet de import daarop wachten.
+
+## De cijfers van gisteren
+
+Zet je alleen de bestanden over, dan kan de import mislukken. Jij kunt het bestand in de browser openen, terwijl het boekhoudpakket zich niet bij SharePoint kan aanmelden.
+
+Vereist het pakket een lokaal pad, dan kan een [OneDrive-snelkoppeling](https://support.microsoft.com/nl-nl/sharepoint/sync/sync-sharepoint-and-teams-files-with-your-computer) helpen. OneDrive meldt zich aan en synchroniseert de map. Het boekhoudpakket leest de lokale kopie.
+
+Loopt die kopie achter, dan kun je in Teams het bedrag van vandaag controleren en de cijfers van gisteren importeren.
+
+In [mijn gids over synchronisatieproblemen](../docs/scenarios/onedrive-sharepoint-sync-problems) lees je hoe je versies vergelijkt, welke wijzigingen je veiligstelt en wanneer je IT inschakelt.
+
+Liever ontdek ik dit tijdens de proefmigratie. Dan controleer ik [hoe de applicatie zich aanmeldt en welke bestanden ze mag lezen](../docs/admin-and-governance/migrate-file-server-to-sharepoint#controleer-hoe-de-applicatie-zich-aanmeldt).
+
+Ik vraag degene die de import heeft ingericht om de laptop uit te laten. Een collega past het testbedrag in SharePoint aan. Na de import wil ik precies dat bedrag terugzien in de testomgeving van het boekhoudpakket.

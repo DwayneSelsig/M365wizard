@@ -105,7 +105,7 @@ Cloudtoegang en lokale toegang zijn verschillende beheerspunten. Files On-Demand
 
 Gebruik eisen voor beheerde apparaten, apparaatversleuteling, schermvergrendeling, acties op afstand bij incidenten en beperkingen voor onbeheerde apparaten als basis. Overweeg voor gevoelige informatie versleutelde gevoeligheidslabels, Endpoint DLP of de gelicentieerde SharePoint-bibliotheekoptie die actuele SharePoint-machtigingen uitbreidt naar gedownloade, gekopieerde of verplaatste bestanden. Test ondersteunde bestandstypen en applicaties; classificatie zonder versleuteling is geen blijvende toegangsbeveiliging.
 
-Schakel synchronisatie niet standaard voor iedere site in. Keur haar goed voor een vastgelegd werkpatroon, gebruik Files On-Demand, beoordeel actuele item- en padlimieten en neem het verwijderen van lokale kopieën op in processen voor uitdiensttreding en verloren apparaten. De [migratiegids voor fileservers](./migrate-file-server-to-sharepoint.md) bevat de operationele checklist.
+Schakel synchronisatie niet standaard voor iedere site in. Leg vóór goedkeuring vast [welke mappen het team in Verkenner nodig heeft](../scenarios/onedrive-sharepoint-sync-problems.md) en voor welke taak. Gebruik Files On-Demand en controleer de actuele limieten voor aantallen items en padlengten. Neem het verwijderen van lokale kopieën op in de procedures voor uitdiensttreding en verloren apparaten. De [migratiegids voor fileservers](./migrate-file-server-to-sharepoint.md) bevat de operationele checklist.
 
 ## Beoordeel eigenaarschap en toegang
 

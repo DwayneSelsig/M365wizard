@@ -55,7 +55,9 @@ flowchart TD
 | **OneDrive-synchronisatie** | De schaal van de synchronisatieclient, apparaatbronnen en het totale aantal gesynchroniseerde items | Synchroniseer alleen wat het werk vereist. Bouw niet de volledige fileserver opnieuw op in Verkenner. |
 | **Power Automate** | Connectorlimieten, queryontwerp, filters en paginering | Vraag een gerichte verzameling op en verwerk vervolgpaginering expliciet. |
 
-De List View Threshold van 5.000 is **geen limiet voor OneDrive Sync**. Microsoft [adviseert op dit moment voor optimale prestaties om niet meer dan 300.000 items te synchroniseren](https://support.microsoft.com/nl-nl/onedrive/restrictions-and-limitations-in-onedrive-and-sharepoint) in alle cloudopslag samen. Dat getal gaat over de synchronisatieclient en het apparaat. Een bibliotheek met meer dan 5.000 bestanden kan synchroniseren, terwijl een slechte weergave of flow op dezelfde bibliotheek nog steeds kan mislukken.
+De List View Threshold van 5.000 is **geen limiet voor OneDrive Sync**. Een bibliotheek met meer dan 5.000 bestanden kan synchroniseren, ook als een weergave of flow mislukt.
+
+Voor optimale prestaties [adviseert Microsoft maximaal 300.000 items te synchroniseren](https://support.microsoft.com/nl-nl/onedrive/restrictions-and-limitations-in-onedrive-and-sharepoint) in alle cloudopslag samen. Dit advies geldt buiten de openbare preview voor grotere aantallen items. Loopt Verkenner achter? [Controleer de OneDrive-synchronisatie op het betreffende apparaat](../docs/scenarios/onedrive-sharepoint-sync-problems).
 
 Search volgt weer een andere route. Microsoft legt uit dat [SharePoint Search een eigen index gebruikt en niet onder de List View Threshold valt](https://support.microsoft.com/nl-nl/sharepoint/data-and-lists/working-with-the-list-view-threshold-limit-for-all-versions-of-sharepoint). Search is daarom een goede manier om inhoud in een grote bibliotheek te vinden. Het is geen realtime-hulpmiddel voor bulkverwerking, omdat een recente wijziging eerst de index moet bereiken.
 

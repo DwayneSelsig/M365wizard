@@ -55,7 +55,9 @@ flowchart TD
 | **OneDrive Sync** | Sync-client scale, device resources, and the total synchronized item count | Synchronize only what the work requires. Do not rebuild the entire file server in File Explorer. |
 | **Power Automate** | Connector limits, query design, filtering, and pagination | Retrieve a targeted set and explicitly handle additional pages. |
 
-The 5,000 List View Threshold is **not a OneDrive Sync limit**. Microsoft currently [recommends synchronizing no more than 300,000 items](https://support.microsoft.com/en-us/onedrive/restrictions-and-limitations-in-onedrive-and-sharepoint) across cloud storage for optimum performance. That number concerns the sync client and the device. A library with more than 5,000 files can synchronize, while a poor view or flow against the same library can still fail.
+The 5,000 List View Threshold is **not a OneDrive Sync limit**. A library with more than 5,000 files can sync even if a view or flow fails.
+
+For best performance, Microsoft [recommends syncing no more than 300,000 items](https://support.microsoft.com/en-us/onedrive/restrictions-and-limitations-in-onedrive-and-sharepoint) across your cloud storage. This guidance applies outside the public preview for higher item counts. If File Explorer falls behind, [check OneDrive sync on the affected device](../docs/scenarios/onedrive-sharepoint-sync-problems).
 
 Search follows another route. Microsoft's guidance explains that [SharePoint Search uses its own index and is not subject to the List View Threshold](https://support.microsoft.com/en-us/sharepoint/data-and-lists/working-with-the-list-view-threshold-limit-for-all-versions-of-sharepoint). Search is therefore a good way to find content in a large library. It is not a real-time bulk-processing tool because a recent change first needs to reach the index.
 

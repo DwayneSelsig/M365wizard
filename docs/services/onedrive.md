@@ -29,6 +29,8 @@ The file owner and the receiving team or site owner should agree on the destinat
 
 After the move, do not keep both copies open for editing. Colleagues may continue working in the old file.
 
+If you see duplicate SharePoint files in File Explorer, [check for OneDrive sync problems](../scenarios/onedrive-sharepoint-sync-problems.md) before deleting either copy.
+
 :::
 
 ## Related Guides

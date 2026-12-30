@@ -297,51 +297,19 @@ Overweeg tijdens een machtigingsbeoordeling [Restricted Content Discovery](https
 
 ## 5. Beheers risico's van synchronisatie en lokale gegevens
 
-Ik adviseer deze toegangsvolgorde voor gedeelde documenten:
+Ik adviseer om gedeelde documenten vanuit SharePoint of Teams te openen. Als je Verkenner nodig hebt, gebruik dan [OneDrive-snelkoppelingen](https://learn.microsoft.com/nl-nl/sharepoint/sharepoint-sync) naar de benodigde mappen. Synchroniseer een volledige bibliotheek alleen bij uitzondering. Leg de reden vast en vraag vooraf goedkeuring.
 
-1. Begin vanuit SharePoint of Teams.
-2. Gebruik een OneDrive-snelkoppeling voor taken die Verkenner vereisen. Selecteer alleen de benodigde mappen.
-3. Gebruik **Synchroniseren** voor een volledige bibliotheek alleen als vastgelegde, goedgekeurde uitzondering.
-
-Vanuit SharePoint of Teams kun je bestanden in de browser bewerken of [in een ondersteunde desktopapp openen](https://support.microsoft.com/nl-nl/sharepoint/sync/open-a-onedrive-or-sharepoint-file-in-the-desktop-app-instead-of-the-browser). Controleer de eisen van de app. De functie **Openen in app** die Microsoft beschrijft, vereist de OneDrive-client en Files On-Demand.
-
-Microsoft [adviseert OneDrive-snelkoppelingen boven de knop Synchroniseren](https://learn.microsoft.com/nl-nl/sharepoint/sharepoint-sync). Snelkoppelingen zijn op meerdere apparaten beschikbaar. **Synchroniseren** koppelt een bibliotheek aan één apparaat. Microsoft noemt ook betere prestaties voor snelkoppelingen.
-
-Voor toegang via Verkenner gebruiken beide methoden de OneDrive-synchronisatieclient. Een snelkoppeling kan [een specifieke map of een volledige bibliotheek](https://support.microsoft.com/nl-nl/onedrive/add-shortcuts-to-shared-folders-in-onedrive) omvatten. Selecteer alleen de inhoud die de taak vereist. Een snelkoppeling op zichzelf vermindert de gesynchroniseerde hoeveelheid niet.
-
-Een team heeft bijvoorbeeld alleen de map `Project A` nodig. Voeg een snelkoppeling naar die map toe. Kies niet de bibliotheek met alle projecten. Wijzigingen in `Project A` worden nog steeds via OneDrive gesynchroniseerd. De snelkoppeling beperkt de betrokken inhoud, maar neemt de synchronisatie niet weg.
-
-:::warning[Kies één methode per bibliotheek]
-
-Je kunt **Synchroniseren** en **Snelkoppeling toevoegen aan Mijn bestanden** niet combineren voor dezelfde SharePoint-bibliotheek. Dit geldt ook als de snelkoppeling naar een map binnen die bibliotheek verwijst. Volg [Microsofts uitleg over deze beperking](https://learn.microsoft.com/nl-nl/troubleshoot/sharepoint/sync/cannot-sync-shortcut-folder).
-
-:::
+Controleer vóór de proefmigratie welke snelkoppelingen en gesynchroniseerde bibliotheken elke gebruiker heeft. Kies per bibliotheek [een snelkoppeling of **Synchroniseren**](https://learn.microsoft.com/nl-nl/troubleshoot/sharepoint/sync/cannot-sync-shortcut-folder).
 
 ### Begrijp conflicten bij gedeelde bibliotheken
 
-Elk apparaat houdt lokale bestanden en wijzigingen bij. Een opgeslagen wijziging op één laptop kan SharePoint nog niet hebben bereikt. Een collega kan verder werken met de versie die daar al staat. Microsoft beschrijft [synchronisatieconflicten bij offline of gelijktijdig bewerken](https://support.microsoft.com/nl-nl/onedrive/restrictions-and-limitations-in-onedrive-and-sharepoint).
+Iemand bewerkt een werkmap offline op een laptop. Een collega wijzigt dezelfde werkmap of verplaatst de map. Zodra de laptop weer verbinding maakt, [kunnen de wijzigingen botsen](https://support.microsoft.com/nl-nl/onedrive/restrictions-and-limitations-in-onedrive-and-sharepoint).
 
-Dit kan ook gebeuren met persoonlijke bestanden op meerdere apparaten. Bij gedeelde bibliotheken komen daar wijzigingen en mapverplaatsingen van collega's bij. OneDrive moet die wijzigingen op alle apparaten op elkaar afstemmen.
-
-#### Voorbeeld: de verbinding valt weg tijdens het bewerken
-
-Gebruiker A opent `Budget.xlsx` vanuit een gesynchroniseerde projectmap. De wifi- of VPN-verbinding valt weg. Gebruiker A werkt lokaal verder. De wijzigingen bereiken SharePoint niet meer.
-
-Gebruiker B opent dezelfde werkmap vanuit SharePoint. Deze gebruiker past de bedragen aan en slaat op. De wijzigingen bereiken SharePoint terwijl gebruiker A nog offline werkt.
-
-Als gebruiker A weer verbinding maakt, moet OneDrive twee reeksen wijzigingen verwerken. Ondersteunde apps en bestandsindelingen kunnen [wijzigingen samenvoegen via cocreatie](https://support.microsoft.com/nl-nl/sharepoint/get-started-with-sharepoint/document-collaboration-and-co-authoring). Sommige wijzigingen vragen handmatige controle of een afzonderlijk opgeslagen kopie. De uitkomst hangt af van de applicatie, het bestandstype en wanneer wijzigingen binnenkomen. Een geslaagde upload bewijst nog niet dat de bedoelde wijzigingen van beiden behouden zijn. Controleer de bedragen tijdens de proefmigratie.
-
-#### Voorbeeld: een map verhuist terwijl een bestand openstaat
-
-Gebruiker A verplaatst `Projects/Project A` naar `Completed/Project A`. Gebruiker B heeft `Budget.xlsx` nog open vanuit de oorspronkelijke map op de laptop. De verplaatsing bereikt SharePoint voordat het apparaat van gebruiker B deze ontvangt.
-
-Gebruiker B slaat het werk op. De applicatie kan nog het oude pad gebruiken. OneDrive moet nu de mapverplaatsing en de opgeslagen wijzigingen van gebruiker B verwerken. Als de applicatie op het oude pad een bestand aanmaakt, kunnen op beide locaties bestanden staan. Zo kan een dubbele kopie of een deel van de oude mapstructuur verschijnen. Sommige applicaties verwerken de verplaatsing zonder dit probleem. Test de echte applicatie voordat je de werkwijze goedkeurt.
-
-Een applicatie kan ook [synchronisatie blokkeren terwijl een bestand in gebruik is](https://support.microsoft.com/nl-nl/onedrive/troubleshoot-onedrive-error-this-file-can-t-be-synced). Plan grote verplaatsingen wanneer collega's de betrokken bestanden kunnen sluiten. Laat openstaande wijzigingen eerst synchroniseren voordat je gedeelde mappen opnieuw indeelt.
+Test [offline bewerken en mappen verplaatsen](../scenarios/onedrive-sharepoint-sync-problems.md#waardoor-kopieën-kunnen-verschillen) met de apps die het team gebruikt. Controleer ook na een geslaagde upload de wijzigingen van beide collega's in SharePoint. Open bijvoorbeeld `Budget.xlsx` in de afgesproken map. Controleer de bedragen die ieder heeft ingevuld.
 
 #### Meer situaties voor de proefmigratie
 
-Gebruik de voorbeelden die bij het werk van het team passen:
+Kies de situaties die passen bij het werk van het team. Gebruik testbestanden.
 
 | Situatie | Wat controleer je? |
 | --- | --- |
@@ -354,7 +322,7 @@ Gebruik de voorbeelden die bij het werk van het team passen:
 | Iemand kopieert een gesynchroniseerde map naar een andere gesynchroniseerde locatie | Controleer welke kopie collega's bewerken en of zij het afgesproken werkbestand herkennen |
 | Iemand koppelt OneDrive opnieuw, of verliest toegang tot een bibliotheek en krijgt die later terug | Controleer wat er met openstaande lokale wijzigingen gebeurt als de synchronisatie wordt hervat |
 
-Beoordeel het proces en de opslagkeuze voordat je een andere synchronisatieclient kiest. Een andere client moet nog steeds de offlinewijzigingen van gebruiker A en de wijzigingen van gebruiker B verwerken. Deze moet ook omgaan met mapverplaatsingen en applicaties die oude paden gebruiken. Toets ondersteuning, beveiliging, beheer en kosten aan de eisen. Gebruik vóór goedkeuring de [beoordeling van applicaties en processen](#breng-afhankelijkheden-van-werkprocessen-in-kaart).
+Beoordeel de opslagkeuze en [afhankelijkheden van applicaties](#breng-afhankelijkheden-van-werkprocessen-in-kaart) voordat je een andere synchronisatieclient goedkeurt. Toets de client aan de eisen voor ondersteuning, beveiliging, beheer en kosten.
 
 ### Bescherm lokale gegevens en regel herstel
 
@@ -481,7 +449,9 @@ Migreer per werkgebied, zodat iedere fase een verantwoordelijke eigenaar en beke
 
 Communiceer vooraf het overgangsmoment, de regels voor de schrijfstop, de nieuwe locaties, de ondersteuningsroute en de terugvalcriteria. Los blokkades op voordat gebruikers overstappen. Laat beide locaties niet beschrijfbaar; dubbele werkkopieën maken onduidelijk welke versie leidend is.
 
-Benoem vóór de overgang de nazorgverantwoordelijke, het servicedeskcontact, lokale Key Users en eigenaren voor escalaties. Bereid korte ondersteuningsinstructies voor ontbrekende toegang en synchronisatieproblemen voor, inclusief controles vóór een nieuwe poging en wanneer escalatie nodig is. Plan een evaluatie van terugkerende vragen, openstaande fouten en trainingsbehoeften.
+Bepaal vóór de overgang wie de nazorg leidt. Benoem de contactpersoon bij de servicedesk, de lokale Key Users en de verantwoordelijken voor escalaties. Plan een evaluatie van terugkerende vragen, openstaande fouten en trainingsbehoeften.
+
+Geef de servicedesk korte instructies voor toegangsproblemen en [synchronisatieproblemen met OneDrive](../scenarios/onedrive-sharepoint-sync-problems.md). Beschrijf wat de servicedesk vóór een nieuwe poging controleert. Vermeld ook wanneer de servicedesk een melding doorzet en aan wie.
 
 Spreek voor de oude share een alleen-lezenperiode, toegangsregels en een beslisdatum voor uitfasering af. Baseer die periode op validatie-, bedrijfsvoerings- en bewaarbehoeften. Houd de bron tijdens de nazorg en tot goedkeuring van de uitfasering alleen-lezen. Een alleen-lezenbron vervangt geen back-up of herstelplan.
 
@@ -551,11 +521,7 @@ Meet succes aan vindbaarheid, juiste toegang, acceptatie door de eigenaar, conti
 - [Gevoeligheidslabels voor groepen en sites gebruiken](https://learn.microsoft.com/nl-nl/purview/sensitivity-labels-teams-groups-sites)
 - [Bestanden tussen een computer en OneDrive synchroniseren](https://support.microsoft.com/nl-nl/onedrive/sync-your-computer-s-files-and-folders-with-onedrive)
 - [SharePoint-synchronisatie en OneDrive-snelkoppelingen vergelijken](https://learn.microsoft.com/nl-nl/sharepoint/sharepoint-sync)
-- [Snelkoppelingen naar gedeelde mappen toevoegen in OneDrive](https://support.microsoft.com/nl-nl/onedrive/add-shortcuts-to-shared-folders-in-onedrive)
 - [Waarom snelkoppelingen en Synchroniseren niet samen kunnen voor dezelfde bibliotheek](https://learn.microsoft.com/nl-nl/troubleshoot/sharepoint/sync/cannot-sync-shortcut-folder)
-- [Een OneDrive- of SharePoint-bestand openen in een desktopapp](https://support.microsoft.com/nl-nl/sharepoint/sync/open-a-onedrive-or-sharepoint-file-in-the-desktop-app-instead-of-the-browser)
-- [Samenwerken aan documenten en cocreatie](https://support.microsoft.com/nl-nl/sharepoint/get-started-with-sharepoint/document-collaboration-and-co-authoring)
-- [Problemen met synchronisatie van bestanden die in gebruik zijn](https://support.microsoft.com/nl-nl/onedrive/troubleshoot-onedrive-error-this-file-can-t-be-synced)
 - [Beperkingen en limieten in OneDrive en SharePoint](https://support.microsoft.com/nl-nl/onedrive/restrictions-and-limitations-in-onedrive-and-sharepoint)
 - [Schijfruimte besparen met OneDrive Files On-Demand](https://support.microsoft.com/nl-nl/onedrive/save-disk-space-with-onedrive-files-on-demand-for-windows)
 - [Toegang tot SharePoint en OneDrive vanaf onbeheerde apparaten beheren](https://learn.microsoft.com/nl-nl/sharepoint/control-access-from-unmanaged-devices)
