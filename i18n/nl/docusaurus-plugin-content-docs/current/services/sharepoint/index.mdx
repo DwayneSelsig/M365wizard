@@ -15,15 +15,15 @@ prereqs: []
 
 # SharePoint
 
-SharePoint helpt mensen informatie te organiseren, beheren en publiceren voor de bedoelde doelgroep. Sites, pagina's, lijsten, bibliotheken en machtigingen geven die informatie een duidelijke plek en eigenaar. De doelgroep kan een samenwerkend Team, een afdeling of de hele organisatie zijn.
+Gebruik SharePoint om gedeelde bestanden te beheren en informatie te publiceren voor een team, een afdeling of de hele organisatie.
 
 ## Het beste voor
 
-Gebruik SharePoint voor intranetinhoud, documentbibliotheken, gepubliceerde informatie, gestructureerde lijsten, teamsites en organisatiebronnen. Teams kan een SharePoint-site gebruiken voor gedeelde inhoud, maar SharePoint bedient ook mensen die geen lid zijn van dat Team.
+Gebruik op een teamsite documentbibliotheken voor bestanden en lijsten voor gestructureerde gegevens. Hebben collega's buiten het team de informatie ook nodig? Publiceer die dan op een intranetpagina die zij kunnen openen.
 
 Open gedeelde documenten in SharePoint of Teams. Heb je Verkenner nodig? [Vergelijk OneDrive-snelkoppelingen met het synchroniseren van een bibliotheek](../../scenarios/onedrive-sharepoint-sync-problems.md#kies-hoe-je-gedeelde-bestanden-opent).
 
-## Wat is SharePoint
+## Wat is SharePoint?
 
 import YouTubeVideo from '@site/src/components/YouTubeVideo';
 
@@ -33,21 +33,23 @@ import YouTubeVideo from '@site/src/components/YouTubeVideo';
   videoLanguage="en"
 />
 
-## Let op
+:::warning[Houd gepubliceerde informatie actueel]
 
-SharePoint kan rommelig worden wanneer eigenaarschap onduidelijk is. Elke belangrijke site, bibliotheek, lijst en pagina heeft een eigenaar, doel en levenscyclus nodig. Gebruik een homepage niet om inhoud te kopiëren die al een beheerde bron heeft.
+Spreek per site, bibliotheek, lijst en pagina af wat het doel is. Wijs een eigenaar aan die de inhoud controleert, bijwerkt en zo nodig uit gebruik neemt. Houdt iemand de informatie al ergens anders bij? Zet dan een koppeling naar die bron op de homepage. Een kopie kan verouderen.
+
+:::
 
 ## Machtigingen: kies voor overerving
 
-Laat bibliotheken, lijsten, pagina's en items waar mogelijk hun machtigingen van de site overerven. Daardoor is de ervaring voorspelbaar en kunnen eigenaren toegang op één plek beoordelen. Verbreek overerving alleen voor een gedocumenteerde, werkelijk afwijkende doelgroep, met een benoemde eigenaar die die uitzondering controleert.
+Laat bibliotheken, lijsten, pagina's en items waar mogelijk de machtigingen van de site overerven. Dan kunnen gebruikers op de hele site dezelfde toegang verwachten. Eigenaren kunnen die op één plek beoordelen.
+
+Verbreek de overerving alleen als de doelgroep verschilt. Leg de uitzondering vast en wijs een eigenaar aan die deze controleert.
 
 ## Voeg Purview toe voor informatiebeleid
 
-SharePoint levert de sites, bibliotheken, metadata, versies en machtigingen waarmee documenten worden beheerd. Voeg [Microsoft Purview](../purview.md) toe wanneer informatie ook organisatiebrede classificatie, bescherming, bewaring, records, onderzoek of compliancemaatregelen nodig heeft. Gebruik [Welke Microsoft Purview-oplossing moet je gebruiken?](../../decisions/which-purview-solution-should-you-use.md) om de maatregel te kiezen zonder Purview te behandelen als vervanging voor een duidelijke SharePoint-structuur en duidelijk eigenaarschap.
+Gebruik metadata, versies en machtigingen om documenten in SharePoint te beheren. Overweeg [Microsoft Purview](../purview.md) als regels voor classificatie, bescherming of bewaring in de hele organisatie gelden. De [keuzegids voor Purview](../../decisions/which-purview-solution-should-you-use.md) behandelt ook recordbeheer, onderzoek en compliance. Site-eigenaren blijven verantwoordelijk voor de indeling en het onderhoud van hun site.
 
 ## Leer hoe SharePoint werkt
-
-Begin met de structuur achter een site, bekijk daarna hoe een pagina die informatie samenbrengt en volg ten slotte wat er gebeurt wanneer een bezoeker een homepage opent.
 
 1. [Sites, bibliotheken, lijsten en machtigingen](./sharepoint-content-structure.md)
 2. [Hoe een SharePoint-pagina is opgebouwd](./sharepoint-pages-and-web-parts.md)
@@ -56,8 +58,6 @@ Begin met de structuur achter een site, bekijk daarna hoe een pagina die informa
 ## Gerelateerde gidsen
 
 - [Site, bibliotheek of map: waar organiseer je documenten?](../../decisions/site-library-or-folder.md)
-- [Welke Microsoft Purview-oplossing moet je gebruiken?](../../decisions/which-purview-solution-should-you-use.md)
-- [Microsoft Purview](../purview.md)
 - [Informatie publiceren](../../scenarios/publish-information.md)
 - [Microsoft Teams](../teams/index.mdx)
 - [Bibliotheek met organisatie-assets](../../admin-and-governance/organization-assets-library.md)

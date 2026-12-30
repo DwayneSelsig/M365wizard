@@ -11,15 +11,9 @@ prereqs: []
 
 # From File Server To SharePoint: Copy Or Reorganize?
 
-Reorganize before you migrate. A file server is usually arranged around drives, folders, and inherited permissions. SharePoint works best when its structure reflects purpose, ownership, collaboration, access, and information lifecycle.
+Before you copy any files, ask a team member to walk you through a daily task. If they import an Excel file each morning, check which steps you could automate. Can the application [sign in to SharePoint](#check-how-the-application-signs-in) and read the file?
 
-Plan the migration as an information and adoption project, with technology supporting the agreed working pattern.
-
-## Recommended Approach
-
-Do not migrate everything first and decide how to organize it afterward. Work in manageable areas, such as a department, process, or project. For each area, decide what to keep, who owns it, where it belongs, and how people will work after the move.
-
-> Do not automatically move existing disorder to a new platform.
+Plan the move by department, process, or project. Agree with the owner on what to keep, who needs access, and where the files belong. Use the [pilot checklist](#8-pilot-with-a-representative-group) to test daily tasks in the new location.
 
 ## Migration Flow
 
@@ -50,36 +44,31 @@ flowchart TD
 
 ## Reserve Time And Capacity
 
-A schedule based only on file count and transfer speed is incomplete. The technical copy is only one part of the work. Reserve named people and working time for:
+Transfer speeds tell you little about how long owners need to review their files. Divide the work and reserve time for owners, Key Users, and IT.
 
-- inventory and content decision workshops;
-- owners to review, reorganize, and approve their information;
-- target structure, access, retention, and security design;
-- remediation of files, links, identities, and application dependencies;
-- pilot testing, feedback, and design changes;
-- communication, task-based training, and instructions for each audience;
-- cut-over validation, user support, and post-migration improvements.
+- Inventory the files with owners. Let them review, reorganize, and approve the content.
+- Design the destination, access rules, retention, and security.
+- Fix files, links, identities, and application dependencies.
+- Run a pilot and adjust the design based on feedback.
+- Explain the changes and prepare training and instructions for each group.
+- Check the cut-over, support users, and fix problems after the move.
 
-These are planned project activities, not tasks for owners and Key Users to fit around their regular work. Agree on decision deadlines and escalation routes, and give each migration wave contingency for findings from the previous wave. Use the pilot to estimate the review and support effort; the number of files alone does not predict that effort.
-
-If the people who understand the content have no scheduled capacity, the migration will wait for decisions even when the technology is ready.
+Use the pilot to estimate review and support time. Set decision deadlines and agree on whom to contact if a decision is late. Leave time in each wave to address findings from the previous one.
 
 ## 1. Define Scope And Decision Rights
 
-Start with the people who can make content decisions. A migration team cannot determine by itself whether an old contract may be deleted or whether a project folder should become a separate site.
+Who can approve deleting an old contract or creating a site for a project folder? Assign these roles for each area before the migration team starts.
 
-For each migration area, assign:
-
-- a **business owner** who decides what is needed and who should have access;
-- a **migration lead** who plans scans, test runs, waves, and issue handling;
-- an **IT or Microsoft 365 owner** who prepares destinations, identities, security, and support;
-- a **records, legal, or security contact** when retention, confidentiality, or regulatory requirements apply.
+- The **business owner** decides what to keep and who needs access.
+- The **migration lead** plans scans, pilots, and waves and coordinates issue resolution.
+- The **IT or Microsoft 365 owner** prepares destinations, identities, security, and support.
+- Involve a **records, legal, or security contact** when retention, confidentiality, or regulatory requirements apply.
 
 Record the decision, approver, and date for deletion, archiving, destination, and exceptional access. This prevents technical staff from becoming the accidental owner of business information.
 
 ## 2. Inventory And Assess The Source
 
-Use two complementary assessments. The business inventory explains what the content means; the technical scan shows what might fail or require remediation.
+Ask owners what the files are for. Run a technical scan to find problems that could prevent the move.
 
 | Business inventory | Technical inventory |
 | --- | --- |
@@ -90,7 +79,7 @@ Use two complementary assessments. The business inventory explains what the cont
 | Required access | Existing source permissions |
 | Business applications and processes | Links, macros, and other dependencies |
 
-Treat existing permissions as evidence, not as the target design. Years of exceptions and individual access entries can hide the intended audience. Ask the owner to confirm who needs read, edit, or owner access in the new location.
+Years of exceptions can obscure who still needs access. Ask the owner to check the existing permissions and confirm who should be able to read or edit the content and who should have owner permissions after the move.
 
 [Microsoft Migration Manager can scan and assess file shares](https://learn.microsoft.com/en-us/sharepointmigration/mm-fileshare-scan-assess) and produce summary reports and detailed logs before migration. Use those results to find technical blockers, but do not expect a scan to decide ownership, value, or retention for you.
 
@@ -121,7 +110,7 @@ Prove these requirements in the pilot. Record manual steps and unsupported cases
 
 ### Distinguish User Data From Application Data
 
-First check who uses the information: a person, an application, or both. Then choose the new storage location. The file type and current folder alone do not tell you enough.
+The file type and folder alone won't tell you who uses a file. Check which applications also read or update it before the move.
 
 | Use pattern | Excel example | What to arrange |
 | --- | --- | --- |
@@ -129,11 +118,11 @@ First check who uses the information: a person, an application, or both. Then ch
 | Application data: software reads or writes data in the file | An application imports an Excel file. A user may start the import manually | Test whether the application can find, open, and process the file |
 | Mixed use: people and applications use the same file | Staff enter data in a workbook. Another workbook, macro, or application uses that data | Test all files, links, and processing steps involved |
 
-User data can also belong to a team. Check before putting team files in one person's OneDrive. An Excel file can be used by both people and applications.
+Keep team documents in a shared location, even if one person created them in OneDrive.
 
-You can teach users where to find their files after the move. For applications, you need to update fixed paths. Sometimes you also need to change or replace the application. Then test whether the whole process still works.
+Show people where to find their files. For applications, check whether you can replace fixed paths with a supported cloud connection. You may need to change or replace the application. Test the entire process after each change.
 
-If an application only accepts local file paths, keeping its data in SharePoint may require synchronization. The application needs the local copy to do its work. Synchronization does not make those local paths identical across users. Check whether the application supports cloud access before choosing this approach.
+If an application accepts only local paths, it may need a synced copy to use files in SharePoint. The path to that copy can differ for each user.
 
 #### Example: Power Query Reads A Local File
 
@@ -171,19 +160,17 @@ Include the organization's Excel version, workbook links, queries, macros, and i
 
 On a Windows file share, an application can often use the signed-in user's account. This can work through [Kerberos authentication](https://learn.microsoft.com/en-us/windows-server/security/kerberos/kerberos-authentication-overview). A service or scheduled task may use a different account. Record which account reads and writes each file.
 
-Access in the browser tells you little about access from an application. The application cannot automatically use your browser's sign-in cookies. It must support a way to sign in, for example through a connector. It also needs the right permissions.
+You may be able to open a file in your browser while an import fails. The application cannot automatically reuse your browser's sign-in cookies. Check how it signs in, for example through a connector, and which permissions it needs.
 
 Access through [Microsoft Graph](https://learn.microsoft.com/en-us/graph/auth/auth-concepts) requires an access token. An application can act on behalf of a signed-in user (delegated access) or use its own identity (app-only access). Check which method the application supports.
 
 :::warning[Prevent Unplanned Synchronization Workarounds]
 
-If an application cannot open files in SharePoint, users may start synchronizing them. The application then uses a local copy. Work can become dependent on one staff member, computer, and sync client.
+If the application cannot sign in to SharePoint, users may sync the folder. The sync client signs in and the application reads a local copy. The application still has no direct access to SharePoint. An import can now depend on one person's device and miss recent edits.
 
-Have the application owner and IT approve this approach before the move. Check the security of the device and files. Agree on how to keep files up to date and restore them if needed. Also check whether work can continue without that staff member or computer. Follow the [controls for synchronization and local data](#5-control-synchronization-and-local-data-risk).
+Get approval from the application owner and IT before the move. Apply the [controls for synchronization and local data](#5-control-synchronization-and-local-data-risk). Agree on how to protect the device, keep files current, and restore them. Test how long a change takes to reach the next step. Repeat the test without the usual user or device.
 
 :::
-
-With approved synchronization, the sync client signs in to SharePoint. The application uses the local copy and gains no direct access to SharePoint. Include the time needed for changes to reach the next processing step in the process test.
 
 ### Map Work Process Dependencies
 
@@ -322,6 +309,8 @@ Choose the tests that match the team's work. Use test files.
 | Someone copies a synchronized folder into another synchronized location | Check which copy colleagues edit and whether they can identify the agreed working file |
 | Someone reconnects OneDrive, or loses and later regains library access | Check what happens to pending local edits when synchronization resumes |
 
+Add the relevant tests to your [pilot checklist](#8-pilot-with-a-representative-group).
+
 Before approving another sync client, review the storage choice and [application dependencies](#map-work-process-dependencies). Check whether the client meets your support, security, administration, and cost requirements.
 
 ### Protect Local Data And Plan Recovery
@@ -369,11 +358,9 @@ After remediation, scan again against the approved destination. Renaming or movi
 
 ## 7. Prepare Users And Practice The New Working Pattern
 
-Prepare people before each migration wave. Explain why the work is changing, where documents will belong, which old habits must change, and what users can expect during the transition. Use the agreed structure and access rules in the training. Show where the team's existing documents belong in the new structure.
+Before each wave, show the team where their documents will go and who can open them. Explain what will change, why, and what to expect during the move. Otherwise, people may keep working on the old share or in local copies.
 
-Name an adoption lead who coordinates training, instructions, and feedback with the migration lead. Reserve preparation, practice, and support time for local Key Users or champions. Ask managers to make that time available and explain the agreed working pattern to their teams. Microsoft's [champion resources](https://learn.microsoft.com/en-us/office365/customlearning/champ_getstarted) can help organize this local support.
-
-Set learning goals for each audience:
+Have the adoption lead coordinate training, instructions, and feedback with the migration lead. Ask managers to explain the new procedures and give [local champions](https://learn.microsoft.com/en-us/office365/customlearning/champ_getstarted) and Key Users time to prepare, practice, and help colleagues.
 
 | Audience | What to practice |
 | --- | --- |
@@ -381,17 +368,13 @@ Set learning goals for each audience:
 | Key Users and workspace owners | Coach colleagues, maintain useful metadata and views, handle membership within their authority, and escalate access or content decisions |
 | IT and service desk | Diagnose missing access and sync problems, use recovery procedures, and route application or security incidents to the right owner |
 
-Before cut-over, let representative users practice their real tasks in the configured destination with their normal permissions. Use representative content with approved access. Make the exercises follow the [document collaboration working pattern](../scenarios/collaborate-on-documents.md). Record where users get stuck and change the instructions or design before repeating the test.
+Have users [work together on documents](../scenarios/collaborate-on-documents.md) in the new location. Use representative files they can access with their usual permissions. Note where they get stuck. Adjust the instructions or setup and repeat the exercise until users can complete essential tasks independently.
 
-At cut-over, provide short task instructions, the new locations, and a named support route. During aftercare, offer drop-in sessions, repeat exercises where needed, and collect questions through one agreed channel. The adoption lead should review these with Key Users and IT so recurring problems lead to a correction in training, configuration, or the working pattern.
-
-Check readiness through tasks users can complete independently. Attendance alone does not show that a team can work in the new location. Resolve learning or usability problems that prevent essential work before cut-over. Give other problems an owner, an agreed solution, and a follow-up date.
+At cut-over, give each team short instructions, links to the new locations, and a support contact. Offer drop-in sessions and repeat exercises as needed. Collect questions in one place. Have the adoption lead, Key Users, and IT review recurring problems and adjust the training, setup, or procedures.
 
 ## 8. Pilot With A Representative Group
 
-Choose a pilot that contains realistic complexity: folders, Office files, special permissions, links, larger files, and users with different working patterns. A technically easy folder proves very little.
-
-Validate these four areas:
+Choose people who use the files in different ways. Include folders, Office documents, large files, links, and exceptions to the access rules. [Microsoft recommends an incremental pilot migration](https://learn.microsoft.com/en-us/sharepointmigration/fileshare-to-odsp-migration-guide) followed by a cut-over.
 
 **Content And Migration Results**
 
@@ -418,8 +401,8 @@ Validate these four areas:
 - [ ] Confirm the access method for each task: SharePoint or Teams, a targeted OneDrive shortcut, or an approved full library sync. Record the content needed and the reason for any offline access.
 - [ ] Use test files to try offline editing while another user edits the same file online. Reconnect and save the changes.
 - [ ] Move a shared test folder while another user has a file open from its original location. Save from that application.
-- [ ] Include other relevant situations from the [shared-library examples](#more-situations-to-include-in-the-pilot), such as a second device returning online, a sleeping laptop, or an application keeping files open.
-- [ ] For both scenarios, check both users' changes, the file location, sync status, and any duplicate copies. Validate the support route for unresolved issues. The tests can pass without producing a conflict.
+- [ ] Repeat any relevant [shared-library tests](#more-situations-to-include-in-the-pilot).
+- [ ] After each test, check both users' edits, file location, sync status, and duplicate copies. Verify how users get help with unresolved issues. A test can pass without a conflict.
 - [ ] Obtain application-owner and IT approval for application use of synchronization. Demonstrate that work continues without the usual user or device.
 
 **Users And Support**
@@ -431,13 +414,15 @@ Validate these four areas:
 - [ ] Agree on rollback criteria, the decision maker, and the recovery procedure.
 - [ ] Record the business owner's and IT owner's pilot acceptance.
 
-Do not cut over with unintended access, failed critical processes, users unable to complete essential tasks, or missing support and rollback arrangements. Resolve these blockers first. Only accept other issues with named owners and agreed end dates.
+### When To Postpone The Cut-Over
 
-[Microsoft's file share migration guidance](https://learn.microsoft.com/en-us/sharepointmigration/fileshare-to-odsp-migration-guide) recommends an incremental pilot followed by a cut-over. Use the pilot findings to update the destination design, remediation rules, communications, and wave plan before scaling up.
+Postpone the cut-over if anyone has unintended access, a critical process fails, or users cannot complete essential tasks. Also wait if support or rollback arrangements are missing.
+
+Resolve these issues first. For each remaining issue, agree on an owner, a solution, and a deadline. Use the pilot results to adjust the destination, repair procedures, communications, and schedule for later waves.
 
 ## 9. Migrate In Waves And Cut Over
 
-Migrate by work area so that each wave has an accountable owner and a known audience. Plan three decisions for each wave: accept the cut-over, complete aftercare, and retire the source.
+Plan one wave per work area. Name the owner and identify the users who will switch.
 
 1. The owner approves the content list, destination, and access model.
 2. IT resolves scan findings, rescans, and prepares the destination.
@@ -445,7 +430,7 @@ Migrate by work area so that each wave has an accountable owner and a known audi
 4. Users practice and validate the destination before the agreed deadline.
 5. The source becomes read-only and the team migrates the final changes.
 6. The team compares the inventory with the results and validates permissions, critical files, and business processes. The owner approves documented differences.
-7. The business owner and IT accept the cut-over against the criteria below. Users switch to Microsoft 365 and aftercare starts.
+7. The business owner and IT [check the cut-over criteria](#accept-the-cut-over). Once they approve the move, users switch to Microsoft 365 and aftercare starts.
 
 Publish the cut-over time, write-freeze rules, new locations, support route, and rollback criteria in advance. Resolve blockers before switching users. Avoid leaving both locations writable; duplicate working copies make it unclear which version is authoritative.
 
@@ -457,7 +442,7 @@ Agree on a read-only period for the old share, its access rules, and a retiremen
 
 ## Definition Of Done
 
-Record each of the following decisions separately. Unintended access or a failed critical process blocks acceptance. Other issues need an owner, an agreed solution, and an end date.
+Record each decision separately for each wave. Apply the [same criteria for postponing the cut-over](#when-to-postpone-the-cut-over) that you used in the pilot.
 
 ### Accept The Cut-Over
 
@@ -471,7 +456,8 @@ Record each of the following decisions separately. Unintended access or a failed
 
 ### Complete Aftercare
 
-- [ ] The scheduled review has taken place. The team has addressed recurring support problems and provided further training where needed.
+- [ ] The aftercare team has checked whether users can find their files and rely less on the old share.
+- [ ] At the scheduled review, the team has addressed recurring support issues and arranged extra training where needed.
 - [ ] Operational owners have accepted the remaining non-blocking issues, with named owners, solutions, and end dates.
 - [ ] The aftercare lead and service owner have approved the handover to regular support, including instructions, recovery procedures, responsibilities, and review dates.
 
@@ -480,22 +466,6 @@ Record each of the following decisions separately. Unintended access or a failed
 - [ ] Aftercare is complete. The business owner and IT have confirmed that required records, legal holds, and recovery needs are covered before retiring the source.
 - [ ] The retirement decision, executor, and date are recorded. Critical links and processes no longer depend on the old share.
 - [ ] The old location has been retired according to the approved plan.
-
-Measure success by findability, correct access, owner acceptance, process continuity, and reduced use of the file server. Copied item counts are only part of the evidence.
-
-:::warning[Common Migration Mistakes]
-
-- Copying everything one-to-one.
-- Creating a site for every top-level folder.
-- Reviewing permissions only after migration.
-- Assuming that SharePoint keeps access centrally managed without configuring ownership, membership, and sharing.
-- Leaving old and new storage writable for too long.
-- Missing Excel links, macros, shortcuts, and application dependencies.
-- Treating adoption as an afterthought, so users lack a clear new working pattern and fall back to the file server or local copies.
-- Making only the technical migration partner accountable.
-- Treating copied item count as the definition of success.
-
-:::
 
 ## Official Microsoft Documentation
 

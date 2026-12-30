@@ -11,15 +11,9 @@ prereqs: []
 
 # Van fileserver naar SharePoint: kopiëren of opnieuw organiseren?
 
-Organiseer opnieuw voordat je migreert. Een fileserver is meestal ingericht rond schijven, mappen en overgeërfde machtigingen. SharePoint werkt het beste wanneer de structuur aansluit op doel, eigenaarschap, samenwerking, toegang en de levenscyclus van informatie.
+Laat een teamlid een dagelijkse taak voordoen voordat je bestanden kopieert. Importeert diegene elke ochtend een Excelbestand? Bekijk dan welke stappen je kunt automatiseren. Kan de applicatie zich [aanmelden bij SharePoint](#controleer-hoe-de-applicatie-zich-aanmeldt) en het bestand lezen?
 
-Plan de migratie als een informatie- en adoptieproject, waarbij techniek het afgesproken werkpatroon ondersteunt.
-
-## Aanbevolen aanpak
-
-Migreer niet eerst alles om pas daarna over de inrichting na te denken. Werk in beheersbare gebieden, zoals een afdeling, proces of project. Bepaal per gebied wat behouden moet blijven, wie eigenaar is, waar de informatie thuishoort en hoe mensen na de verhuizing gaan werken.
-
-> Verplaats niet automatisch de bestaande chaos naar een nieuw platform.
+Plan de verhuizing per afdeling, proces of project. Spreek met de eigenaar af wat je bewaart, wie toegang nodig heeft en waar de bestanden thuishoren. Test met de [checklist voor de proefmigratie](#8-voer-een-proefmigratie-uit-met-een-representatieve-groep) of het team daar zijn dagelijkse werk kan doen.
 
 ## Migratiestroom
 
@@ -50,36 +44,31 @@ flowchart TD
 
 ## Reserveer tijd en capaciteit
 
-Een planning die alleen op het aantal bestanden en de overdrachtssnelheid is gebaseerd, is onvolledig. De technische kopie is maar één onderdeel van het werk. Reserveer mensen en werktijd voor:
+De overdrachtssnelheid zegt weinig over de tijd die eigenaren nodig hebben om hun bestanden te beoordelen. Verdeel het werk en maak tijd vrij voor eigenaren, Key Users en IT.
 
-- inventarisatie en workshops waarin inhoudelijke besluiten worden genomen;
-- eigenaren die hun informatie beoordelen, opnieuw indelen en goedkeuren;
-- het ontwerp van de doelstructuur, toegang, bewaarbeleid en beveiliging;
-- herstel van bestanden, koppelingen, identiteiten en applicatieafhankelijkheden;
-- de proefmigratie, feedback en aanpassingen aan het ontwerp;
-- communicatie, taakgerichte training en instructies per doelgroep;
-- validatie van de overgang, gebruikersondersteuning en verbeteringen na de migratie.
+- Inventariseer de bestanden met de eigenaren. Laat ze de inhoud beoordelen, opnieuw indelen en goedkeuren.
+- Ontwerp de nieuwe structuur en regel toegang, bewaarbeleid en beveiliging.
+- Los problemen met bestanden, koppelingen, identiteiten en applicaties op.
+- Voer een proefmigratie uit en pas het ontwerp aan op basis van de reacties.
+- Leg de veranderingen uit en maak per doelgroep oefeningen en instructies.
+- Controleer de overgang, help gebruikers en los problemen na de verhuizing op.
 
-Dit zijn geplande projectactiviteiten, geen taken die eigenaren en Key Users naast hun gewone werk moeten zien in te passen. Spreek beslistermijnen en escalatieroutes af en geef iedere migratiefase ruimte voor bevindingen uit de vorige fase. Gebruik de proefmigratie om de benodigde tijd voor beoordeling en ondersteuning te schatten; het aantal bestanden voorspelt die inspanning niet.
-
-Als de mensen met kennis van de inhoud geen gereserveerde capaciteit hebben, wacht de migratie op besluiten terwijl de techniek al klaarstaat.
+Schat met de proefmigratie hoeveel tijd beoordeling en ondersteuning kosten. Spreek af wanneer besluiten nodig zijn en wie je inschakelt als ze uitblijven. Houd in elke fase tijd vrij voor bevindingen uit de vorige fase.
 
 ## 1. Bepaal scope en beslissingsbevoegdheid
 
-Begin bij de mensen die inhoudelijke besluiten kunnen nemen. Een migratieteam kan niet zelf bepalen of een oud contract mag worden verwijderd of dat een projectmap een aparte site moet worden.
+Wie mag besluiten dat een oud contract weg kan of dat een projectmap een eigen site krijgt? Verdeel per werkgebied de rollen voordat het migratieteam begint.
 
-Wijs per migratiegebied aan:
-
-- een **bedrijfseigenaar** die bepaalt wat nodig is en wie toegang moet hebben;
-- een **migratieleider** die scans, proefmigraties, fasen en probleemafhandeling plant;
-- een **IT- of Microsoft 365-eigenaar** die bestemmingen, identiteiten, beveiliging en ondersteuning voorbereidt;
-- een **contactpersoon voor recordmanagement, juridische zaken of beveiliging** wanneer bewaartermijnen, vertrouwelijkheid of regelgeving van toepassing zijn.
+- De **bedrijfseigenaar** bepaalt wat je bewaart en wie toegang nodig heeft.
+- De **migratieleider** plant scans, proefmigraties en fasen en coördineert de afhandeling van problemen.
+- De **IT- of Microsoft 365-eigenaar** bereidt de bestemmingen, identiteiten, beveiliging en ondersteuning voor.
+- Betrek een **contactpersoon voor recordmanagement, juridische zaken of beveiliging** bij vragen over bewaartermijnen, vertrouwelijkheid of regelgeving.
 
 Leg voor verwijdering, archivering, bestemming en afwijkende toegang het besluit, de goedkeurder en de datum vast. Zo wordt het technisch team niet onbedoeld eigenaar van bedrijfsinformatie.
 
 ## 2. Inventariseer en beoordeel de bron
 
-Gebruik twee aanvullende beoordelingen. De bedrijfsinventarisatie beschrijft wat de inhoud betekent; de technische scan laat zien wat kan mislukken of moet worden hersteld.
+Vraag eigenaren waarvoor ze de bestanden gebruiken. Spoor met een technische scan problemen op die de migratie kunnen blokkeren.
 
 | Bedrijfsinventarisatie | Technische inventarisatie |
 | --- | --- |
@@ -90,7 +79,7 @@ Gebruik twee aanvullende beoordelingen. De bedrijfsinventarisatie beschrijft wat
 | Benodigde toegang | Bestaande bronmachtigingen |
 | Bedrijfsapplicaties en processen | Koppelingen, macro's en andere afhankelijkheden |
 
-Behandel bestaande machtigingen als informatiebron, niet als het doelontwerp. Jaren aan uitzonderingen en individuele toegangsregels kunnen de bedoelde doelgroep verbergen. Laat de eigenaar bevestigen wie in de nieuwe locatie lees-, bewerk- of eigenaarsrechten nodig heeft.
+Na jaren van uitzonderingen is het lastig te zien wie nog toegang nodig heeft. Laat de eigenaar de bestaande machtigingen controleren en bevestigen wie straks lees-, bewerk- of eigenaarsrechten nodig heeft.
 
 [Microsoft Migration Manager kan fileshares scannen en beoordelen](https://learn.microsoft.com/nl-nl/sharepointmigration/mm-fileshare-scan-assess) en vóór de migratie overzichtsrapporten en gedetailleerde logboeken maken. Gebruik de resultaten om technische blokkades te vinden, maar verwacht niet dat een scan eigenaarschap, waarde of bewaarbehoefte voor je bepaalt.
 
@@ -121,7 +110,7 @@ Toets deze eisen in de proefmigratie. Leg handmatige stappen en niet-ondersteund
 
 ### Maak onderscheid tussen gebruikersdata en applicatiedata
 
-Kijk eerst wie de informatie gebruikt: een persoon, een applicatie of beide. Kies daarna de nieuwe opslaglocatie. Alleen het bestandstype en de huidige map zeggen niet genoeg.
+Aan de bestandstype en de map zie je niet altijd wie het bestand gebruikt. Ga vóór de verhuizing ook na welke applicaties het lezen of bijwerken.
 
 | Gebruikspatroon | Excelvoorbeeld | Wat moet je regelen? |
 | --- | --- | --- |
@@ -129,11 +118,11 @@ Kijk eerst wie de informatie gebruikt: een persoon, een applicatie of beide. Kie
 | Applicatiedata: software leest of schrijft gegevens in het bestand | Een applicatie importeert een Excelbestand. Een gebruiker kan de import handmatig starten | Test of de applicatie het bestand kan vinden, openen en verwerken |
 | Gemengd gebruik: mensen en applicaties gebruiken hetzelfde bestand | Medewerkers vullen een werkmap in. Een andere werkmap, macro of applicatie gebruikt die gegevens | Test alle betrokken bestanden, koppelingen en verwerkingsstappen |
 
-Gebruikersdata kan ook van een team zijn. Zet die bestanden daarom niet zomaar in de OneDrive van één medewerker. Een Excelbestand kan door mensen én applicaties worden gebruikt.
+Geef teamdocumenten een gedeelde plek, ook als één medewerker ze in OneDrive heeft gemaakt.
 
-Gebruikers kun je leren waar de bestanden voortaan staan. Voor applicaties moet je vaste paden aanpassen. Soms moet je ook de applicatie aanpassen of vervangen. Test daarna of het hele proces nog werkt.
+Laat gebruikers zien waar hun bestanden staan. Controleer bij applicaties of je vaste paden kunt vervangen door een ondersteunde cloudverbinding. Soms moet je de applicatie aanpassen of vervangen. Test na elke wijziging het hele proces.
 
-Als een applicatie alleen lokale bestandspaden accepteert, kan synchronisatie nodig zijn om de gegevens in SharePoint te houden. De applicatie heeft de lokale kopie nodig om te werken. Synchronisatie maakt die lokale paden niet voor iedere gebruiker gelijk. Controleer eerst of de applicatie cloudtoegang ondersteunt.
+Accepteert de applicatie alleen lokale paden? Dan kan voor bestanden in SharePoint een gesynchroniseerde kopie nodig zijn. Het pad naar die kopie kan per gebruiker verschillen.
 
 #### Voorbeeld: Power Query leest een lokaal bestand
 
@@ -171,19 +160,17 @@ Neem de Excelversie van je organisatie, werkmapkoppelingen, query's, macro's en 
 
 Op een Windows-fileshare kan een applicatie vaak het account van de aangemelde gebruiker gebruiken. Dat kan bijvoorbeeld via [Kerberos-authenticatie](https://learn.microsoft.com/nl-nl/windows-server/security/kerberos/kerberos-authentication-overview). Een service of geplande taak kan een ander account gebruiken. Leg vast welk account ieder bestand leest en schrijft.
 
-Toegang in de browser zegt nog weinig over toegang vanuit een applicatie. Een applicatie kan niet automatisch de aanmeldcookies van je browser gebruiken. De applicatie moet zelf kunnen aanmelden, bijvoorbeeld via een connector. Ook zijn de juiste machtigingen nodig.
+Je kunt een bestand in de browser openen terwijl de import mislukt. De applicatie kan de aanmeldcookies van je browser niet zomaar gebruiken. Controleer hoe de applicatie zich aanmeldt, bijvoorbeeld via een connector, en welke machtigingen ze nodig heeft.
 
 Bij [Microsoft Graph](https://learn.microsoft.com/nl-nl/graph/auth/auth-concepts) heeft de applicatie een toegangstoken nodig. Een applicatie kan namens een aangemelde gebruiker werken (gedelegeerde toegang) of een eigen identiteit gebruiken (app-only-toegang). Controleer welke methode de applicatie ondersteunt.
 
 :::warning[Voorkom ongeplande synchronisatie als uitweg]
 
-Als een applicatie bestanden in SharePoint niet kan openen, kunnen gebruikers die gaan synchroniseren. De applicatie gebruikt dan een lokale kopie. Het werk kan zo afhankelijk worden van één medewerker, computer en synchronisatieclient.
+Kan de applicatie zich niet aanmelden bij SharePoint? Dan synchroniseren gebruikers soms de map. De synchronisatieclient meldt zich aan en de applicatie leest een lokale kopie. De applicatie heeft nog steeds geen rechtstreekse toegang tot SharePoint. De import kan nu afhangen van één laptop en recente wijzigingen missen.
 
-Laat de applicatie-eigenaar en IT deze werkwijze vóór de verhuizing goedkeuren. Controleer de beveiliging van het apparaat en de bestanden. Spreek af hoe je bestanden actueel houdt en zo nodig herstelt. Controleer ook of het werk doorgaat als die medewerker of computer niet beschikbaar is. Volg de [maatregelen voor synchronisatie en lokale gegevens](#5-beheers-risicos-van-synchronisatie-en-lokale-gegevens).
+Laat de applicatie-eigenaar en IT deze werkwijze vóór de verhuizing goedkeuren. Volg de [maatregelen voor synchronisatie en lokale gegevens](#5-beheers-risicos-van-synchronisatie-en-lokale-gegevens). Spreek af hoe je het apparaat beveiligt, bestanden actueel houdt en ze herstelt. Test hoelang het duurt voordat een wijziging de volgende stap bereikt. Herhaal de test zonder de vaste gebruiker of diens apparaat.
 
 :::
-
-Bij goedgekeurde synchronisatie meldt de synchronisatieclient zich aan bij SharePoint. De applicatie gebruikt de lokale kopie en krijgt daarmee geen rechtstreekse toegang tot SharePoint. Neem de tijd die wijzigingen nodig hebben om de volgende verwerkingsstap te bereiken op in de procestest.
 
 ### Breng afhankelijkheden van werkprocessen in kaart
 
@@ -322,6 +309,8 @@ Kies de situaties die passen bij het werk van het team. Gebruik testbestanden.
 | Iemand kopieert een gesynchroniseerde map naar een andere gesynchroniseerde locatie | Controleer welke kopie collega's bewerken en of zij het afgesproken werkbestand herkennen |
 | Iemand koppelt OneDrive opnieuw, of verliest toegang tot een bibliotheek en krijgt die later terug | Controleer wat er met openstaande lokale wijzigingen gebeurt als de synchronisatie wordt hervat |
 
+Neem de relevante tests op in je [checklist voor de proefmigratie](#8-voer-een-proefmigratie-uit-met-een-representatieve-groep).
+
 Beoordeel de opslagkeuze en [afhankelijkheden van applicaties](#breng-afhankelijkheden-van-werkprocessen-in-kaart) voordat je een andere synchronisatieclient goedkeurt. Toets de client aan de eisen voor ondersteuning, beveiliging, beheer en kosten.
 
 ### Bescherm lokale gegevens en regel herstel
@@ -369,11 +358,9 @@ Scan na herstel opnieuw tegen de goedgekeurde bestemming. Een map hernoemen of v
 
 ## 7. Bereid gebruikers voor en oefen het nieuwe werkpatroon
 
-Bereid mensen vóór iedere migratiefase voor. Leg uit waarom het werk verandert, waar documenten thuishoren, welke oude gewoonten moeten veranderen en wat gebruikers tijdens de overgang kunnen verwachten. Gebruik de afgesproken structuur en toegangsregels in de training. Laat zien waar de bestaande teamdocumenten in de nieuwe structuur thuishoren.
+Laat het team vóór elke fase zien waar de documenten komen en wie ze kan openen. Leg uit wat er verandert, waarom en hoe de overgang verloopt. Anders werken mensen mogelijk verder op de oude fileshare of in lokale kopieën.
 
-Wijs een adoptieverantwoordelijke aan die training, instructies en feedback afstemt met de migratieleider. Reserveer voorbereidings-, oefen- en ondersteuningstijd voor lokale Key Users of champions. Vraag leidinggevenden die tijd beschikbaar te maken en het afgesproken werkpatroon aan hun teams uit te leggen. Microsofts [hulpmiddelen voor champions](https://learn.microsoft.com/nl-nl/office365/customlearning/champ_getstarted) helpen bij het organiseren van deze lokale ondersteuning.
-
-Bepaal leerdoelen per doelgroep:
+Laat de adoptieverantwoordelijke de training, instructies en feedback afstemmen met de migratieleider. Vraag leidinggevenden de nieuwe werkwijze toe te lichten. Geef [lokale champions](https://learn.microsoft.com/nl-nl/office365/customlearning/champ_getstarted) en Key Users tijd voor voorbereiding, oefening en hulp aan collega's.
 
 | Doelgroep | Wat moet worden geoefend? |
 | --- | --- |
@@ -381,17 +368,13 @@ Bepaal leerdoelen per doelgroep:
 | Key Users en werkruimte-eigenaren | Collega's begeleiden, bruikbare metadata en weergaven onderhouden, lidmaatschap binnen hun bevoegdheid beheren en toegangs- of inhoudsbesluiten escaleren |
 | IT en servicedesk | Ontbrekende toegang en synchronisatieproblemen onderzoeken, herstelprocedures gebruiken en applicatie- of beveiligingsincidenten naar de juiste eigenaar doorzetten |
 
-Laat representatieve gebruikers vóór de overgang hun echte taken oefenen in de ingerichte bestemming met hun normale machtigingen. Gebruik representatieve inhoud met goedgekeurde toegang. Laat de oefeningen aansluiten op het [werkpatroon voor samenwerken aan documenten](../scenarios/collaborate-on-documents.md). Leg vast waar gebruikers vastlopen en pas instructies of ontwerp aan voordat je opnieuw test.
+Laat gebruikers op de nieuwe locatie [samenwerken aan documenten](../scenarios/collaborate-on-documents.md). Kies herkenbare bestanden die ze met hun normale rechten mogen openen. Noteer waar ze vastlopen. Pas de uitleg of inrichting aan en laat ze opnieuw oefenen tot ze hun belangrijkste taken zelfstandig kunnen uitvoeren.
 
-Geef bij de overgang korte taakinstructies, de nieuwe locaties en een duidelijke ondersteuningsroute. Bied tijdens de nazorg inloopmomenten aan, herhaal oefeningen waar nodig en verzamel vragen via één afgesproken kanaal. Laat de adoptieverantwoordelijke deze met Key Users en IT beoordelen, zodat terugkerende problemen leiden tot aanpassingen in training, inrichting of werkpatroon.
-
-Controleer gereedheid met taken die gebruikers zelfstandig kunnen uitvoeren. Alleen aanwezigheid bij training laat niet zien dat een team op de nieuwe locatie kan werken. Los leer- of gebruiksproblemen die essentieel werk verhinderen vóór de overgang op. Geef andere problemen een eigenaar, een afgesproken oplossing en een opvolgdatum.
+Geef elk team bij de overgang korte instructies, links naar de nieuwe locaties en een contactpersoon voor hulp. Bied inloopmomenten aan en herhaal oefeningen waar nodig. Verzamel vragen op één plek. Laat de adoptieverantwoordelijke, Key Users en IT terugkerende problemen bespreken en de training, inrichting of werkwijze aanpassen.
 
 ## 8. Voer een proefmigratie uit met een representatieve groep
 
-Kies een proefmigratie met realistische complexiteit: mappen, Office-bestanden, bijzondere machtigingen, koppelingen, grotere bestanden en gebruikers met verschillende werkpatronen. Een technisch eenvoudige map bewijst weinig.
-
-Valideer deze vier gebieden:
+Kies mensen die de bestanden op verschillende manieren gebruiken. Neem mappen, Office-documenten, grote bestanden, koppelingen en afwijkende machtigingen mee. [Microsoft adviseert een incrementele proefmigratie](https://learn.microsoft.com/nl-nl/sharepointmigration/fileshare-to-odsp-migration-guide) gevolgd door een overstap op de nieuwe locatie.
 
 **Inhoud en migratieresultaten**
 
@@ -418,8 +401,8 @@ Valideer deze vier gebieden:
 - [ ] Bevestig de toegangsmethode per taak: SharePoint of Teams, een gerichte OneDrive-snelkoppeling of goedgekeurde synchronisatie van een volledige bibliotheek. Leg de benodigde inhoud en de reden voor offlinegebruik vast.
 - [ ] Gebruik testbestanden voor offline bewerken terwijl een andere gebruiker hetzelfde bestand online bewerkt. Maak opnieuw verbinding en sla de wijzigingen op.
 - [ ] Verplaats een gedeelde testmap terwijl een andere gebruiker daaruit nog een bestand open heeft. Sla vanuit die applicatie op.
-- [ ] Neem andere relevante situaties uit de [voorbeelden voor gedeelde bibliotheken](#meer-situaties-voor-de-proefmigratie) mee. Denk aan een tweede apparaat dat weer online komt, een laptop in slaapstand of een applicatie die bestanden openhoudt.
-- [ ] Controleer bij beide situaties de wijzigingen van beide gebruikers, de bestandslocatie, synchronisatiestatus en eventuele dubbele kopieën. Toets de ondersteuningsroute voor onopgeloste problemen. De tests kunnen slagen zonder dat een conflict ontstaat.
+- [ ] Voer ook de relevante [tests voor gedeelde bibliotheken](#meer-situaties-voor-de-proefmigratie) uit.
+- [ ] Controleer na elke test de wijzigingen van beide gebruikers, de bestandslocatie, de synchronisatiestatus en eventuele dubbele kopieën. Ga na hoe gebruikers hulp krijgen bij problemen. Een test kan slagen zonder dat er een conflict ontstaat.
 - [ ] Vraag goedkeuring van de applicatie-eigenaar en IT voor synchronisatiegebruik door applicaties. Toon aan dat het werk doorgaat zonder de gebruikelijke gebruiker of het apparaat.
 
 **Gebruikers en ondersteuning**
@@ -431,13 +414,15 @@ Valideer deze vier gebieden:
 - [ ] Spreek terugvalcriteria, de beslisser en de herstelprocedure af.
 - [ ] Leg de acceptatie van de proefmigratie door de bedrijfseigenaar en IT-eigenaar vast.
 
-Ga niet over bij onbedoelde toegang, falende kritieke processen, gebruikers die essentiële taken niet kunnen uitvoeren of ontbrekende ondersteunings- en terugvalafspraken. Los deze blokkades eerst op. Accepteer andere problemen alleen met benoemde eigenaren en afgesproken einddatums.
+### Wanneer stel je de overgang uit?
 
-[Microsofts migratierichtlijnen voor fileshares](https://learn.microsoft.com/nl-nl/sharepointmigration/fileshare-to-odsp-migration-guide) adviseren een incrementele proefmigratie gevolgd door een cut-over. Gebruik de bevindingen om het doelontwerp, de herstelregels, communicatie en faseplanning bij te werken voordat je opschaalt.
+Stel de overgang uit als iemand onbedoeld toegang heeft, een kritiek proces faalt of gebruikers essentiële taken niet kunnen uitvoeren. Wacht ook als afspraken over ondersteuning of terugval ontbreken.
+
+Los die problemen eerst op. Spreek voor elk ander probleem af wie het oplost, hoe en wanneer. Gebruik de resultaten van de proef om de inrichting, herstelprocedures, communicatie en planning voor de volgende fasen aan te passen.
 
 ## 9. Migreer in fasen en rond de overgang af
 
-Migreer per werkgebied, zodat iedere fase een verantwoordelijke eigenaar en bekende doelgroep heeft. Plan per fase drie besluiten: de overgang accepteren, de nazorg afronden en de bron uitfaseren.
+Plan per werkgebied een migratiefase. Benoem de eigenaar en bepaal welke gebruikers overstappen.
 
 1. De eigenaar keurt de inhoudslijst, bestemming en het toegangsmodel goed.
 2. IT lost scanbevindingen op, scant opnieuw en bereidt de bestemming voor.
@@ -445,7 +430,7 @@ Migreer per werkgebied, zodat iedere fase een verantwoordelijke eigenaar en beke
 4. Gebruikers oefenen en valideren de bestemming vóór de afgesproken deadline.
 5. De bron wordt alleen-lezen en het team migreert de laatste wijzigingen.
 6. Het team vergelijkt de inventarisatie met de resultaten en valideert machtigingen, kritieke bestanden en bedrijfsprocessen. De eigenaar keurt vastgelegde verschillen goed.
-7. De bedrijfseigenaar en IT accepteren de overgang op basis van de onderstaande criteria. Gebruikers stappen over op Microsoft 365 en de nazorg begint.
+7. De bedrijfseigenaar en IT [toetsen de overgang aan de acceptatiecriteria](#accepteer-de-overgang). Na hun goedkeuring stappen gebruikers over op Microsoft 365 en begint de nazorg.
 
 Communiceer vooraf het overgangsmoment, de regels voor de schrijfstop, de nieuwe locaties, de ondersteuningsroute en de terugvalcriteria. Los blokkades op voordat gebruikers overstappen. Laat beide locaties niet beschrijfbaar; dubbele werkkopieën maken onduidelijk welke versie leidend is.
 
@@ -457,7 +442,7 @@ Spreek voor de oude share een alleen-lezenperiode, toegangsregels en een beslisd
 
 ## Wanneer is de migratie klaar?
 
-Leg elk van de volgende besluiten afzonderlijk vast. Onbedoelde toegang of een falend kritisch proces blokkeert acceptatie. Andere problemen hebben een eigenaar, een afgesproken oplossing en een einddatum nodig.
+Leg per fase de drie besluiten afzonderlijk vast. Gebruik bij de overgang dezelfde [redenen voor uitstel](#wanneer-stel-je-de-overgang-uit) als bij de proefmigratie.
 
 ### Accepteer de overgang
 
@@ -471,7 +456,8 @@ Leg elk van de volgende besluiten afzonderlijk vast. Onbedoelde toegang of een f
 
 ### Rond de nazorg af
 
-- [ ] De geplande evaluatie heeft plaatsgevonden. Het team heeft terugkerende ondersteuningsproblemen aangepakt en waar nodig aanvullende training gegeven.
+- [ ] Het nazorgteam heeft gecontroleerd of gebruikers hun bestanden vinden en de oude share minder gebruiken.
+- [ ] Het team heeft bij de geplande evaluatie terugkerende problemen aangepakt en waar nodig extra training geregeld.
 - [ ] Beheereigenaren hebben de resterende problemen die het werk niet blokkeren geaccepteerd, met benoemde eigenaren, oplossingen en einddatums.
 - [ ] De nazorgverantwoordelijke en service-eigenaar hebben de overdracht naar reguliere ondersteuning goedgekeurd, inclusief instructies, herstelprocedures, verantwoordelijkheden en beoordelingsdatums.
 
@@ -480,22 +466,6 @@ Leg elk van de volgende besluiten afzonderlijk vast. Onbedoelde toegang of een f
 - [ ] De nazorg is afgerond. De bedrijfseigenaar en IT hebben bevestigd dat vereiste records, juridische bewaarplichten en herstelbehoeften zijn geregeld voordat de bron wordt uitgefaseerd.
 - [ ] Het besluit tot uitfasering, de uitvoerder en de datum zijn vastgelegd. Kritieke koppelingen en processen zijn niet meer afhankelijk van de oude share.
 - [ ] De oude locatie is volgens het goedgekeurde plan uitgefaseerd.
-
-Meet succes aan vindbaarheid, juiste toegang, acceptatie door de eigenaar, continuïteit van processen en afgenomen gebruik van de fileserver. Aantallen gekopieerde items vormen slechts een deel van het bewijs.
-
-:::warning[Veelgemaakte migratiefouten]
-
-- Alles één op één kopiëren.
-- Van iedere bovenliggende map een site maken.
-- Machtigingen pas na de migratie beoordelen.
-- Aannemen dat SharePoint toegang centraal beheerd houdt zonder eigenaarschap, lidmaatschap en delen in te richten.
-- Oude en nieuwe opslag te lang beide beschrijfbaar laten.
-- Excel-koppelingen, macro's, snelkoppelingen en applicatieafhankelijkheden missen.
-- Adoptie pas na de technische migratie oppakken, waardoor gebruikers geen duidelijk nieuw werkpatroon hebben en terugvallen op de fileserver of lokale kopieën.
-- Alleen de technische migratiepartner verantwoordelijk maken.
-- Het aantal gekopieerde items als definitie van succes gebruiken.
-
-:::
 
 ## Officiële Microsoft-documentatie
 

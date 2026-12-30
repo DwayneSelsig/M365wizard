@@ -11,26 +11,22 @@ prereqs: []
 
 # Collaborate On Documents
 
-Document collaboration usually moves through stages: personal draft, short review, team collaboration, and publication.
-
-## Recommended Pattern
-
-Start in OneDrive when the document is yours. Share from OneDrive for short feedback. Move it to Teams when collaboration becomes part of the team's work. Publish through SharePoint when a broader audience needs a stable version.
-
-## Why This Works
-
-This pattern keeps ownership aligned with the work. Personal drafts stay personal. Team documents belong to the team. Published information gets a stable home and can be governed.
+Keep your draft in OneDrive while you ask colleagues for feedback. Move the working file to Teams when your team relies on it for daily work.
 
 ## Signs You Should Move The File
 
-- More than one person edits it regularly.
-- The document is discussed in team meetings.
+- Several colleagues edit the document regularly.
+- Your team discusses it in meetings.
 - New team members need access.
-- The file is becoming a source of truth.
+- Colleagues rely on this version to make decisions.
 
-When those signs appear, move the file out of personal storage.
+Agree where to keep the document in Teams and who will maintain it. Your colleagues need to find and update the file even if you change roles.
 
 Share a link to the new location with your team. If colleagues see different versions, [check for sync conflicts](./onedrive-sharepoint-sync-problems.md) before you continue editing.
+
+## When to Publish
+
+If a wider audience needs the document, [publish the approved version](./publish-information.md) in SharePoint. Readers can use it while your team works on the next draft in Teams.
 
 ## Related Guides
 

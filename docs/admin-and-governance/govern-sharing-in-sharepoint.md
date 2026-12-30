@@ -11,18 +11,18 @@ prereqs: []
 
 # Govern Sharing In SharePoint
 
-Keep sharing available, but govern it per site. SharePoint is designed for people to work with shared information. Turning off sharing everywhere recreates file-server friction, while allowing every user to share every item can create access that nobody can explain or review.
+Decide who can share on each site before it goes live. Agree on the recipients and the link types people can use. Specify who reviews access and when.
 
-Choose who may share, with whom, through which link type, and under which review process before a site goes live.
+Disabling sharing everywhere can cause the same delays as on a file server. Colleagues have to wait for someone to grant access. If everyone can share everything, site owners can lose track of who has access and why.
 
 ## Start With The Site And Ownership Model
 
-Moving content to SharePoint instead of Teams can support organization-managed ownership, but SharePoint does not guarantee that model by itself. The site type and operating agreements determine who controls access:
+For central access management, agree on who can add and remove members. Moving files from Teams to another SharePoint site won't transfer that responsibility automatically. Choose how to manage access based on the site type.
 
-- manage a group-connected team site's owners and members primarily through its Microsoft 365 group or Team;
-- manage a communication site or another nongroup-connected site through its SharePoint Owners, Members, and Visitors groups;
-- use centrally managed Microsoft Entra security groups when membership must follow an authoritative organizational process;
-- keep at least two suitable owners and record who may approve access and sharing exceptions.
+- Manage a group-connected team site's owners and members primarily through its Microsoft 365 group or Team.
+- For a communication site or another site without a Microsoft 365 group, use the SharePoint Owners, Members, and Visitors groups.
+- Use centrally managed Microsoft Entra security groups when an organizational process determines membership.
+- Assign at least two suitable owners. Record who may approve access and exceptions to sharing rules.
 
 Do not manage a group-connected site as if it were independent from its Microsoft 365 group. Users added directly to the SharePoint site do not automatically receive access to the other group services. See [sharing and permissions in the SharePoint modern experience](https://learn.microsoft.com/en-us/sharepoint/modern-experience-sharing-permissions).
 
@@ -44,11 +44,11 @@ flowchart TD
 | External collaboration | Use a separate, clearly owned site. Prefer named recipients, review guests and links, set end dates, and restrict partner domains where appropriate. |
 | Sensitive or regulated information | Use a separate security boundary, disable external sharing, limit sharing to owners, and add applicable Purview or site-access controls. |
 
-The pattern is a governance choice, not a permanent property of the product. Review it when the purpose, audience, sensitivity, or owner changes.
+Review the sharing rules when the site's purpose, audience, or owner changes. Do the same if the information becomes more or less sensitive.
 
 ## Apply Controls In Layers
 
-Use the least complex combination that produces an explainable result:
+Keep the rules simple enough for site owners to explain how someone got access.
 
 1. **Tenant settings** define the most permissive sharing available to SharePoint and OneDrive.
 2. **Site settings** can be more restrictive for external sharing, guest expiration, the default link type, and the default permission.
@@ -67,7 +67,7 @@ A site setting cannot be more permissive than the tenant setting. Use [site-leve
 | **People in your organization** | Grants access to anyone in the organization who receives the link | A forwarded link can create a much broader internal audience than the owner intended. |
 | **Anyone** | Grants anonymous access to anyone who receives the link | Recipients do not authenticate, so access cannot be reliably attributed to a person. |
 
-Set the safest practical default for each site. A default reduces mistakes, but it is not always a hard security boundary because a user might be able to choose another permitted link type before sharing.
+Choose the safest practical default link type for each site. This reduces mistakes. Check which other link types users can select before sharing.
 
 :::warning[Do Not Build A Permission Web]
 
@@ -97,13 +97,17 @@ Add licensed capabilities when the risk and scale justify them:
 
 Restricted Access Control requires SharePoint Advanced Management. It can stop access through a direct permission or shared link for users outside the approved group, and search and Copilot honor that restriction. Verify prerequisites in the [Restricted Access Control documentation](https://learn.microsoft.com/en-us/sharepoint/restricted-access-control).
 
-Purview adds classification and protection; it does not repair unclear ownership or excessive permissions. A label applied to a site or group does not automatically label the files inside it. When useful, a label can provide a safer default sharing link for supported sites or documents, but users might still be able to choose another allowed option. See [default sharing links with sensitivity labels](https://learn.microsoft.com/en-us/purview/sensitivity-labels-default-sharing-link) and [sensitivity labels for groups and sites](https://learn.microsoft.com/en-us/purview/sensitivity-labels-teams-groups-sites).
+Assign owners and remove excessive permissions before using Purview to classify and protect information. [Sensitivity labels for groups and sites](https://learn.microsoft.com/en-us/purview/sensitivity-labels-teams-groups-sites) do not automatically label the files inside them. On supported sites and documents, a label can [set a safer default sharing link](https://learn.microsoft.com/en-us/purview/sensitivity-labels-default-sharing-link). Users can still select another link type if the sharing rules allow it.
 
 ## Protect Downloads And Synced Copies
 
-Cloud access and local access are different control points. Files On-Demand can leave content online until it is opened, but users can make files available offline and applications can automatically download online-only files. SharePoint permissions alone do not necessarily continue to protect an ordinary downloaded copy.
+Removing someone's SharePoint access may leave a downloaded copy readable. [Files On-Demand](https://support.microsoft.com/en-us/onedrive/save-disk-space-with-onedrive-files-on-demand-for-windows) can keep files online until someone opens them. Users can also keep files offline. Apps can trigger a download when they open an online-only file.
 
-Use managed-device requirements, device encryption, screen locking, remote incident actions, and restrictions for unmanaged devices as the baseline. For sensitive information, consider encrypted sensitivity labels, Endpoint DLP, or the licensed SharePoint library option that extends current SharePoint permissions to downloaded, copied, or moved files. Test supported file types and applications; classification without encryption is not persistent access control.
+Require managed devices with encryption and screen locking for local copies. [Restrict access from unmanaged devices](https://learn.microsoft.com/en-us/sharepoint/control-access-from-unmanaged-devices). Agree on what IT can do remotely during incidents such as device loss.
+
+For sensitive files, consider sensitivity labels that apply encryption or [Endpoint DLP](https://learn.microsoft.com/en-us/purview/endpoint-dlp-learn-about). Classification alone cannot control who opens a downloaded copy.
+
+With the required license, you can [extend current SharePoint permissions to supported files](https://learn.microsoft.com/en-us/purview/sensitivity-labels-sharepoint-extend-permissions). This library setting applies when users download, copy, or move files. To open a file protected this way, users must connect to the original site. Test the file types and apps your team uses, especially if people work offline.
 
 Do not enable synchronization for every site by default. Before you approve it, document the task and [which folders the team needs in File Explorer](../scenarios/onedrive-sharepoint-sync-problems.md). Use Files On-Demand and check current item and path limits. Include local-copy removal in leaver and lost-device procedures. The [file-server migration guide](./migrate-file-server-to-sharepoint.md) provides the operational checklist.
 

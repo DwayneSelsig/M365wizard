@@ -11,26 +11,22 @@ prereqs: []
 
 # Samenwerken aan documenten
 
-Samenwerken aan documenten verloopt meestal in fasen: persoonlijk concept, korte beoordeling, teamsamenwerking en publicatie.
-
-## Aanbevolen patroon
-
-Begin in OneDrive wanneer het document van jou is. Deel vanuit OneDrive voor korte feedback. Verplaats het naar Teams wanneer samenwerking onderdeel wordt van het teamwerk. Publiceer via SharePoint wanneer een groter publiek een stabiele versie nodig heeft.
-
-## Waarom dit werkt
-
-Dit patroon houdt eigenaarschap in lijn met het werk. Persoonlijke concepten blijven persoonlijk. Teamdocumenten zijn van het team. Gepubliceerde informatie krijgt een stabiele, beheersbare plek.
+Bewaar je concept in OneDrive en deel het met de collega's van wie je feedback wilt. Verplaats het werkbestand naar Teams zodra je team het nodig heeft voor het dagelijkse werk.
 
 ## Signalen dat je het bestand moet verplaatsen
 
-- Meer dan één persoon bewerkt het regelmatig.
-- Het document wordt besproken in teamvergaderingen.
+- Meerdere collega's bewerken het document regelmatig.
+- Jullie bespreken het tijdens het teamoverleg.
 - Nieuwe teamleden hebben toegang nodig.
-- Het bestand wordt een bron van waarheid.
+- Collega's baseren hun beslissingen op deze versie.
 
-Verplaats het bestand uit persoonlijke opslag wanneer deze signalen verschijnen.
+Spreek af waar het document in Teams komt te staan en wie het bijhoudt. Ook als jij van functie verandert, moeten je collega's het bestand kunnen vinden en bijwerken.
 
 Deel een koppeling naar de nieuwe locatie met je team. Zien collega's verschillende versies? [Controleer op synchronisatieconflicten](./onedrive-sharepoint-sync-problems.md) voordat je doorgaat met bewerken.
+
+## Wanneer publiceer je het document?
+
+[Publiceer de goedgekeurde versie](./publish-information.md) in SharePoint zodra een breder publiek het document nodig heeft. Lezers kunnen die versie gebruiken terwijl je team in Teams aan het volgende concept werkt.
 
 ## Gerelateerde handleidingen
 

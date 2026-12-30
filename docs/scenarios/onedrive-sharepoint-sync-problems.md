@@ -13,8 +13,6 @@ prereqs: []
 
 You saved the budget, but a colleague still sees yesterday's figures. **Protect any unsynced edits first.** Ask your colleague to pause edits while you compare the files.
 
-For shared documents, I start in SharePoint or Teams. If a task requires File Explorer, I use a OneDrive shortcut to the folder I need. I reserve full library sync for approved exceptions.
-
 ## Check What Reached SharePoint
 
 1. If your latest edits exist only on your device, save a copy under a unique name. Use an approved location outside the synced folder. If you can't save safely, leave the file open and contact IT.
@@ -62,11 +60,13 @@ Some apps follow the move. If your app writes a new file at the old path, you ca
 
 ## Choose How to Open Shared Files
 
+I open shared documents from SharePoint or Teams. I only sync a whole library as an approved exception.
+
 | What the task requires | What I recommend |
 | --- | --- |
 | Quick access to a project | Bookmark the SharePoint folder or open it from Teams. |
 | A desktop app | Try [Open in app](https://support.microsoft.com/en-us/sharepoint/sync/open-a-onedrive-or-sharepoint-file-in-the-desktop-app-instead-of-the-browser) from SharePoint. This option requires the OneDrive sync app and Files On-Demand. |
-| File Explorer | Add a OneDrive shortcut to `Project A`. A shortcut can also cover [the entire library](https://support.microsoft.com/en-us/onedrive/add-shortcuts-to-shared-folders-in-onedrive). Selecting the project folder limits how much you sync. |
+| File Explorer | Add a OneDrive shortcut to the folder you need, such as `Project A`. A shortcut can also cover [the entire library](https://support.microsoft.com/en-us/onedrive/add-shortcuts-to-shared-folders-in-onedrive). Selecting the project folder limits how much you sync. |
 | Work without internet access | In Windows, select [Always keep on this device](https://support.microsoft.com/en-us/onedrive/save-disk-space-with-onedrive-files-on-demand-for-windows) for the approved files. Wait for the download and test offline access before leaving. A blue cloud means the file is still online only. |
 
 For File Explorer, both shortcuts and **Sync** use OneDrive. A shortcut follows your account across devices. **Sync** connects a library to one device. [Microsoft recommends shortcuts](https://learn.microsoft.com/en-us/sharepoint/sharepoint-sync) and reports better performance. Offline edits can still conflict either way.

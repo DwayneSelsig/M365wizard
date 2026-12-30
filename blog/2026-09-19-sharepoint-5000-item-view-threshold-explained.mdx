@@ -5,100 +5,78 @@ authors: [dwayne]
 tags: [microsoft-365, sharepoint, onedrive, power-automate]
 ---
 
-A SharePoint library reaches 5,000 files, and then a view stops working or a flow misses records. The library still has room for far more content.
+A SharePoint view stops working just after the library passes 5,000 files. A colleague can still find the same files through Search.
 
-Microsoft's [List View Threshold guidance](https://support.microsoft.com/en-us/sharepoint/lists/data-and-lists/list-view-threshold-for-large-lists-and-libraries) says that a SharePoint list or library can contain up to **30 million items or files**. The familiar 5,000 figure is the **List View Threshold**. It limits how much work certain database operations, such as a query, can do at once. Microsoft also notes that the exact threshold can vary.
-
-Most users and many libraries will never run into the List View Threshold. But when a view, flow, migration, or permission change does hit a limit, the visible error rarely tells the complete story. You first need to understand which technical path is failing and why.
-
-Do not split a library simply because it passes 5,000 files. First ask how people and systems find, show, synchronize, secure, and process those files.
+Before splitting the library, I’d check the view. A SharePoint list or library can hold [up to 30 million items or files](https://support.microsoft.com/en-us/sharepoint/lists/data-and-lists/list-view-threshold-for-large-lists-and-libraries). The **List View Threshold** limits how many rows a database operation can process at once. The threshold is usually 5,000 rows, though the exact number can vary.
 
 <!-- truncate -->
 
-## 5,000 Is About Work, Not Storage
+## Why one view fails
 
-The List View Threshold protects SharePoint from heavy operations that could slow the service for other users. This explains a situation that often feels inconsistent: a large library works, but one view or process fails.
+SharePoint limits the work a single query can do so other users can keep working. How many rows a query needs to check depends in part on the filter.
 
-That is why **indexed columns** and filtered views matter. An index helps SharePoint find a smaller set without checking the complete library. Sorting, grouping, and columns such as Person, Lookup, or Managed Metadata can make a query heavier. Folders can help, but they are not a free pass. A query inside one folder can still cross the threshold. Microsoft explains these choices in its guidance for [working with the List View Threshold](https://support.microsoft.com/en-us/sharepoint/data-and-lists/working-with-the-list-view-threshold-limit-for-all-versions-of-sharepoint).
+If a team needs files for one project, I’d start with a view filtered by project. An index on the project column helps SharePoint find those files without scanning the entire library. Check how many files match. One project might still have thousands of files.
 
-:::tip[Recommendation]
+Next, check the sort order and grouping. Columns such as Person, Lookup, and Managed Metadata can add work to a query. A folder can narrow the search, but a query inside one folder can still exceed the threshold. Microsoft explains [how to adjust views and indexes](https://support.microsoft.com/en-us/sharepoint/data-and-lists/working-with-the-list-view-threshold-limit-for-all-versions-of-sharepoint).
 
-Keep common views and queries small. The library itself does not necessarily have to be.
+## How you access the files matters
 
-:::
-
-Permissions use another set of limits. SharePoint supports up to **50,000 unique permission scopes** in a list or library, while Microsoft recommends a general limit of 5,000. For migrations, Microsoft's [permission guidance](https://learn.microsoft.com/en-us/sharepoint/dev/apis/migration-perm-guidance) recommends fewer than 5,000 unique scopes per library. A permission scope is created when content stops inheriting access from its parent. It is another exception that someone must understand and review. This limit is separate from the List View Threshold.
-
-## The Same Library Has Different Limits
-
-There is no single limit for every way of using a library. A browser view, Search, OneDrive Sync, and Power Automate each reach the same content differently.
+[SharePoint Search uses a separate index](https://support.microsoft.com/en-us/sharepoint/data-and-lists/working-with-the-list-view-threshold-limit-for-all-versions-of-sharepoint). The List View Threshold doesn’t apply to that index. Search can find a file even when the library view fails. Recent edits take time to reach the index, so I wouldn’t use Search to process every change as it happens.
 
 ```mermaid
 flowchart TD
     Library["Large<br/>SharePoint library"]
 
-    Library --> View["Browse or view"]
+    Library --> View["Library view"]
     Library --> Search["Search"]
-    Library --> Sync["OneDrive Sync"]
+    Library --> Sync["OneDrive"]
     Library --> Automation["Power Automate"]
 
-    View --> ViewRule["Direct library<br/>operation<br/>List View Threshold<br/>applies<br/>Indexes and filters<br/>matter"]
-    Search --> SearchRule["Separate search index<br/>Not governed by the LVT<br/>Index freshness matters"]
-    Sync --> SyncRule["Sync client<br/>5,000 is not a<br/>sync ceiling<br/>Client scale matters"]
-    Automation --> AutoRule["Connector requests<br/>Filter and paginate<br/>Do not assume one request<br/>returns all"]
+    View --> ViewRule["Filters and<br/>column indexes"]
+    Search --> SearchRule["Search index"]
+    Sync --> SyncRule["Items across<br/>synced folders"]
+    Automation --> AutoRule["Filters and<br/>pagination"]
 ```
 
-| Access pattern | What matters | Practical consequence |
+| What you notice | What to check first |
+| --- | --- |
+| The default view fails for everyone | Check the filter, index, and number of matches. Give teams views for their daily tasks. |
+| A new file is missing from Search | Check the library while the search index catches up. |
+| File Explorer falls behind | [Check OneDrive on that device](../docs/scenarios/onedrive-sharepoint-sync-problems), its free disk space, and how many items the user syncs across all folders. |
+| A flow misses records | Check the connector’s limits, the filter, and whether the flow retrieves subsequent pages. |
+
+OneDrive can sync more than 5,000 files even if a view fails. For best performance, [Microsoft recommends syncing no more than 300,000 items](https://support.microsoft.com/en-us/onedrive/restrictions-and-limitations-in-onedrive-and-sharepoint) across all your cloud storage outside the public preview for higher item counts. I’d sync only the folders the team needs in File Explorer.
+
+## When a flow finds no matches
+
+Suppose a Power Automate flow works with 200 test items. The production list has 20,000. The first item that matches the filter falls outside the first 5,000. **Get items** can return an empty result even though the item exists.
+
+The SharePoint actions **Get items** and **Get files** return 100 items by default. You can raise **Top Count** to 5,000. In this example, the flow would still miss the match. Microsoft recommends [enabling pagination for Get items](https://learn.microsoft.com/en-us/sharepoint/dev/business-apps/power-automate/guidance/working-with-get-items-and-get-files) so the flow can request more pages.
+
+Filter at the source using an indexed column. Have the flow owner test the filter and pagination with the expected volume. Include a known match beyond the first 5,000 items. Check how the flow handles errors and who investigates missing records.
+
+## What to check before a migration
+
+A file server can have exceptions to its access rules several folders deep. If you copy those rules into SharePoint, you may run into another limit that also mentions 5,000.
+
+When a file or folder stops inheriting permissions from its parent, it gets a unique **permission scope**. Microsoft [supports up to 50,000 unique scopes per list or library](https://learn.microsoft.com/en-us/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-limits) and generally recommends a limit of 5,000. For migrations, Microsoft recommends [fewer than 5,000 scopes per library](https://learn.microsoft.com/en-us/sharepoint/dev/apis/migration-perm-guidance). These numbers count permission exceptions, independently of the rows a view processes.
+
+Use the old NTFS permissions to check who has access. Ask the business owner and Key Users which files people still need, how they find them, and who should have access. Use SharePoint groups and inherited permissions where possible. Give each exception an owner and a review date.
+
+The migration lead and Microsoft 365 team can then [prepare the destination](https://learn.microsoft.com/en-us/sharepointmigration/fileshare-to-odsp-migration-guide), map permissions, and test the migration tool before cut-over. Use my [pilot checklist](../docs/admin-and-governance/migrate-file-server-to-sharepoint#8-pilot-with-a-representative-group) to check the results.
+
+## Who should test what?
+
+| Decision | Who checks | Question to answer |
 | --- | --- | --- |
-| **Browse or view** | The query, filter, index, sorting, grouping, and result size | Create default and task-specific views that return manageable subsets. |
-| **Search** | A separate search index that is not subject to the List View Threshold | Use Search to find content, but allow for the time needed to index changes. |
-| **OneDrive Sync** | Sync-client scale, device resources, and the total synchronized item count | Synchronize only what the work requires. Do not rebuild the entire file server in File Explorer. |
-| **Power Automate** | Connector limits, query design, filtering, and pagination | Retrieve a targeted set and explicitly handle additional pages. |
-
-The 5,000 List View Threshold is **not a OneDrive Sync limit**. A library with more than 5,000 files can sync even if a view or flow fails.
-
-For best performance, Microsoft [recommends syncing no more than 300,000 items](https://support.microsoft.com/en-us/onedrive/restrictions-and-limitations-in-onedrive-and-sharepoint) across your cloud storage. This guidance applies outside the public preview for higher item counts. If File Explorer falls behind, [check OneDrive sync on the affected device](../docs/scenarios/onedrive-sharepoint-sync-problems).
-
-Search follows another route. Microsoft's guidance explains that [SharePoint Search uses its own index and is not subject to the List View Threshold](https://support.microsoft.com/en-us/sharepoint/data-and-lists/working-with-the-list-view-threshold-limit-for-all-versions-of-sharepoint). Search is therefore a good way to find content in a large library. It is not a real-time bulk-processing tool because a recent change first needs to reach the index.
-
-## Power Automate Makes the Problem Visible
-
-Power Automate often exposes a weak query before users notice a problem in the browser.
-
-The SharePoint **Get items** and **Get files** actions return 100 items by default. You can raise **Top Count** to 5,000. On a list with more than 5,000 items, **Get items** can return no matches when the matching records are outside the first 5,000 items. Microsoft tells you to enable **pagination** for this situation.
-
-Pagination lets the flow continue with extra requests. It does not make "get everything" a good design. Filter at the source, use suitable indexed columns, retrieve only what the process needs, and test with realistic volumes. The [Get items and Get files guidance](https://learn.microsoft.com/en-us/sharepoint/dev/business-apps/power-automate/guidance/working-with-get-items-and-get-files) documents the connector behavior.
-
-A successful test with 200 items proves little about a library that will contain 20,000. The flow owner should test the filters, pagination, error handling, and support process at realistic scale.
-
-## A Migration Can Copy the Problem
-
-A file-server migration brings these limits together. Copy the old structure without redesign and you may also copy deep folders, NTFS permission exceptions, unclear ownership, and the expectation that everyone will synchronize everything back into File Explorer.
-
-Microsoft's [file-share migration guide](https://learn.microsoft.com/en-us/sharepointmigration/fileshare-to-odsp-migration-guide) starts with planning, assessment, remediation, and target preparation. Migration and user onboarding follow. The copy is not the first design step.
-
-Use existing NTFS permissions as evidence, not as the automatic target model. Prefer clear SharePoint groups and inherited permissions. Give every exception an owner and a review date. Microsoft permits 50,000 unique scopes, but its [migration permission guidance](https://learn.microsoft.com/en-us/sharepoint/dev/apis/migration-perm-guidance) recommends staying below 5,000 per library. A supported maximum is not a sensible target.
-
-Business owners and Key Users should decide which information is still needed, who should have access, and how users need to retrieve it. The migration lead and Microsoft 365 team should own assessment, destination preparation, permission translation, testing, tooling, and cut-over. The detailed working pattern is in [From File Server To SharePoint: Copy Or Reorganize?](../docs/admin-and-governance/migrate-file-server-to-sharepoint).
-
-## Design Around the Way People Work
-
-A large library can work well. The trouble starts when nobody has designed how people will use it or who will maintain it.
-
-Before content grows or moves, make these decisions explicit:
-
-| Decision | Primary owner | Question to answer |
-| --- | --- | --- |
-| Structure and common views | Business owner and Key User | How will people retrieve a useful subset? |
-| Indexed columns and technical configuration | SharePoint administrator | Which filters must continue to work at scale? |
-| Automation | Flow owner | Does the flow filter at the source and handle pagination? |
-| Synchronization | Business owner and IT | Who genuinely needs this content in File Explorer? |
-| Permissions | Site owner and IT | Is each break in inheritance necessary and reviewable? |
-| Migration | Migration lead and business owner | Who owns the move, and who owns the information decision? |
+| Structure and views | Business owner and Key User | Can colleagues find the files for one project? |
+| Column indexes | SharePoint administrator | Which filters still work as the library grows? |
+| Automation | Flow owner | Does the flow find a match on a later page? |
+| Synchronization | Business owner and IT | Which folders do people need in File Explorer? |
+| Permissions | Site owner and IT | Who needs each exception and when will we review it? |
+| Migration | Migration lead and business owner | Who approves the content and who manages the move? |
 
 Use [Site, Library, Or Folder](../docs/decisions/site-library-or-folder) to choose a structure and [Permissions And Ownership](../docs/admin-and-governance/permissions-and-ownership) to assign responsibility.
-
-Do not let one famous number decide the structure. Check whether each view, search, synchronization choice, flow, and permission model still supports the work.
 
 ## Official Microsoft Documentation
 
@@ -106,5 +84,6 @@ Do not let one famous number decide the structure. Check whether each view, sear
 - [Working with the List View Threshold limit for all versions of SharePoint](https://support.microsoft.com/en-us/sharepoint/data-and-lists/working-with-the-list-view-threshold-limit-for-all-versions-of-sharepoint)
 - [Get items and Get files guidance for Power Automate](https://learn.microsoft.com/en-us/sharepoint/dev/business-apps/power-automate/guidance/working-with-get-items-and-get-files)
 - [Restrictions and limitations in OneDrive and SharePoint](https://support.microsoft.com/en-us/onedrive/restrictions-and-limitations-in-onedrive-and-sharepoint)
+- [SharePoint limits for unique permissions](https://learn.microsoft.com/en-us/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-limits)
 - [SharePoint migration permission guidance](https://learn.microsoft.com/en-us/sharepoint/dev/apis/migration-perm-guidance)
 - [Migrate file shares to SharePoint and OneDrive](https://learn.microsoft.com/en-us/sharepointmigration/fileshare-to-odsp-migration-guide)

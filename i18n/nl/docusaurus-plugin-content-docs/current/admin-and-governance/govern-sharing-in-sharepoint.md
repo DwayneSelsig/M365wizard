@@ -11,18 +11,18 @@ prereqs: []
 
 # Delen in SharePoint beheren
 
-Houd delen beschikbaar, maar beheer het per site. SharePoint is ontworpen om mensen met gedeelde informatie te laten werken. Delen overal uitschakelen brengt de frictie van een fileserver terug, terwijl iedere gebruiker ieder item laten delen toegang kan opleveren die niemand kan uitleggen of beoordelen.
+Bepaal per site wie mag delen voordat je de site in gebruik neemt. Spreek af met wie en via welke soorten koppelingen. Leg vast wie de toegang controleert en wanneer.
 
-Bepaal voordat een site in gebruik gaat wie mag delen, met wie, via welk type koppeling en volgens welk beoordelingsproces.
+Schakel je delen overal uit, dan kan dezelfde vertraging ontstaan als bij een fileserver. Collega's moeten wachten tot iemand toegang verleent. Als iedereen alles mag delen, kunnen site-eigenaren uit het oog verliezen wie toegang heeft en waarom.
 
 ## Begin met het site- en eigenaarschapsmodel
 
-Inhoud naar SharePoint in plaats van Teams verplaatsen kan organisatorisch beheerd eigenaarschap ondersteunen, maar SharePoint garandeert dat model niet vanzelf. Het sitetype en de werkafspraken bepalen wie toegang beheert:
+Spreek bij centraal toegangsbeheer af wie leden mag toevoegen en verwijderen. Die verantwoordelijkheid gaat niet vanzelf mee als je bestanden vanuit Teams naar een andere SharePoint-site verplaatst. Stem het toegangsbeheer af op het type site.
 
-- beheer eigenaren en leden van een groepsgekoppelde teamsite primair via de Microsoft 365-groep of het Team;
-- beheer een communicatiesite of andere niet-groepsgekoppelde site via de SharePoint-groepen Eigenaren, Leden en Bezoekers;
-- gebruik centraal beheerde Microsoft Entra-beveiligingsgroepen wanneer lidmaatschap een gezaghebbend organisatieproces moet volgen;
-- behoud minimaal twee geschikte eigenaren en leg vast wie toegang en uitzonderingen op delen mag goedkeuren.
+- Beheer eigenaren en leden van een teamsite vooral via de gekoppelde Microsoft 365-groep of het Team.
+- Gebruik voor een communicatiesite of andere site zonder Microsoft 365-groep de SharePoint-groepen Eigenaren, Leden en Bezoekers.
+- Gebruik centraal beheerde Microsoft Entra-beveiligingsgroepen als een organisatieproces bepaalt wie lid mag zijn.
+- Wijs minimaal twee geschikte eigenaren aan. Leg vast wie toegang en uitzonderingen op de deelregels mag goedkeuren.
 
 Beheer een groepsgekoppelde site niet alsof deze losstaat van de Microsoft 365-groep. Gebruikers die rechtstreeks aan de SharePoint-site zijn toegevoegd, krijgen niet automatisch toegang tot de andere groepsdiensten. Bekijk [delen en machtigingen in de moderne SharePoint-ervaring](https://learn.microsoft.com/nl-nl/sharepoint/modern-experience-sharing-permissions).
 
@@ -44,11 +44,11 @@ flowchart TD
 | Externe samenwerking | Gebruik een aparte site met een duidelijke eigenaar. Geef de voorkeur aan benoemde ontvangers, beoordeel gasten en koppelingen, stel einddatums in en beperk waar nodig partnerdomeinen. |
 | Gevoelige of gereguleerde informatie | Gebruik een aparte beveiligingsgrens, schakel extern delen uit, beperk delen tot eigenaren en voeg toepasselijke Purview- of sitetoegangsmaatregelen toe. |
 
-Het patroon is een governancekeuze, geen permanente producteigenschap. Beoordeel het opnieuw wanneer het doel, de doelgroep, de gevoeligheid of de eigenaar verandert.
+Controleer de deelregels opnieuw als het doel, de doelgroep of de eigenaar van de site verandert. Doe dat ook als de informatie meer of minder gevoelig wordt.
 
 ## Pas beheersmaatregelen in lagen toe
 
-Gebruik de minst complexe combinatie die een uitlegbaar resultaat oplevert:
+Houd de regels zo eenvoudig dat site-eigenaren kunnen uitleggen hoe iemand toegang kreeg.
 
 1. **Tenantinstellingen** bepalen het meest ruime deelniveau dat voor SharePoint en OneDrive beschikbaar is.
 2. **Site-instellingen** kunnen strenger zijn voor extern delen, het verlopen van gasttoegang, het standaardtype koppeling en de standaardmachtiging.
@@ -67,7 +67,7 @@ Een site-instelling kan niet ruimer zijn dan de tenantinstelling. Gebruik [deeli
 | **Personen in uw organisatie** | Verleent toegang aan iedereen in de organisatie die de koppeling ontvangt | Een doorgestuurde koppeling kan een veel bredere interne doelgroep bereiken dan de eigenaar bedoelde. |
 | **Iedereen** | Verleent anonieme toegang aan iedereen die de koppeling ontvangt | Ontvangers melden zich niet aan, waardoor toegang niet betrouwbaar aan een persoon kan worden gekoppeld. |
 
-Stel voor iedere site de veiligste werkbare standaard in. Een standaard vermindert fouten, maar is niet altijd een harde beveiligingsgrens omdat een gebruiker vóór het delen mogelijk een ander toegestaan type koppeling kan kiezen.
+Kies per site het veiligste werkbare type koppeling als standaard. Dat verkleint de kans op fouten. Controleer welke andere koppelingen gebruikers kunnen kiezen voordat ze delen.
 
 :::warning[Maak geen web van machtigingen]
 
@@ -97,13 +97,17 @@ Voeg mogelijkheden met aanvullende licentie toe wanneer risico en schaal dit rec
 
 Restricted Access Control vereist SharePoint Advanced Management. De maatregel kan toegang via een rechtstreekse machtiging of gedeelde koppeling blokkeren voor gebruikers buiten de goedgekeurde groep. Zoeken en Copilot respecteren deze beperking. Controleer de vereisten in de [documentatie voor Restricted Access Control](https://learn.microsoft.com/nl-nl/sharepoint/restricted-access-control).
 
-Purview voegt classificatie en bescherming toe, maar herstelt geen onduidelijk eigenaarschap of te ruime machtigingen. Een label op een site of groep labelt niet automatisch de bestanden erin. Een label kan waar nuttig een veiliger standaardtype deelkoppeling instellen voor ondersteunde sites of documenten, maar gebruikers kunnen mogelijk nog steeds een andere toegestane optie kiezen. Bekijk [standaarddeelkoppelingen met gevoeligheidslabels](https://learn.microsoft.com/nl-nl/purview/sensitivity-labels-default-sharing-link) en [gevoeligheidslabels voor groepen en sites](https://learn.microsoft.com/nl-nl/purview/sensitivity-labels-teams-groups-sites).
+Wijs eigenaren aan en beperk te ruime machtigingen voordat je Purview gebruikt om informatie te classificeren en te beschermen. [Gevoeligheidslabels voor groepen en sites](https://learn.microsoft.com/nl-nl/purview/sensitivity-labels-teams-groups-sites) gelden niet automatisch voor de bestanden daarin. Voor ondersteunde sites en documenten kun je met een label [een veiligere standaarddeelkoppeling instellen](https://learn.microsoft.com/nl-nl/purview/sensitivity-labels-default-sharing-link). Gebruikers kunnen nog steeds een ander type koppeling kiezen als de deelregels dat toestaan.
 
 ## Bescherm downloads en gesynchroniseerde kopieën
 
-Cloudtoegang en lokale toegang zijn verschillende beheerspunten. Files On-Demand kan inhoud online houden totdat deze wordt geopend, maar gebruikers kunnen bestanden offline beschikbaar maken en applicaties kunnen bestanden die alleen online staan automatisch downloaden. SharePoint-machtigingen blijven een gewone gedownloade kopie niet per definitie beschermen.
+Als je iemands toegang tot SharePoint intrekt, kan een gedownloade kopie leesbaar blijven. Met [Files On-Demand](https://support.microsoft.com/nl-nl/onedrive/save-disk-space-with-onedrive-files-on-demand-for-windows) kunnen bestanden online blijven totdat iemand ze opent. Gebruikers kunnen bestanden ook offline beschikbaar maken. Als een app een bestand opent dat alleen online staat, kan de download automatisch starten.
 
-Gebruik eisen voor beheerde apparaten, apparaatversleuteling, schermvergrendeling, acties op afstand bij incidenten en beperkingen voor onbeheerde apparaten als basis. Overweeg voor gevoelige informatie versleutelde gevoeligheidslabels, Endpoint DLP of de gelicentieerde SharePoint-bibliotheekoptie die actuele SharePoint-machtigingen uitbreidt naar gedownloade, gekopieerde of verplaatste bestanden. Test ondersteunde bestandstypen en applicaties; classificatie zonder versleuteling is geen blijvende toegangsbeveiliging.
+Sta lokale kopieën alleen toe op beheerde apparaten met versleuteling en schermvergrendeling. [Beperk de toegang vanaf onbeheerde apparaten](https://learn.microsoft.com/nl-nl/sharepoint/control-access-from-unmanaged-devices). Spreek af wat IT bij incidenten op afstand kan doen, bijvoorbeeld als iemand een apparaat verliest.
+
+Overweeg voor gevoelige bestanden gevoeligheidslabels met versleuteling of [Endpoint DLP](https://learn.microsoft.com/nl-nl/purview/endpoint-dlp-learn-about). Met alleen classificatie bepaal je niet wie een gedownloade kopie kan openen.
+
+Met de juiste licentie kun je [actuele SharePoint-machtigingen laten gelden voor ondersteunde bestanden](https://learn.microsoft.com/nl-nl/purview/sensitivity-labels-sharepoint-extend-permissions). Deze bibliotheekinstelling geldt wanneer gebruikers bestanden downloaden, kopiëren of verplaatsen. Ze kunnen het beveiligde bestand dan alleen openen als ze de oorspronkelijke site kunnen bereiken. Test de bestandstypen en apps die je team gebruikt, zeker als collega's offline werken.
 
 Schakel synchronisatie niet standaard voor iedere site in. Leg vóór goedkeuring vast [welke mappen het team in Verkenner nodig heeft](../scenarios/onedrive-sharepoint-sync-problems.md) en voor welke taak. Gebruik Files On-Demand en controleer de actuele limieten voor aantallen items en padlengten. Neem het verwijderen van lokale kopieën op in de procedures voor uitdiensttreding en verloren apparaten. De [migratiegids voor fileservers](./migrate-file-server-to-sharepoint.md) bevat de operationele checklist.
 

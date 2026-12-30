@@ -13,8 +13,6 @@ prereqs: []
 
 Je hebt de begroting opgeslagen, maar je collega ziet nog de bedragen van gisteren. **Stel eerst je lokale wijzigingen veilig.** Spreek af dat jullie even niets wijzigen terwijl je de bestanden vergelijkt.
 
-Gedeelde documenten open ik vanuit SharePoint of Teams. Heb ik Verkenner nodig, dan maak ik een OneDrive-snelkoppeling naar de map die ik gebruik. Een hele bibliotheek synchroniseer ik alleen bij uitzondering en na goedkeuring.
-
 ## Controleer welke wijzigingen SharePoint hebben bereikt
 
 1. Staan je laatste wijzigingen alleen op je apparaat? Sla een kopie op onder een unieke naam. Kies een goedgekeurde locatie buiten de gesynchroniseerde map. Kun je de kopie nergens veilig opslaan? Laat het bestand open en neem contact op met IT.
@@ -62,11 +60,13 @@ Sommige apps volgen de verplaatsing. Maakt je app een nieuw bestand aan op het o
 
 ## Kies hoe je gedeelde bestanden opent
 
+Gedeelde documenten open ik vanuit SharePoint of Teams. Een hele bibliotheek synchroniseer ik alleen bij uitzondering en na goedkeuring.
+
 | Wat heb je nodig? | Mijn advies |
 | --- | --- |
 | Snel toegang tot een project | Voeg de SharePoint-map toe aan je favorieten in de browser of open de map vanuit Teams. |
 | Een desktopapp | Probeer [Openen in app](https://support.microsoft.com/nl-nl/sharepoint/sync/open-a-onedrive-or-sharepoint-file-in-the-desktop-app-instead-of-the-browser) vanuit SharePoint. Hiervoor heb je de OneDrive-synchronisatieapp en Files On-Demand nodig. |
-| Verkenner | Maak een OneDrive-snelkoppeling naar `Project A`. Een snelkoppeling kan ook [de hele bibliotheek](https://support.microsoft.com/nl-nl/onedrive/add-shortcuts-to-shared-folders-in-onedrive) omvatten. Door alleen de projectmap te kiezen, beperk je wat je synchroniseert. |
+| Verkenner | Maak een OneDrive-snelkoppeling naar de map die je nodig hebt, bijvoorbeeld `Project A`. Een snelkoppeling kan ook [de hele bibliotheek](https://support.microsoft.com/nl-nl/onedrive/add-shortcuts-to-shared-folders-in-onedrive) omvatten. Door alleen de projectmap te kiezen, beperk je wat je synchroniseert. |
 | Werken zonder internet | Kies in Windows [Altijd op dit apparaat houden](https://support.microsoft.com/nl-nl/onedrive/save-disk-space-with-onedrive-files-on-demand-for-windows) voor de bestanden die je offline mag gebruiken. Wacht tot ze zijn gedownload en test vóór vertrek of je ze offline kunt openen. Een blauw wolkje betekent dat het bestand alleen online staat. |
 
 Voor toegang via Verkenner gebruiken zowel snelkoppelingen als **Synchroniseren** de OneDrive-app. Een snelkoppeling is via je account op meerdere apparaten beschikbaar. Met **Synchroniseren** koppel je een bibliotheek aan één apparaat. [Microsoft adviseert snelkoppelingen](https://learn.microsoft.com/nl-nl/sharepoint/sharepoint-sync) en noemt betere prestaties als voordeel. Bij beide methoden kunnen offlinewijzigingen nog steeds botsen.
