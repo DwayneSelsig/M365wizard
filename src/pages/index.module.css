@@ -216,7 +216,7 @@
   height: auto;
 }
 
-.easterEggHat :global(.wizard-hat-shadow) {
+.easterEggHat :global(#wizard-hat-shadow) {
   opacity: 0;
 }
 
