@@ -1,0 +1,76 @@
+.easterEggHat {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 50%;
+  width: 95%;
+  max-width: none;
+  pointer-events: none;
+  filter: drop-shadow(0 0.6rem 0.45rem rgba(23, 32, 51, 0.28));
+  transform-origin: 50% 75%;
+  animation-name: easterEggHatArrival;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+  animation-fill-mode: both;
+}
+
+.easterEggHat > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.easterEggHat :global(#wizard-hat-shadow) {
+  opacity: 0;
+}
+
+@keyframes easterEggHatArrival {
+  0% {
+    opacity: 0;
+    transform: translate(190%, -240%) rotate(32deg) scale(0.28);
+  }
+
+  14% {
+    opacity: 1;
+  }
+
+  48% {
+    opacity: 1;
+    transform: translate(-50%, -62%) rotate(-5deg) scale(1.04);
+  }
+
+  58%,
+  88% {
+    opacity: 1;
+    transform: translate(-50%, -55%) rotate(-2deg) scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -68%) rotate(-2deg) scale(0.94);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .easterEggHat {
+    animation-name: easterEggHatReduced;
+  }
+
+  @keyframes easterEggHatReduced {
+    0%,
+    8% {
+      opacity: 0;
+      transform: translate(-50%, -55%) rotate(-2deg);
+    }
+
+    12%,
+    88% {
+      opacity: 1;
+      transform: translate(-50%, -55%) rotate(-2deg);
+    }
+
+    100% {
+      opacity: 0;
+      transform: translate(-50%, -55%) rotate(-2deg);
+    }
+  }
+}
