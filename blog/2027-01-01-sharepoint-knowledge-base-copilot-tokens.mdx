@@ -1,0 +1,83 @@
+---
+slug: sharepoint-knowledge-base-copilot-tokens
+title: "Building a SharePoint knowledge base just for people can cost extra AI tokens"
+description: "Can I buy a software license and expense it? Here’s how I’d use Copilot to bring guidance from IT, Finance, and Procurement together in SharePoint."
+authors: [dwayne]
+tags: [microsoft-365, sharepoint, copilot]
+---
+
+import YouTubeVideo from '@site/src/components/YouTubeVideo';
+
+When I look for a procedure on the intranet, I start with the department responsible for it. For travel expenses, I’d look under Finance. For evacuation procedures, I’d check Workplace Safety. For software or an extra license, I’d go to IT.
+
+But can I buy a software license myself and expense it? I could check both IT and Finance and still miss the rule under Procurement.
+
+I’d use Copilot to bring the answer together in [SharePoint Knowledge Base](./2026-10-20-sharepoint-knowledge-base/2026-10-20-sharepoint-knowledge-base.mdx). The next colleague can read it or ask Copilot to find it. If Copilot has to piece together the same answer from separate documents or connected external systems each time, that can take longer and use more AI tokens.
+
+<!-- truncate -->
+
+## Would a SharePoint agent be enough?
+
+In her [SharePoint demo](https://www.youtube.com/watch?v=1VTfZ8qzR_4), Laura Rogers takes a question from a viewer. Why build a knowledge base if an agent can already search the library?
+
+Laura points out that some colleagues like to browse by topic. Others prefer to ask the agent. If the documents already give them a clear answer, I’d leave it at that.
+
+<YouTubeVideo
+  id="1VTfZ8qzR_4"
+  title="Laura Rogers discusses when to use a SharePoint knowledge base or an agent that searches documents"
+  videoLanguage="en"
+  start={1799}
+  end={1868}
+/>
+
+At [32:04](https://www.youtube.com/watch?v=1VTfZ8qzR_4&t=1924s), Laura switches to the library view. There are the folders again, this time with Markdown files in them. I’d keep that structure for people who like to browse.
+
+Finance explains how to submit an expense report. IT provides the license request form. I have to read the purchasing policy to find out whether I can buy the license myself.
+
+In this example, only Procurement can order software. I could follow every step in the expense procedure and still have my claim denied.
+
+## Where the extra tokens go
+
+An agent can [look up passages in SharePoint](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/sharepoint-iq) without reading entire documents. If it finds the expense procedure first, it may need another search to find the purchasing rule.
+
+A language model processes text in small units called [tokens](https://learn.microsoft.com/en-us/ai-builder/licensing-prompt-tokens). A token can be a word or part of one. The passages the model reads count too. One paragraph in the knowledge base can take fewer tokens than several search results.
+
+[Microsoft’s internal tests in October 2026](https://techcommunity.microsoft.com/blog/spblog/introducing-a-team-knowledge-base-curated-by-copilot-and-agents/4564203) covered how agents found information and carried out team tasks. With a knowledge base, agents responded up to four times faster. They used tokens 30% more efficiently.
+
+## When do I use Copilot Credits?
+
+With [Microsoft 365 Copilot (Premium)](https://learn.microsoft.com/en-us/copilot/plan/copilot-overview), my question about reimbursement uses no Copilot Credits, even if Copilot needs more tokens to answer it.
+
+Microsoft lists the [requirements for each task in the Frontier preview](https://support.microsoft.com/en-us/sharepoint/knowledge-base/get-started-with-sharepoint-knowledge-base). You also need the right SharePoint permissions.
+
+| Task | Copilot license required? | Uses Copilot Credits? |
+| --- | --- | --- |
+| Read knowledge base pages | No | No |
+| Create or edit pages manually | No | No |
+| Ask Copilot about the content | Yes | No |
+| Have Copilot create the knowledge base | Yes | Yes |
+| Have Copilot add sources | Yes | Yes |
+| Have Copilot update pages | Yes | Yes |
+| Have Copilot run a health check | Yes | Yes |
+
+For the last four tasks, your organization also needs to enable usage-based billing. Copilot in SharePoint asks for your approval before using credits.
+
+## What I’d ask Copilot to write
+
+Daniel Bradley [suggests keeping records in the lists where people maintain them](https://ourcloudnetwork.com/what-is-a-sharepoint-knowledge-base/). I’d link to the software catalog in IT’s service desk system. If I copied the list of available programs, someone would have to update the page every time IT added or removed one.
+
+I check the catalog to see which programs I can request today. The knowledge page explains how to request them. With a [Microsoft 365 Copilot connector](https://learn.microsoft.com/en-us/microsoft-365/copilot/connectors/overview), Copilot can look up the catalog entries I’m allowed to see.
+
+:::warning[Check who can read the page]
+
+Knowledge pages [don’t inherit permissions from source files](https://support.microsoft.com/en-us/sharepoint/knowledge-base/get-started-with-sharepoint-knowledge-base). Someone who can’t open a file could still read its contents on the page. Check the audience before you add sources.
+
+:::
+
+Copilot in SharePoint has a [built-in Knowledge Base skill](https://learn.microsoft.com/en-us/sharepoint/sharepoint-knowledge-base) that turns source material into pages. I’d give Copilot the approved procedures from all three departments and links to the catalog and request form.
+
+> Create a knowledge base for employees who need software. Use the attached procedures to explain how to request a license. Can employees buy a license themselves and get reimbursed? Link each rule to its source. Include links to the software catalog and request form. Flag any gaps or conflicting instructions for review.
+
+In this preview, [pages don’t update automatically when a source changes](https://support.microsoft.com/en-us/sharepoint/knowledge-base/create-update-knowledge-base-with-copilot). I’d ask the IT colleague who handles software requests to maintain the page. That colleague checks the guidance with Finance and Procurement. Agree with both departments that they’ll report any changes right away.
+
+I’d ask a new colleague to find out whether I can expense a software license. Then I’d [ask Copilot the same question in the knowledge base](https://support.microsoft.com/en-us/sharepoint/knowledge-base/find-information-collaborate-knowledge-base). How quickly can each show me the purchasing rule and the right form? I’d like to know before I enter my credit card number.

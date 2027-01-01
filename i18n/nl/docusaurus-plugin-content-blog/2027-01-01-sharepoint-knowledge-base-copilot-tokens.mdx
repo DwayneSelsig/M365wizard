@@ -1,0 +1,83 @@
+---
+slug: sharepoint-knowledge-base-copilot-tokens
+title: "Bouw je een SharePoint-kennisbank alleen voor mensen? Dat kan extra AI-tokens kosten"
+description: "Mag ik zelf een softwarelicentie kopen en de kosten declareren? Zo zou ik met Copilot de uitleg van ICT, Financiën en Inkoop samenbrengen in SharePoint."
+authors: [dwayne]
+tags: [microsoft-365, sharepoint, copilot]
+---
+
+import YouTubeVideo from '@site/src/components/YouTubeVideo';
+
+Als ik op het intranet een procedure zoek, bedenk ik eerst welke afdeling erover gaat. Hoe ik reiskosten declareer, zoek ik op bij Financiën. Voor de ontruimingsprocedure kijk ik bij de bedrijfshulpverlening. Software of een extra licentie vraag ik aan bij ICT.
+
+Maar mag ik zelf een softwarelicentie kopen en de kosten declareren? Ik kan bij ICT én Financiën zoeken en toch de regel missen die bij Inkoop staat.
+
+Ik zou het antwoord vastleggen in [SharePoint Knowledge Base](./2026-10-20-sharepoint-knowledge-base/2026-10-20-sharepoint-knowledge-base.mdx), voor én met Copilot. De volgende collega kan het zelf lezen of door Copilot laten opzoeken. Moet Copilot het antwoord telkens uit losse documenten of gekoppelde externe systemen halen, dan kan dat extra tijd en AI-tokens kosten.
+
+<!-- truncate -->
+
+## Is een SharePoint-agent al genoeg?
+
+Tijdens de [SharePoint-demo van Laura Rogers](https://www.youtube.com/watch?v=1VTfZ8qzR_4) vraagt een kijker waarom je een kennisbank zou maken als een agent de bibliotheek al kan doorzoeken.
+
+Laura wijst erop dat sommige collega’s graag per onderwerp bladeren. Anderen stellen hun vraag liever aan de agent. Krijgen ze uit de documenten al een duidelijk antwoord, dan zou ik het daarbij laten.
+
+<YouTubeVideo
+  id="1VTfZ8qzR_4"
+  title="Laura Rogers bespreekt wanneer een SharePoint-kennisbank iets toevoegt aan een agent die documenten doorzoekt"
+  videoLanguage="en"
+  start={1799}
+  end={1868}
+/>
+
+Op [32:04](https://www.youtube.com/watch?v=1VTfZ8qzR_4&t=1924s) schakelt Laura over naar de bibliotheekweergave. Daar staan de mappen weer, nu met Markdown-bestanden erin. Die indeling zou ik houden voor wie graag bladert.
+
+Bij Financiën lees ik hoe ik een declaratie indien. Bij ICT vind ik het aanvraagformulier voor een licentie. Of ik die licentie zelf mag kopen, lees ik pas in de inkoopprocedure.
+
+In dit voorbeeld mag alleen de afdeling Inkoop software bestellen. Ik kan mijn declaratie dus precies volgens de instructies van Financiën indienen en toch een afwijzing krijgen.
+
+## Waar gaan die extra tokens aan op?
+
+Een agent kan [gericht passages in SharePoint opzoeken](https://learn.microsoft.com/nl-nl/microsoft-365/copilot/extensibility/work-iq/sharepoint-iq) zonder hele documenten te lezen. Vindt de agent eerst de declaratieprocedure, dan moet hij misschien verder zoeken naar de inkoopregel.
+
+Een taalmodel verwerkt tekst in kleine stukjes. Die heten [tokens](https://learn.microsoft.com/nl-nl/ai-builder/licensing-prompt-tokens). Een token kan een woord zijn of een deel ervan. De passages die het model leest, tellen ook mee. Eén alinea in de kennisbank kan minder tokens kosten dan een reeks zoekresultaten.
+
+In oktober 2026 [testte Microsoft intern](https://techcommunity.microsoft.com/blog/spblog/introducing-a-team-knowledge-base-curated-by-copilot-and-agents/4564203) hoe agents informatie opzochten en taken voor een team uitvoerden. Met een kennisbank reageerden de agents tot vier keer sneller. Ze gingen 30% efficiënter met tokens om.
+
+## Wanneer verbruik ik Copilot Credits?
+
+Met [Microsoft 365 Copilot (Premium)](https://learn.microsoft.com/nl-nl/copilot/plan/copilot-overview) kost mijn vraag over de declaratie geen Copilot Credits, ook als Copilot meer tokens nodig heeft voor het antwoord.
+
+Microsoft beschrijft [wat je per activiteit nodig hebt in de Frontier-preview](https://support.microsoft.com/nl-nl/sharepoint/knowledge-base/get-started-with-sharepoint-knowledge-base). Je hebt ook de juiste rechten in SharePoint nodig.
+
+| Activiteit | Copilot-licentie nodig? | Kost dit Copilot Credits? |
+| --- | --- | --- |
+| Kennispagina’s lezen | Nee | Nee |
+| Zelf pagina’s maken of bewerken | Nee | Nee |
+| Copilot vragen stellen over de inhoud | Ja | Nee |
+| Copilot de kennisbank laten maken | Ja | Ja |
+| Copilot bronnen laten toevoegen | Ja | Ja |
+| Copilot pagina’s laten bijwerken | Ja | Ja |
+| Copilot de kennisbank laten controleren (health check) | Ja | Ja |
+
+Voor de laatste vier activiteiten moet je organisatie ook facturering op basis van gebruik inschakelen. Copilot in SharePoint vraagt vooraf toestemming om credits te gebruiken.
+
+## Wat ik Copilot zou laten opschrijven
+
+Daniel Bradley [adviseert om gegevens te laten staan in de lijsten waarin je ze bijhoudt](https://ourcloudnetwork.com/what-is-a-sharepoint-knowledge-base/). Ik zou daarom linken naar de softwarecatalogus in het servicedesksysteem van ICT. Neem ik de lijst met programma’s over, dan moet iemand de pagina aanpassen zodra ICT een programma toevoegt of verwijdert.
+
+In de catalogus zie ik welke programma’s ik vandaag kan aanvragen. Op de kennispagina lees ik hoe ik dat doe. Via een [Microsoft 365 Copilot-connector](https://learn.microsoft.com/nl-nl/microsoft-365/copilot/connectors/overview) kan Copilot ook de catalogus doorzoeken. Daarbij gelden mijn toegangsrechten.
+
+:::warning[Controleer wie de pagina kan lezen]
+
+Kennispagina’s [nemen de rechten van bronbestanden niet over](https://support.microsoft.com/nl-nl/sharepoint/knowledge-base/get-started-with-sharepoint-knowledge-base). Wie een bestand niet mag openen, kan de overgenomen tekst wel op de pagina lezen. Controleer daarom eerst met wie je de informatie mag delen.
+
+:::
+
+Copilot in SharePoint kan met de [ingebouwde Knowledge Base-skill](https://learn.microsoft.com/nl-nl/sharepoint/sharepoint-knowledge-base) pagina’s maken op basis van bronnen. Ik zou Copilot de goedgekeurde procedures van de drie afdelingen geven en de links naar de catalogus en het aanvraagformulier.
+
+> Maak een kennisbank voor medewerkers die software nodig hebben. Leg aan de hand van de bijgevoegde procedures uit hoe je een licentie aanvraagt. Mag je zelf een licentie kopen en de kosten declareren? Verwijs bij elke regel naar de bron. Link naar de softwarecatalogus en het aanvraagformulier. Geef aan waar informatie ontbreekt of de procedures elkaar tegenspreken.
+
+In deze preview [veranderen pagina’s niet automatisch mee met de bron](https://support.microsoft.com/nl-nl/sharepoint/knowledge-base/create-update-knowledge-base-with-copilot). Ik zou de ICT-collega die de softwareaanvragen beheert ook de pagina laten bijhouden. Die collega controleert de uitleg samen met Financiën en Inkoop. Spreek af dat beide afdelingen wijzigingen meteen doorgeven.
+
+Ik zou een nieuwe collega vragen uit te zoeken of ik een softwarelicentie mag declareren. Daarna [stel ik Copilot in de kennisbank dezelfde vraag](https://support.microsoft.com/nl-nl/sharepoint/knowledge-base/find-information-collaborate-knowledge-base). Hoe snel kunnen ze me allebei de inkoopregel en het juiste formulier laten zien? Ik weet het graag vóór ik mijn creditcardgegevens invul.
